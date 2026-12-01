@@ -118,6 +118,17 @@ export default async function(element, fd, container, formId) {
 - If formModels[formId] exists, callback fires immediately
 - Otherwise stored in formSubscriptions, fired when loadRuleEngine() completes
 
+### Wizard step validation
+
+The wizard subscribes to each step panel and stores its model on the step's
+`_fieldModel` property. When **Next** finds invalid visible inputs through
+native `checkValidity()`, it calls the current step model's `validate()` to
+render mandatory-field messages, then focuses the first invalid input. It
+doesn't validate later steps or block **Back** navigation.
+
+Document-based forms don't initialize these model subscriptions. Their native
+validation handlers continue to render messages without a step model.
+
 ## Section 8: View Updates — fieldChanged
 
 **Property handler table:**

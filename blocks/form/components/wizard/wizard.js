@@ -1,4 +1,5 @@
 import { createButton } from '../../util.js';
+import { subscribe } from '../../rules/index.js';
 
 export class WizardLayout {
   inputFields = 'input,textarea,select';
@@ -50,6 +51,9 @@ export class WizardLayout {
     }, true);
 
     if (!isValid) {
+      // Model validation renders messages for AEM-authored forms.
+      // eslint-disable-next-line no-underscore-dangle
+      container._fieldModel?.validate?.();
       container.querySelector(':invalid')?.focus();
     }
     return isValid;
@@ -180,8 +184,14 @@ export class WizardLayout {
 
 const layout = new WizardLayout();
 
-export default function wizardLayout(panel) {
+export default function wizardLayout(panel, fd, container, formId) {
   layout.applyLayout(panel);
+  layout.getSteps(panel).forEach((step) => {
+    subscribe(step, formId, (_, stepModel) => {
+      // eslint-disable-next-line no-underscore-dangle
+      step._fieldModel = stepModel;
+    });
+  });
   return panel;
 }
 
