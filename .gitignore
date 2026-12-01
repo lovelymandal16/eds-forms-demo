@@ -7,7 +7,28 @@ helix-importer-ui
 .DS_Store
 *.bak
 .idea
+<<<<<<< HEAD
 
 # Ensure these files are tracked
 !CLAUDE.md
 !AGENTS.md
+=======
+.nyc_output
+
+.env*
+.vscode
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+test/e2e/reports/
+LoginAuth.json
+
+# Skill distribution zip
+create-custom-component.zip
+
+# npm package build artifacts
+packages/aem-forms-block/dist/
+packages/aem-forms-block/node_modules/
+packages/aem-forms-block/*.tgz
+>>>>>>> 6f352d8 (Initial commit)

@@ -166,6 +166,7 @@ a:hover {
 }
 
 /* buttons */
+<<<<<<< HEAD
 p.button-wrapper {
   margin: 12px 0;
 }
@@ -185,12 +186,32 @@ button.button {
   font-weight: 500;
   line-height: 1.25;
   text-decoration: none;
+=======
+a.button:any-link,
+button {
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: 100%;
+  margin: 12px 0;
+  border: 2px solid transparent;
+  border-radius: 2.4em;
+  padding: 0.5em 1.2em;
+  font-family: var(--body-font-family);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  background-color: var(--link-color);
+  color: var(--background-color);
+>>>>>>> 6f352d8 (Initial commit)
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+<<<<<<< HEAD
 a.button[aria-disabled="true"],
 button.button:disabled {
   cursor: not-allowed;
@@ -278,6 +299,29 @@ button.button.accent:disabled:focus-visible {
   color: var(--dark-color);
 }
 
+=======
+a.button:hover,
+a.button:focus,
+button:hover,
+button:focus {
+  background-color: var(--link-hover-color);
+  cursor: pointer;
+}
+
+button:disabled,
+button:disabled:hover {
+  background-color: var(--light-color);
+  cursor: unset;
+}
+
+a.button.secondary,
+button.secondary {
+  background-color: unset;
+  border: 2px solid currentcolor;
+  color: var(--text-color);
+}
+
+>>>>>>> 6f352d8 (Initial commit)
 main img {
   max-width: 100%;
   width: auto;

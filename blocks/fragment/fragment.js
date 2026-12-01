@@ -4,7 +4,10 @@
  * https://www.aem.live/developer/block-collection/fragment
  */
 
+<<<<<<< HEAD
 // eslint-disable-next-line import/no-cycle
+=======
+>>>>>>> 6f352d8 (Initial commit)
 import {
   decorateMain,
 } from '../../scripts/scripts.js';
@@ -19,7 +22,11 @@ import {
  * @returns {HTMLElement} The root element of the fragment
  */
 export async function loadFragment(path) {
+<<<<<<< HEAD
   if (path && path.startsWith('/') && !path.startsWith('//')) {
+=======
+  if (path && path.startsWith('/')) {
+>>>>>>> 6f352d8 (Initial commit)
     // eslint-disable-next-line no-param-reassign
     path = path.replace(/(\.plain)?\.html/, '');
     const resp = await fetch(`${path}.plain.html`);
@@ -48,5 +55,16 @@ export default async function decorate(block) {
   const link = block.querySelector('a');
   const path = link ? link.getAttribute('href') : block.textContent.trim();
   const fragment = await loadFragment(path);
+<<<<<<< HEAD
   if (fragment) block.replaceChildren(...fragment.childNodes);
+=======
+  if (fragment) {
+    const fragmentSection = fragment.querySelector(':scope .section');
+    if (fragmentSection) {
+      block.classList.add(...fragmentSection.classList);
+      block.classList.remove('section');
+      block.replaceChildren(...fragmentSection.childNodes);
+    }
+  }
+>>>>>>> 6f352d8 (Initial commit)
 }
