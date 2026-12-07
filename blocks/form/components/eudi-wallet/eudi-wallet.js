@@ -2,14 +2,8 @@ export default async function decorate(fieldDiv) {
   const button = fieldDiv.querySelector('button');
   fieldDiv.classList.add('eudi-wallet');
 
-  const header = document.createElement('div');
-  header.className = 'eudi-wallet-header';
-  const icon = document.createElement('span');
-  icon.className = 'eudi-wallet-icon';
-  icon.setAttribute('aria-hidden', 'true');
   const heading = document.createElement('h3');
   heading.textContent = 'European Digital Identity Wallet';
-  header.append(icon, heading);
 
   const description = document.createElement('p');
   description.className = 'eudi-wallet-description';
@@ -30,6 +24,6 @@ export default async function decorate(fieldDiv) {
   button.disabled = true;
   button.textContent = 'Fill from wallet';
   button.setAttribute('aria-describedby', `${status.id} ${notice.id}`);
-  fieldDiv.replaceChildren(header, description, button, status, notice);
+  fieldDiv.replaceChildren(heading, description, button, status, notice);
   return fieldDiv;
 }

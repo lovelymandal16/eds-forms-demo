@@ -98,16 +98,15 @@ All 11 registered field renderers:
 
 ### European Digital Identity Wallet prototype
 
-The `eudi-wallet` decorator extends a button field with a wallet card. Its
+The `eudi-wallet` decorator extends a standard button field. Its
 authoring definition appears as **European Digital Identity Wallet** in the
 custom component group. The button stays disabled and displays **Wallet not
 connected**. This UI makes no verifier requests, populates no applicant fields,
 and never reports a verified identity.
 
-The application form uses `styles/wallet-application.css` through its **Form
-Specific styles path** property. That stylesheet scopes the dark prototype
-theme to forms containing this component. Country means country of residence;
-age eligibility is an unverified display, not a self-attested verification.
+The component uses standard Adaptive Form styling, with no custom theme or
+layout. Country means country of residence; age eligibility is an unverified
+display, not a self-attested verification.
 
 ## Section 7: Subscription System
 
