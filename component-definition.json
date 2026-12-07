@@ -685,6 +685,26 @@
               }
             }
           }
+        },
+        {
+          "title": "European Digital Identity Wallet",
+          "id": "eudi-wallet",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/fd/components/form/button/v1/button",
+                "template": {
+                  "jcr:title": "Fill from wallet",
+                  "name": "wallet",
+                  "fieldType": "button",
+                  "fd:viewType": "eudi-wallet",
+                  "enabled": false,
+                  "visible": true,
+                  "colspan": "12"
+                }
+              }
+            }
+          }
         }
       ]
     }

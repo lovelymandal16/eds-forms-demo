@@ -1,0 +1,45 @@
+{
+  "definitions": [
+    {
+      "title": "European Digital Identity Wallet",
+      "id": "eudi-wallet",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/fd/components/form/button/v1/button",
+            "template": {
+              "jcr:title": "Fill from wallet",
+              "name": "wallet",
+              "fieldType": "button",
+              "fd:viewType": "eudi-wallet",
+              "enabled": false,
+              "visible": true,
+              "colspan": "12"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "eudi-wallet",
+      "fields": [
+        {
+          "component": "text",
+          "name": "name",
+          "label": "Name",
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "component": "boolean",
+          "name": "visible",
+          "label": "Show component",
+          "valueType": "boolean",
+          "value": true
+        }
+      ]
+    }
+  ]
+}

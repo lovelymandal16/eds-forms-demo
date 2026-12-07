@@ -3872,6 +3872,25 @@
     ]
   },
   {
+    "id": "eudi-wallet",
+    "fields": [
+      {
+        "component": "text",
+        "name": "name",
+        "label": "Name",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "boolean",
+        "name": "visible",
+        "label": "Show component",
+        "valueType": "boolean",
+        "value": true
+      }
+    ]
+  },
+  {
     "id": "modal",
     "fields": [
       {

@@ -44,6 +44,7 @@ blocks/form/
 ├── rules-doc/                        — Legacy document-based rule engine (non-worker)
 ├── components/                       — Custom component decorators
 │   ├── accordion/
+│   ├── eudi-wallet/                 — Disabled wallet UI prototype; no verification
 │   ├── file/
 │   ├── modal/
 │   ├── password/

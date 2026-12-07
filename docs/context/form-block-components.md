@@ -84,7 +84,7 @@ All 11 registered field renderers:
 **mappings.js overview:**
 
 - **OOTBComponentDecorators**: accordion, file, modal, password, rating, repeat, tnc, toggleable-link, wizard
-- **customComponents** (default: ['range'])
+- **customComponents** (default: ['range', 'eudi-wallet'])
 - **loadComponent**:
   - Status tracking via dataset.componentStatus (loading/loaded)
   - CSS load from components directory
@@ -95,6 +95,19 @@ All 11 registered field renderers:
     - file-input → file component
     - :type ends with 'wizard' → wizard component
     - :type in OOTB or custom list → that component
+
+### European Digital Identity Wallet prototype
+
+The `eudi-wallet` decorator extends a button field with a wallet card. Its
+authoring definition appears as **European Digital Identity Wallet** in the
+custom component group. The button stays disabled and displays **Wallet not
+connected**. This UI makes no verifier requests, populates no applicant fields,
+and never reports a verified identity.
+
+The application form uses `styles/wallet-application.css` through its **Form
+Specific styles path** property. That stylesheet scopes the dark prototype
+theme to forms containing this component. Country means country of residence;
+age eligibility is an unverified display, not a self-attested verification.
 
 ## Section 7: Subscription System
 

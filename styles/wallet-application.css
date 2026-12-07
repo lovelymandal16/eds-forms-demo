@@ -1,0 +1,88 @@
+main .form-container:has(.eudi-wallet) {
+    --form-background-color: #222;
+    --form-label-color: #eee;
+    --form-paragraph-color: #c5c5c5;
+    --form-input-background-color: #222;
+    --form-input-border-color: #505050;
+    --form-input-disable-color: #363636;
+    --form-input-font-size: 1.1rem;
+    --form-label-font-size: 1rem;
+    --form-field-vert-gap: 20px;
+    --form-padding: 28px;
+    --body-font-family: arial, sans-serif;
+    --heading-font-family: var(--body-font-family);
+
+    max-width: 960px;
+    margin: 32px auto;
+    border: 1px solid #444;
+    border-radius: 22px;
+    color: var(--form-label-color);
+    font-family: var(--body-font-family);
+}
+
+main .form-container:has(.eudi-wallet) > .form-wrapper {
+    max-width: none;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+main .form:has(.eudi-wallet) form {
+    padding: 0;
+}
+
+main .form:has(.eudi-wallet) .field-applicationtitle p {
+    margin: 0;
+}
+
+main .form:has(.eudi-wallet) .field-applicationtitle h2 {
+    margin: 0 0 4px;
+    color: var(--form-label-color);
+    font-size: 1.8rem;
+}
+
+main .form:has(.eudi-wallet) input {
+    height: 52px;
+    margin: 8px 0 0;
+    padding: 12px 20px;
+    border-radius: 999px;
+}
+
+main .form:has(.eudi-wallet) input:focus-visible {
+    outline: 2px solid #a9c7ff;
+    outline-offset: 3px;
+}
+
+main .form:has(.eudi-wallet) .field-ageeligibility p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin: 4px 0 0;
+    color: var(--form-label-color);
+}
+
+main .form:has(.eudi-wallet) .field-ageeligibility strong {
+    color: #f0c674;
+    font-weight: 400;
+}
+
+main .form:has(.eudi-wallet) .field-prototypenote p {
+    margin: 0;
+    color: var(--form-paragraph-color);
+    font-size: 0.9rem;
+}
+
+@media (width <= 600px) {
+    main .form-container:has(.eudi-wallet) {
+        --form-padding: 20px;
+
+        margin: 16px auto;
+        border-radius: 16px;
+    }
+
+    main .form:has(.eudi-wallet) .eudi-wallet {
+        padding: 18px;
+    }
+}
