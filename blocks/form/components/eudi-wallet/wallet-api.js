@@ -2,9 +2,8 @@ const VERIFIER = 'https://dev.verifier-backend.eudiw.dev';
 const QUERY_ID = 'wallet_prefill';
 const FORM_PATH = '/content/forms/af/';
 
-export function isWalletPreview(location = window.location) {
-  return /^author-[a-z0-9-]+\.adobeaemcloud\.com$/.test(location.hostname)
-    && new URLSearchParams(location.search).get('walletPreview') === 'true';
+export function isAuthorForm(location = window.location) {
+  return /^author-[a-z0-9-]+\.adobeaemcloud\.com$/.test(location.hostname);
 }
 
 async function request(url, options, signal) {
@@ -38,7 +37,7 @@ function assertConfiguration(config, formPath) {
 export async function loadWalletConfiguration(field, formModel, signal) {
   const formPath = formModel.properties?.['fd:path'];
   const walletPath = field.properties?.['fd:path'];
-  if (!isWalletPreview() || !formPath?.startsWith(FORM_PATH)
+  if (!isAuthorForm() || !formPath?.startsWith(FORM_PATH)
     || !walletPath?.startsWith(`${formPath}/`)
     || !/^\/[\w:/-]+$/.test(walletPath) || walletPath.split('/').includes('..')) {
     throw new Error('Wallet configuration can only be read from this form in Author preview.');

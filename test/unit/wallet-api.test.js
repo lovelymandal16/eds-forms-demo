@@ -2,7 +2,7 @@
 import assert from 'assert';
 import sinon from 'sinon';
 import {
-  isWalletPreview,
+  isAuthorForm,
   loadWalletConfiguration,
   resolveWalletTargets,
   createWalletPresentation,
@@ -52,7 +52,7 @@ describe('Author preview wallet API', () => {
     global.window = {
       location: {
         hostname: 'author-p1-e1.adobeaemcloud.com',
-        search: '?wcmmode=disabled&walletPreview=true',
+        search: '',
       },
     };
     fetch = sinon.stub(global, 'fetch');
@@ -64,11 +64,11 @@ describe('Author preview wallet API', () => {
     sinon.restore();
   });
 
-  it('only enables explicitly opted-in AEM Author previews', () => {
-    assert.strictEqual(isWalletPreview(), true);
-    assert.strictEqual(isWalletPreview({ hostname: 'publish-p1-e1.adobeaemcloud.com', search: '?walletPreview=true' }), false);
-    assert.strictEqual(isWalletPreview({ hostname: 'author-p1-e1.adobeaemcloud.com', search: '' }), false);
-    assert.strictEqual(isWalletPreview({ hostname: 'author-p1-e1.adobeaemcloud.com.evil.test', search: '?walletPreview=true' }), false);
+  it('enables Author forms without URL parameters, but not Publish or lookalike hosts', () => {
+    assert.strictEqual(isAuthorForm(), true);
+    assert.strictEqual(isAuthorForm({ hostname: 'publish-p1-e1.adobeaemcloud.com' }), false);
+    assert.strictEqual(isAuthorForm({ hostname: 'author-p1-e1.adobeaemcloud.com', search: '' }), true);
+    assert.strictEqual(isAuthorForm({ hostname: 'author-p1-e1.adobeaemcloud.com.evil.test' }), false);
   });
 
   it('reads only same-origin wallet metadata, with the Author session and no cache', async () => {

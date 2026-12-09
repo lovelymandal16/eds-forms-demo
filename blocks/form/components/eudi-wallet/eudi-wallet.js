@@ -1,6 +1,6 @@
 import { subscribe } from '../../rules/index.js';
 import {
-  isWalletPreview,
+  isAuthorForm,
   loadWalletConfiguration,
   resolveWalletTargets,
   createWalletPresentation,
@@ -10,7 +10,7 @@ import {
 
 export default async function decorate(fieldDiv, field, container, formId) {
   const button = fieldDiv.querySelector('button');
-  const preview = isWalletPreview();
+  const author = isAuthorForm();
   fieldDiv.classList.add('eudi-wallet');
 
   const heading = document.createElement('h3');
@@ -29,7 +29,7 @@ export default async function decorate(fieldDiv, field, container, formId) {
   const notice = document.createElement('p');
   notice.id = `${button.id}-notice`;
   notice.className = 'eudi-wallet-notice';
-  notice.textContent = preview
+  notice.textContent = author
     ? 'Author preview POC. Use fictional test credentials only. This is not a production identity check.'
     : 'UI prototype only. No wallet is connected and no identity has been verified.';
 
@@ -38,7 +38,7 @@ export default async function decorate(fieldDiv, field, container, formId) {
   button.textContent = 'Fill from wallet';
   button.setAttribute('aria-describedby', `${status.id} ${notice.id}`);
   fieldDiv.replaceChildren(heading, description, button, status, notice);
-  if (!preview) return fieldDiv;
+  if (!author) return fieldDiv;
 
   const sharing = document.createElement('div');
   sharing.hidden = true;
