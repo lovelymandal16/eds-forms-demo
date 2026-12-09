@@ -1,1 +1,3 @@
-/* Uses standard Adaptive Form styles; this file is required by the component loader. */
+.form .eudi-wallet [hidden] {
+  display: none;
+}
