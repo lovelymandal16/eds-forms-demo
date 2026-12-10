@@ -32,14 +32,13 @@ export default function decorate(element, field, container, formId) {
   const progress = createElement('p', 'eudi-wallet-v1-progress');
   progress.setAttribute('role', 'status');
   const sharing = createElement('div', 'eudi-wallet-v1-sharing');
-  const manual = createElement('details', 'eudi-wallet-v1-manual');
   const close = createElement('button', 'eudi-wallet-v1-close', 'Cancel');
   close.type = 'button';
   close.autofocus = true;
   const retry = createElement('button', 'eudi-wallet-v1-retry', 'Try again');
   retry.type = 'button';
   retry.hidden = true;
-  dialog.append(heading, progress, sharing, manual, retry, close);
+  dialog.append(heading, progress, sharing, retry, close);
   element.replaceChildren(brand, button, status, dialog);
   let model;
   let active;
@@ -94,18 +93,6 @@ export default function decorate(element, field, container, formId) {
     retry.hidden = true;
     close.textContent = 'Cancel';
     progress.setAttribute('role', 'status');
-    manual.replaceChildren();
-    manual.open = false;
-    manual.hidden = plan.manual.length === 0;
-    if (plan.manual.length) {
-      const list = createElement('ul');
-      plan.manual.forEach((label) => list.append(createElement('li', null, label)));
-      manual.append(
-        createElement('summary', null, `${plan.manual.length} fields need manual entry`),
-        createElement('p', null, 'These POC mappings have no supported profile in this test setup.'),
-        list,
-      );
-    }
     progress.textContent = 'Preparing your wallet request...';
     const timeout = window.setTimeout(() => {
       controller.abort(new Error('Wallet request expired. Please start again.'));

@@ -107,9 +107,7 @@
   font-size: 24px;
 }
 
-.form .eudi-wallet-v1-dialog p,
-.form .eudi-wallet-v1-dialog li,
-.eudi-wallet-v1-manual summary {
+.form .eudi-wallet-v1-dialog p {
   font-size: 14px;
   line-height: 1.6;
 }
@@ -141,15 +139,6 @@
   background: #fff;
 }
 
-.eudi-wallet-v1-manual {
-  margin-top: 20px;
-}
-
-.eudi-wallet-v1-manual summary {
-  color: #47546b;
-  cursor: pointer;
-}
-
 .form .eudi-wallet-v1 .eudi-wallet-v1-close {
   display: block;
   min-height: 44px;
@@ -164,8 +153,7 @@
 }
 
 .eudi-wallet-v1 button:focus-visible,
-.eudi-wallet-v1 a:focus-visible,
-.eudi-wallet-v1 summary:focus-visible {
+.eudi-wallet-v1 a:focus-visible {
   outline: 3px solid #fc0;
   outline-offset: 4px;
 }
