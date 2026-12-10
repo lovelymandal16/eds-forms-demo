@@ -101,6 +101,38 @@ async function validatePresentation(presentation, group, session, signal) {
   return claims;
 }
 
+async function checkWalletFailure(session, signal) {
+  const response = await request(`/ui/presentations/${encodeURIComponent(session.transactionId)}/events`, {
+    headers: { Accept: 'application/json' },
+  }, signal);
+  if (response.status === 404) throw new Error('The wallet request expired. Please start again.');
+  if (!response.ok) {
+    throw new Error(`The wallet request status could not be read (HTTP ${response.status}).`);
+  }
+  const result = await response.json();
+  if (result?.transaction_id !== session.transactionId || !Array.isArray(result.events)) {
+    throw new Error('The verifier returned an unexpected wallet request status.');
+  }
+  const failure = result.events.findLast((event) => (
+    event?.event === 'Wallet failed to post response'
+    || event?.event === 'FailedToRetrieve request'
+    || event?.event === 'Presentation expired'
+  ));
+  if (!failure) return;
+  if (failure.event === 'Presentation expired') {
+    throw new Error('The wallet request expired. Please start again.');
+  }
+  if (failure.event === 'FailedToRetrieve request') {
+    throw new Error('The wallet could not open the request. Please try again.');
+  }
+  if (typeof failure.cause === 'string'
+    && /ContainsInvalidKeyBindingJwt/.test(failure.cause)
+    && /'iat' is not with(?:in|ing) the acceptable time window/.test(failure.cause)) {
+    throw new Error('The verifier rejected the wallet timestamp. Synchronize the wallet device clock, then try again. No fields were changed.');
+  }
+  throw new Error('The verifier rejected the wallet presentation. No fields were changed.');
+}
+
 export async function readWalletResponse(session, groups, signal) {
   const response = await request(`/ui/presentations/${encodeURIComponent(session.transactionId)}`, {
     headers: { Accept: 'application/json' },
@@ -110,7 +142,10 @@ export async function readWalletResponse(session, groups, signal) {
     throw new Error(`The wallet result could not be read (HTTP ${response.status}).`);
   }
   const result = await response.json();
-  if (response.status === 400 && result.error === 'PresentationNotSubmitted') return null;
+  if (response.status === 400 && result.error === 'PresentationNotSubmitted') {
+    await checkWalletFailure(session, signal);
+    return null;
+  }
   if (!response.ok) throw new Error('The verifier rejected the wallet result.');
   if (result.error) {
     throw new Error(result.error === 'access_denied'
