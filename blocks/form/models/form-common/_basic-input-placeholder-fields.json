@@ -10,7 +10,7 @@
             "valueType": "string"
         },
         {
-            "...": "./_wallet-autofill-fields.json#/fields"
+            "...": "./_autofill-fields.json#/fields"
         }
     ]
 }

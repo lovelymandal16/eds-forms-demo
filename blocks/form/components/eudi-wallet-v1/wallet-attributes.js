@@ -1,3 +1,42 @@
+import getAutocomplete, { getAutofillPurpose } from '../../autofill.js';
+
+const AUTOCOMPLETE_MAPPINGS = {
+  'given-name': 'pid.given_name',
+  'family-name': 'pid.family_name',
+  bday: 'pid.birth_date',
+  email: 'pid.email_address',
+  tel: 'pid.mobile_phone_number',
+  'street-address': 'pid.address.street_address',
+  'address-level1': 'pid.resident_state',
+  'address-level2': 'pid.resident_city',
+  'postal-code': 'pid.resident_postal_code',
+  country: 'pid.resident_country',
+  organization: 'employee.employer_name',
+  'organization-title': 'employee.business_title',
+  'birth-place': 'pid.birth_place',
+  'birth-country': 'pid.place_of_birth.country',
+  nationality: 'pid.nationality',
+  'passport-number': 'passport.document_number',
+  'passport-issuing-country': 'passport.issuing_country',
+  'passport-issue-date': 'passport.issue_date',
+  'passport-expiry-date': 'passport.expiry_date',
+  'passport-issuing-authority': 'passport.issuing_authority',
+  'residence-since': 'residence.address_start_date',
+  'employee-id': 'employee.employee_id',
+  'work-location': 'employee.work_location',
+  'employment-start-date': 'employee.employment_start_date',
+  'employment-type': 'employee.employment_type',
+  qualification: 'learning.achievement_title',
+  'graduation-year': 'learning.graduation_year',
+  'qualification-country': 'learning.qualification_country',
+  'driving-licence-number': 'mdl.document_number',
+  'driving-licence-issuing-country': 'mdl.issuing_country',
+  'driving-licence-issuing-authority': 'mdl.issuing_authority',
+  'driving-licence-categories': 'mdl.driving_privileges',
+  'driving-licence-issue-date': 'mdl.issue_date',
+  'driving-licence-expiry-date': 'mdl.expiry_date',
+};
+
 const PROFILES = {
   pid: { format: 'dc+sd-jwt', type: 'urn:eudi:pid:1' },
   employee: {
@@ -73,13 +112,40 @@ function editable(target) {
     && target.enabled !== false && target.visible !== false;
 }
 
-export function collectWalletMappings(form) {
+function parseFieldMappings(configuration) {
+  if (configuration == null || configuration === '') return {};
+  let mappings;
+  try {
+    mappings = JSON.parse(configuration);
+  } catch {
+    throw new Error('Additional wallet field mappings must be a valid JSON object.');
+  }
+  if (!mappings || typeof mappings !== 'object' || Array.isArray(mappings)
+    || Object.entries(mappings).some(([name, key]) => !name.trim()
+      || typeof key !== 'string' || !/^[a-z_]+\.[a-z_.]+$/.test(key))) {
+    throw new Error('Additional wallet field mappings must map field names to wallet attribute names.');
+  }
+  return mappings;
+}
+
+export function collectWalletMappings(form, configuration) {
   const groups = new Map();
   const manual = [];
+  const bindings = parseFieldMappings(configuration);
+  const boundNames = new Set();
   visitFields(form, (target) => {
-    const properties = target.properties || {};
-    if (properties.walletAutofillEnabled !== true || !editable(target)) return;
-    const key = properties.walletAutofillField;
+    const autocomplete = getAutocomplete(target);
+    if (autocomplete.toLowerCase() === 'off' || !editable(target)) return;
+    const purpose = getAutofillPurpose(target);
+    const token = purpose.toLowerCase().split(/\s+/).filter((value) => value !== 'webauthn').at(-1);
+    const bound = Object.hasOwn(bindings, target.name);
+    if (bound && boundNames.has(target.name)) {
+      throw new Error('Additional wallet field mappings require unique form field names.');
+    }
+    if (bound) boundNames.add(target.name);
+    let key = Object.hasOwn(AUTOCOMPLETE_MAPPINGS, token)
+      ? AUTOCOMPLETE_MAPPINGS[token] : undefined;
+    if (bound) key = bindings[target.name];
     const profileId = typeof key === 'string' ? key.split('.')[0] : '';
     const attribute = typeof key === 'string' ? key.slice(profileId.length + 1) : '';
     const profile = Object.hasOwn(PROFILES, profileId) ? PROFILES[profileId] : undefined;
@@ -96,7 +162,7 @@ export function collectWalletMappings(form) {
       groups.set(queryKey, { id: `${profileId}_${groups.size}`, ...profile, mappings: [] });
     }
     groups.get(queryKey).mappings.push({
-      target, key, claimPath,
+      target, key, claimPath, autocomplete, purpose, name: target.name,
     });
   });
   return { groups: [...groups.values()], manual };
@@ -173,10 +239,12 @@ export function prefillWalletMappings(form, plan, claimsByGroup) {
   visitFields(form, (target) => currentTargets.set(target.id, target));
   plan.groups.forEach((group) => {
     const claims = claimsByGroup.get(group.id);
-    group.mappings.forEach(({ target, key, claimPath }) => {
+    group.mappings.forEach(({
+      target, key, claimPath, autocomplete, purpose, name,
+    }) => {
       if (currentTargets.get(target.id) !== target || !editable(target)
-        || target.properties?.walletAutofillEnabled !== true
-        || target.properties?.walletAutofillField !== key) {
+        || getAutocomplete(target) !== autocomplete || getAutofillPurpose(target) !== purpose
+        || target.name !== name) {
         unchanged += 1;
       } else if (!empty(target.value)) {
         unchanged += 1;

@@ -39,6 +39,13 @@
           "valueType": "string"
         },
         {
+          "component": "textarea",
+          "name": "walletFieldMappings",
+          "label": "Additional wallet field mappings",
+          "description": "Optional JSON overrides mapping field names to wallet attributes when the same autofill purpose has a different credential meaning. For example: {\"institution\":\"learning.awarding_institution\"}. Other fields use the component's generic-purpose mappings. Autofill must be enabled.",
+          "valueType": "string"
+        },
+        {
           "component": "boolean",
           "name": "visible",
           "label": "Show component",

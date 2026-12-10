@@ -81,7 +81,7 @@ export default function decorate(element, field, container, formId) {
       status.textContent = 'A wallet request is already open for this form.';
       return;
     }
-    const plan = collectWalletMappings(model.form);
+    const mappingConfiguration = model.properties?.walletFieldMappings;
     const controller = new AbortController();
     active = controller;
     dismissed = false;
@@ -112,6 +112,7 @@ export default function decorate(element, field, container, formId) {
     let failed = false;
     try {
       dialog.showModal();
+      const plan = collectWalletMappings(model.form, mappingConfiguration);
       const session = await createWalletRequest(plan.groups, controller.signal);
       controller.signal.throwIfAborted();
       qrUrl = URL.createObjectURL(session.qr);
@@ -133,6 +134,9 @@ export default function decorate(element, field, container, formId) {
       } while (claims === null);
       /* eslint-enable no-await-in-loop */
       if (!element.isConnected) throw new Error('The form changed. No fields were changed.');
+      if (model.properties?.walletFieldMappings !== mappingConfiguration) {
+        throw new Error('The wallet mappings changed. Please start again.');
+      }
       const result = prefillWalletMappings(model.form, plan, claims);
       const unchanged = result.unchanged === 1 ? 'field' : 'fields';
       status.textContent = `${result.filled} fields filled from your wallet. ${result.missing} mapped fields were not available or compatible. ${result.unchanged} ${unchanged} left unchanged. Review your details before continuing.`;

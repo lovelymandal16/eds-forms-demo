@@ -7,6 +7,7 @@ import GoogleReCaptcha from './integrations/recaptcha.js';
 import componentDecorator from './mappings.js';
 import { handleSubmit } from './submit.js';
 import DocBasedFormToAF from './transform.js';
+import getAutocomplete from './autofill.js';
 import {
   checkValidation,
   createButton,
@@ -172,7 +173,7 @@ function inputDecorator(field, element) {
       input.title = stripTags(field.tooltip, '');
     }
     input.readOnly = field.readOnly;
-    input.autocomplete = field.autoComplete ?? 'off';
+    input.autocomplete = getAutocomplete(field);
     input.disabled = field.enabled === false;
     if (field.fieldType === 'drop-down' && field.readOnly) {
       input.disabled = true;

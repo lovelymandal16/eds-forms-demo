@@ -480,262 +480,338 @@
       },
       {
         "component": "boolean",
-        "name": "walletAutofillEnabled",
+        "name": "autofillEnabled",
         "label": "Enable Autofill",
-        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "description": "Allow browser autofill using the native HTML autocomplete attribute.",
         "valueType": "boolean",
         "value": false
       },
       {
         "component": "select",
-        "name": "walletAutofillField",
+        "name": "autofillFieldKeyword",
         "label": "Autofill Attribute",
-        "description": "Logical wallet attribute, not a protocol claim path. POC options are issuer-dependent and may not be available from the test issuer. Missing wallet data must remain available for manual entry.",
+        "description": "Standard values set the HTML autocomplete token. Additional purposes use autocomplete=\"on\" and let the browser infer the field from its label, name, and context. Suggestions depend on browser support and saved information.",
         "valueType": "string",
         "condition": {
           "===": [
             {
-              "var": "walletAutofillEnabled"
+              "var": "autofillEnabled"
             },
             true
           ]
         },
         "options": [
           {
-            "name": "Select a wallet attribute",
-            "value": ""
+            "name": "Browser decides (on)",
+            "value": "on"
           },
           {
-            "name": "PID / Current family name (family_name)",
-            "value": "pid.family_name"
+            "name": "Full name (name)",
+            "value": "name"
           },
           {
-            "name": "PID / Current given name (given_name)",
-            "value": "pid.given_name"
+            "name": "Name prefix (honorific-prefix)",
+            "value": "honorific-prefix"
           },
           {
-            "name": "PID / Date of birth (birth_date)",
-            "value": "pid.birth_date"
+            "name": "First name (given-name)",
+            "value": "given-name"
           },
           {
-            "name": "PID / Place of birth (birth_place)",
-            "value": "pid.birth_place"
+            "name": "Middle name (additional-name)",
+            "value": "additional-name"
           },
           {
-            "name": "PID / Country of birth (place_of_birth.country)",
-            "value": "pid.place_of_birth.country"
+            "name": "Last name (family-name)",
+            "value": "family-name"
           },
           {
-            "name": "PID / Citizenship / nationalities (nationality)",
-            "value": "pid.nationality"
+            "name": "Name suffix (honorific-suffix)",
+            "value": "honorific-suffix"
           },
           {
-            "name": "PID / Full residence address (resident_address)",
-            "value": "pid.resident_address"
+            "name": "Nickname (nickname)",
+            "value": "nickname"
           },
           {
-            "name": "PID / Street address (address.street_address)",
-            "value": "pid.address.street_address"
+            "name": "Username (username)",
+            "value": "username"
           },
           {
-            "name": "PID / Country of residence (resident_country)",
-            "value": "pid.resident_country"
+            "name": "New password (new-password)",
+            "value": "new-password"
           },
           {
-            "name": "PID / State / province of residence (resident_state)",
-            "value": "pid.resident_state"
+            "name": "Current password (current-password)",
+            "value": "current-password"
           },
           {
-            "name": "PID / City of residence (resident_city)",
-            "value": "pid.resident_city"
+            "name": "One-time code (one-time-code)",
+            "value": "one-time-code"
           },
           {
-            "name": "PID / Postal code (resident_postal_code)",
-            "value": "pid.resident_postal_code"
+            "name": "Organization (organization)",
+            "value": "organization"
           },
           {
-            "name": "PID / Street name (resident_street)",
-            "value": "pid.resident_street"
+            "name": "Education organization (section-education organization)",
+            "value": "section-education organization"
           },
           {
-            "name": "PID / House number (resident_house_number)",
-            "value": "pid.resident_house_number"
+            "name": "Job title (organization-title)",
+            "value": "organization-title"
           },
           {
-            "name": "PID / Personal administrative number (personal_administrative_number)",
-            "value": "pid.personal_administrative_number"
+            "name": "Street address (street-address)",
+            "value": "street-address"
           },
           {
-            "name": "PID / Portrait (portrait)",
-            "value": "pid.portrait"
+            "name": "Address line 1 (address-line1)",
+            "value": "address-line1"
           },
           {
-            "name": "PID / Family name at birth (family_name_birth)",
-            "value": "pid.family_name_birth"
+            "name": "Address line 2 (address-line2)",
+            "value": "address-line2"
           },
           {
-            "name": "PID / Given name at birth (given_name_birth)",
-            "value": "pid.given_name_birth"
+            "name": "Address line 3 (address-line3)",
+            "value": "address-line3"
           },
           {
-            "name": "PID / Sex (sex)",
-            "value": "pid.sex"
+            "name": "State or province (address-level1)",
+            "value": "address-level1"
           },
           {
-            "name": "PID / Email address (email_address)",
-            "value": "pid.email_address"
+            "name": "City or locality (address-level2)",
+            "value": "address-level2"
           },
           {
-            "name": "PID / Mobile phone number (mobile_phone_number)",
-            "value": "pid.mobile_phone_number"
+            "name": "District (address-level3)",
+            "value": "address-level3"
           },
           {
-            "name": "Legal person / Current legal name",
-            "value": "legal_person.current_legal_name"
+            "name": "Subdistrict (address-level4)",
+            "value": "address-level4"
           },
           {
-            "name": "Legal person / Unique cross-border identifier",
-            "value": "legal_person.cross_border_identifier"
+            "name": "Address country code (country)",
+            "value": "country"
           },
           {
-            "name": "Legal person / Current address",
-            "value": "legal_person.current_address"
+            "name": "Address country name (country-name)",
+            "value": "country-name"
           },
           {
-            "name": "Legal person / VAT registration number",
-            "value": "legal_person.vat_registration_number"
+            "name": "Postal code (postal-code)",
+            "value": "postal-code"
           },
           {
-            "name": "Legal person / Tax reference number",
-            "value": "legal_person.tax_reference_number"
+            "name": "Telephone number (tel)",
+            "value": "tel"
           },
           {
-            "name": "Legal person / European Unique Identifier (EUID)",
-            "value": "legal_person.euid"
+            "name": "Telephone country code (tel-country-code)",
+            "value": "tel-country-code"
           },
           {
-            "name": "Legal person / Legal Entity Identifier (LEI)",
-            "value": "legal_person.lei"
+            "name": "National telephone number (tel-national)",
+            "value": "tel-national"
           },
           {
-            "name": "Legal person / EORI number",
-            "value": "legal_person.eori_number"
+            "name": "Telephone area code (tel-area-code)",
+            "value": "tel-area-code"
           },
           {
-            "name": "Legal person / Excise number",
-            "value": "legal_person.excise_number"
+            "name": "Local telephone number (tel-local)",
+            "value": "tel-local"
           },
           {
-            "name": "PID metadata / Issuing authority (issuing_authority)",
-            "value": "pid.metadata.issuing_authority"
+            "name": "Telephone local prefix (tel-local-prefix)",
+            "value": "tel-local-prefix"
           },
           {
-            "name": "PID metadata / Issuing country (issuing_country)",
-            "value": "pid.metadata.issuing_country"
+            "name": "Telephone local suffix (tel-local-suffix)",
+            "value": "tel-local-suffix"
           },
           {
-            "name": "PID metadata / Credential expiry date (expiry_date)",
-            "value": "pid.metadata.expiry_date"
+            "name": "Telephone extension (tel-extension)",
+            "value": "tel-extension"
           },
           {
-            "name": "PID metadata / Credential issuance date (issuance_date)",
-            "value": "pid.metadata.issuance_date"
+            "name": "Email address (email)",
+            "value": "email"
           },
           {
-            "name": "PID metadata / Credential document number - not passport number (document_number)",
-            "value": "pid.metadata.document_number"
+            "name": "Instant messaging address (impp)",
+            "value": "impp"
           },
           {
-            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
-            "value": "pid.metadata.issuing_jurisdiction"
+            "name": "Date of birth (bday)",
+            "value": "bday"
           },
           {
-            "name": "Passport (POC) / Passport number",
-            "value": "passport.document_number"
+            "name": "Birth day (bday-day)",
+            "value": "bday-day"
           },
           {
-            "name": "Passport (POC) / Issuing country",
-            "value": "passport.issuing_country"
+            "name": "Birth month (bday-month)",
+            "value": "bday-month"
           },
           {
-            "name": "Passport (POC) / Issue date",
-            "value": "passport.issue_date"
+            "name": "Birth year (bday-year)",
+            "value": "bday-year"
           },
           {
-            "name": "Passport (POC) / Expiry date",
-            "value": "passport.expiry_date"
+            "name": "Gender identity (sex)",
+            "value": "sex"
           },
           {
-            "name": "Passport (POC) / Issuing authority",
-            "value": "passport.issuing_authority"
+            "name": "Preferred language (language)",
+            "value": "language"
           },
           {
-            "name": "Residence (POC) / Resident at the current address since",
-            "value": "residence.address_start_date"
+            "name": "Website (url)",
+            "value": "url"
           },
           {
-            "name": "Employee ID / Employer name (employer_name)",
-            "value": "employee.employer_name"
+            "name": "Photo URL (photo)",
+            "value": "photo"
           },
           {
-            "name": "Employee ID / Employee ID (employee_id)",
-            "value": "employee.employee_id"
+            "name": "Cardholder name (cc-name)",
+            "value": "cc-name"
           },
           {
-            "name": "Employee ID / Employment start date (employment_start_date)",
-            "value": "employee.employment_start_date"
+            "name": "Cardholder first name (cc-given-name)",
+            "value": "cc-given-name"
           },
           {
-            "name": "Employee ID / Employment type (employment_type)",
-            "value": "employee.employment_type"
+            "name": "Cardholder middle name (cc-additional-name)",
+            "value": "cc-additional-name"
           },
           {
-            "name": "Employee ID (POC) / Job title (business_title)",
-            "value": "employee.business_title"
+            "name": "Cardholder last name (cc-family-name)",
+            "value": "cc-family-name"
           },
           {
-            "name": "Employee ID (POC) / Office / work location",
-            "value": "employee.work_location"
+            "name": "Card number (cc-number)",
+            "value": "cc-number"
           },
           {
-            "name": "Learning credential / Qualification title (achievement_title)",
-            "value": "learning.achievement_title"
+            "name": "Card expiry (cc-exp)",
+            "value": "cc-exp"
           },
           {
-            "name": "Learning credential (POC) / Awarding institution",
-            "value": "learning.awarding_institution"
+            "name": "Card expiry month (cc-exp-month)",
+            "value": "cc-exp-month"
           },
           {
-            "name": "Learning credential (POC) / Graduation year",
-            "value": "learning.graduation_year"
+            "name": "Card expiry year (cc-exp-year)",
+            "value": "cc-exp-year"
           },
           {
-            "name": "Learning credential (POC) / Country of qualification",
-            "value": "learning.qualification_country"
+            "name": "Card security code (cc-csc)",
+            "value": "cc-csc"
           },
           {
-            "name": "Driving licence / Licence number (document_number)",
-            "value": "mdl.document_number"
+            "name": "Card type (cc-type)",
+            "value": "cc-type"
           },
           {
-            "name": "Driving licence / Issuing country (issuing_country)",
-            "value": "mdl.issuing_country"
+            "name": "Transaction currency (transaction-currency)",
+            "value": "transaction-currency"
           },
           {
-            "name": "Driving licence / Issuing authority (issuing_authority)",
-            "value": "mdl.issuing_authority"
+            "name": "Transaction amount (transaction-amount)",
+            "value": "transaction-amount"
           },
           {
-            "name": "Driving licence / Vehicle categories (driving_privileges)",
-            "value": "mdl.driving_privileges"
+            "name": "Place of birth (browser heuristic)",
+            "value": "birth-place"
           },
           {
-            "name": "Driving licence / Issue date (issue_date)",
-            "value": "mdl.issue_date"
+            "name": "Country of birth (browser heuristic)",
+            "value": "birth-country"
           },
           {
-            "name": "Driving licence / Expiry date (expiry_date)",
-            "value": "mdl.expiry_date"
+            "name": "Nationality (browser heuristic)",
+            "value": "nationality"
+          },
+          {
+            "name": "Passport number (browser heuristic)",
+            "value": "passport-number"
+          },
+          {
+            "name": "Passport issuing country (browser heuristic)",
+            "value": "passport-issuing-country"
+          },
+          {
+            "name": "Passport issue date (browser heuristic)",
+            "value": "passport-issue-date"
+          },
+          {
+            "name": "Passport expiry date (browser heuristic)",
+            "value": "passport-expiry-date"
+          },
+          {
+            "name": "Passport issuing authority (browser heuristic)",
+            "value": "passport-issuing-authority"
+          },
+          {
+            "name": "Resident at this address since (browser heuristic)",
+            "value": "residence-since"
+          },
+          {
+            "name": "Employee ID (browser heuristic)",
+            "value": "employee-id"
+          },
+          {
+            "name": "Office or work location (browser heuristic)",
+            "value": "work-location"
+          },
+          {
+            "name": "Employment start date (browser heuristic)",
+            "value": "employment-start-date"
+          },
+          {
+            "name": "Employment type (browser heuristic)",
+            "value": "employment-type"
+          },
+          {
+            "name": "Qualification or degree (browser heuristic)",
+            "value": "qualification"
+          },
+          {
+            "name": "Graduation year (browser heuristic)",
+            "value": "graduation-year"
+          },
+          {
+            "name": "Country of qualification (browser heuristic)",
+            "value": "qualification-country"
+          },
+          {
+            "name": "Driving licence number (browser heuristic)",
+            "value": "driving-licence-number"
+          },
+          {
+            "name": "Driving licence issuing country (browser heuristic)",
+            "value": "driving-licence-issuing-country"
+          },
+          {
+            "name": "Driving licence issuing authority (browser heuristic)",
+            "value": "driving-licence-issuing-authority"
+          },
+          {
+            "name": "Driving licence categories (browser heuristic)",
+            "value": "driving-licence-categories"
+          },
+          {
+            "name": "Driving licence issue date (browser heuristic)",
+            "value": "driving-licence-issue-date"
+          },
+          {
+            "name": "Driving licence expiry date (browser heuristic)",
+            "value": "driving-licence-expiry-date"
           }
         ]
       },
@@ -960,262 +1036,338 @@
       },
       {
         "component": "boolean",
-        "name": "walletAutofillEnabled",
+        "name": "autofillEnabled",
         "label": "Enable Autofill",
-        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "description": "Allow browser autofill using the native HTML autocomplete attribute.",
         "valueType": "boolean",
         "value": false
       },
       {
         "component": "select",
-        "name": "walletAutofillField",
+        "name": "autofillFieldKeyword",
         "label": "Autofill Attribute",
-        "description": "Logical wallet attribute, not a protocol claim path. POC options are issuer-dependent and may not be available from the test issuer. Missing wallet data must remain available for manual entry.",
+        "description": "Standard values set the HTML autocomplete token. Additional purposes use autocomplete=\"on\" and let the browser infer the field from its label, name, and context. Suggestions depend on browser support and saved information.",
         "valueType": "string",
         "condition": {
           "===": [
             {
-              "var": "walletAutofillEnabled"
+              "var": "autofillEnabled"
             },
             true
           ]
         },
         "options": [
           {
-            "name": "Select a wallet attribute",
-            "value": ""
+            "name": "Browser decides (on)",
+            "value": "on"
           },
           {
-            "name": "PID / Current family name (family_name)",
-            "value": "pid.family_name"
+            "name": "Full name (name)",
+            "value": "name"
           },
           {
-            "name": "PID / Current given name (given_name)",
-            "value": "pid.given_name"
+            "name": "Name prefix (honorific-prefix)",
+            "value": "honorific-prefix"
           },
           {
-            "name": "PID / Date of birth (birth_date)",
-            "value": "pid.birth_date"
+            "name": "First name (given-name)",
+            "value": "given-name"
           },
           {
-            "name": "PID / Place of birth (birth_place)",
-            "value": "pid.birth_place"
+            "name": "Middle name (additional-name)",
+            "value": "additional-name"
           },
           {
-            "name": "PID / Country of birth (place_of_birth.country)",
-            "value": "pid.place_of_birth.country"
+            "name": "Last name (family-name)",
+            "value": "family-name"
           },
           {
-            "name": "PID / Citizenship / nationalities (nationality)",
-            "value": "pid.nationality"
+            "name": "Name suffix (honorific-suffix)",
+            "value": "honorific-suffix"
           },
           {
-            "name": "PID / Full residence address (resident_address)",
-            "value": "pid.resident_address"
+            "name": "Nickname (nickname)",
+            "value": "nickname"
           },
           {
-            "name": "PID / Street address (address.street_address)",
-            "value": "pid.address.street_address"
+            "name": "Username (username)",
+            "value": "username"
           },
           {
-            "name": "PID / Country of residence (resident_country)",
-            "value": "pid.resident_country"
+            "name": "New password (new-password)",
+            "value": "new-password"
           },
           {
-            "name": "PID / State / province of residence (resident_state)",
-            "value": "pid.resident_state"
+            "name": "Current password (current-password)",
+            "value": "current-password"
           },
           {
-            "name": "PID / City of residence (resident_city)",
-            "value": "pid.resident_city"
+            "name": "One-time code (one-time-code)",
+            "value": "one-time-code"
           },
           {
-            "name": "PID / Postal code (resident_postal_code)",
-            "value": "pid.resident_postal_code"
+            "name": "Organization (organization)",
+            "value": "organization"
           },
           {
-            "name": "PID / Street name (resident_street)",
-            "value": "pid.resident_street"
+            "name": "Education organization (section-education organization)",
+            "value": "section-education organization"
           },
           {
-            "name": "PID / House number (resident_house_number)",
-            "value": "pid.resident_house_number"
+            "name": "Job title (organization-title)",
+            "value": "organization-title"
           },
           {
-            "name": "PID / Personal administrative number (personal_administrative_number)",
-            "value": "pid.personal_administrative_number"
+            "name": "Street address (street-address)",
+            "value": "street-address"
           },
           {
-            "name": "PID / Portrait (portrait)",
-            "value": "pid.portrait"
+            "name": "Address line 1 (address-line1)",
+            "value": "address-line1"
           },
           {
-            "name": "PID / Family name at birth (family_name_birth)",
-            "value": "pid.family_name_birth"
+            "name": "Address line 2 (address-line2)",
+            "value": "address-line2"
           },
           {
-            "name": "PID / Given name at birth (given_name_birth)",
-            "value": "pid.given_name_birth"
+            "name": "Address line 3 (address-line3)",
+            "value": "address-line3"
           },
           {
-            "name": "PID / Sex (sex)",
-            "value": "pid.sex"
+            "name": "State or province (address-level1)",
+            "value": "address-level1"
           },
           {
-            "name": "PID / Email address (email_address)",
-            "value": "pid.email_address"
+            "name": "City or locality (address-level2)",
+            "value": "address-level2"
           },
           {
-            "name": "PID / Mobile phone number (mobile_phone_number)",
-            "value": "pid.mobile_phone_number"
+            "name": "District (address-level3)",
+            "value": "address-level3"
           },
           {
-            "name": "Legal person / Current legal name",
-            "value": "legal_person.current_legal_name"
+            "name": "Subdistrict (address-level4)",
+            "value": "address-level4"
           },
           {
-            "name": "Legal person / Unique cross-border identifier",
-            "value": "legal_person.cross_border_identifier"
+            "name": "Address country code (country)",
+            "value": "country"
           },
           {
-            "name": "Legal person / Current address",
-            "value": "legal_person.current_address"
+            "name": "Address country name (country-name)",
+            "value": "country-name"
           },
           {
-            "name": "Legal person / VAT registration number",
-            "value": "legal_person.vat_registration_number"
+            "name": "Postal code (postal-code)",
+            "value": "postal-code"
           },
           {
-            "name": "Legal person / Tax reference number",
-            "value": "legal_person.tax_reference_number"
+            "name": "Telephone number (tel)",
+            "value": "tel"
           },
           {
-            "name": "Legal person / European Unique Identifier (EUID)",
-            "value": "legal_person.euid"
+            "name": "Telephone country code (tel-country-code)",
+            "value": "tel-country-code"
           },
           {
-            "name": "Legal person / Legal Entity Identifier (LEI)",
-            "value": "legal_person.lei"
+            "name": "National telephone number (tel-national)",
+            "value": "tel-national"
           },
           {
-            "name": "Legal person / EORI number",
-            "value": "legal_person.eori_number"
+            "name": "Telephone area code (tel-area-code)",
+            "value": "tel-area-code"
           },
           {
-            "name": "Legal person / Excise number",
-            "value": "legal_person.excise_number"
+            "name": "Local telephone number (tel-local)",
+            "value": "tel-local"
           },
           {
-            "name": "PID metadata / Issuing authority (issuing_authority)",
-            "value": "pid.metadata.issuing_authority"
+            "name": "Telephone local prefix (tel-local-prefix)",
+            "value": "tel-local-prefix"
           },
           {
-            "name": "PID metadata / Issuing country (issuing_country)",
-            "value": "pid.metadata.issuing_country"
+            "name": "Telephone local suffix (tel-local-suffix)",
+            "value": "tel-local-suffix"
           },
           {
-            "name": "PID metadata / Credential expiry date (expiry_date)",
-            "value": "pid.metadata.expiry_date"
+            "name": "Telephone extension (tel-extension)",
+            "value": "tel-extension"
           },
           {
-            "name": "PID metadata / Credential issuance date (issuance_date)",
-            "value": "pid.metadata.issuance_date"
+            "name": "Email address (email)",
+            "value": "email"
           },
           {
-            "name": "PID metadata / Credential document number - not passport number (document_number)",
-            "value": "pid.metadata.document_number"
+            "name": "Instant messaging address (impp)",
+            "value": "impp"
           },
           {
-            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
-            "value": "pid.metadata.issuing_jurisdiction"
+            "name": "Date of birth (bday)",
+            "value": "bday"
           },
           {
-            "name": "Passport (POC) / Passport number",
-            "value": "passport.document_number"
+            "name": "Birth day (bday-day)",
+            "value": "bday-day"
           },
           {
-            "name": "Passport (POC) / Issuing country",
-            "value": "passport.issuing_country"
+            "name": "Birth month (bday-month)",
+            "value": "bday-month"
           },
           {
-            "name": "Passport (POC) / Issue date",
-            "value": "passport.issue_date"
+            "name": "Birth year (bday-year)",
+            "value": "bday-year"
           },
           {
-            "name": "Passport (POC) / Expiry date",
-            "value": "passport.expiry_date"
+            "name": "Gender identity (sex)",
+            "value": "sex"
           },
           {
-            "name": "Passport (POC) / Issuing authority",
-            "value": "passport.issuing_authority"
+            "name": "Preferred language (language)",
+            "value": "language"
           },
           {
-            "name": "Residence (POC) / Resident at the current address since",
-            "value": "residence.address_start_date"
+            "name": "Website (url)",
+            "value": "url"
           },
           {
-            "name": "Employee ID / Employer name (employer_name)",
-            "value": "employee.employer_name"
+            "name": "Photo URL (photo)",
+            "value": "photo"
           },
           {
-            "name": "Employee ID / Employee ID (employee_id)",
-            "value": "employee.employee_id"
+            "name": "Cardholder name (cc-name)",
+            "value": "cc-name"
           },
           {
-            "name": "Employee ID / Employment start date (employment_start_date)",
-            "value": "employee.employment_start_date"
+            "name": "Cardholder first name (cc-given-name)",
+            "value": "cc-given-name"
           },
           {
-            "name": "Employee ID / Employment type (employment_type)",
-            "value": "employee.employment_type"
+            "name": "Cardholder middle name (cc-additional-name)",
+            "value": "cc-additional-name"
           },
           {
-            "name": "Employee ID (POC) / Job title (business_title)",
-            "value": "employee.business_title"
+            "name": "Cardholder last name (cc-family-name)",
+            "value": "cc-family-name"
           },
           {
-            "name": "Employee ID (POC) / Office / work location",
-            "value": "employee.work_location"
+            "name": "Card number (cc-number)",
+            "value": "cc-number"
           },
           {
-            "name": "Learning credential / Qualification title (achievement_title)",
-            "value": "learning.achievement_title"
+            "name": "Card expiry (cc-exp)",
+            "value": "cc-exp"
           },
           {
-            "name": "Learning credential (POC) / Awarding institution",
-            "value": "learning.awarding_institution"
+            "name": "Card expiry month (cc-exp-month)",
+            "value": "cc-exp-month"
           },
           {
-            "name": "Learning credential (POC) / Graduation year",
-            "value": "learning.graduation_year"
+            "name": "Card expiry year (cc-exp-year)",
+            "value": "cc-exp-year"
           },
           {
-            "name": "Learning credential (POC) / Country of qualification",
-            "value": "learning.qualification_country"
+            "name": "Card security code (cc-csc)",
+            "value": "cc-csc"
           },
           {
-            "name": "Driving licence / Licence number (document_number)",
-            "value": "mdl.document_number"
+            "name": "Card type (cc-type)",
+            "value": "cc-type"
           },
           {
-            "name": "Driving licence / Issuing country (issuing_country)",
-            "value": "mdl.issuing_country"
+            "name": "Transaction currency (transaction-currency)",
+            "value": "transaction-currency"
           },
           {
-            "name": "Driving licence / Issuing authority (issuing_authority)",
-            "value": "mdl.issuing_authority"
+            "name": "Transaction amount (transaction-amount)",
+            "value": "transaction-amount"
           },
           {
-            "name": "Driving licence / Vehicle categories (driving_privileges)",
-            "value": "mdl.driving_privileges"
+            "name": "Place of birth (browser heuristic)",
+            "value": "birth-place"
           },
           {
-            "name": "Driving licence / Issue date (issue_date)",
-            "value": "mdl.issue_date"
+            "name": "Country of birth (browser heuristic)",
+            "value": "birth-country"
           },
           {
-            "name": "Driving licence / Expiry date (expiry_date)",
-            "value": "mdl.expiry_date"
+            "name": "Nationality (browser heuristic)",
+            "value": "nationality"
+          },
+          {
+            "name": "Passport number (browser heuristic)",
+            "value": "passport-number"
+          },
+          {
+            "name": "Passport issuing country (browser heuristic)",
+            "value": "passport-issuing-country"
+          },
+          {
+            "name": "Passport issue date (browser heuristic)",
+            "value": "passport-issue-date"
+          },
+          {
+            "name": "Passport expiry date (browser heuristic)",
+            "value": "passport-expiry-date"
+          },
+          {
+            "name": "Passport issuing authority (browser heuristic)",
+            "value": "passport-issuing-authority"
+          },
+          {
+            "name": "Resident at this address since (browser heuristic)",
+            "value": "residence-since"
+          },
+          {
+            "name": "Employee ID (browser heuristic)",
+            "value": "employee-id"
+          },
+          {
+            "name": "Office or work location (browser heuristic)",
+            "value": "work-location"
+          },
+          {
+            "name": "Employment start date (browser heuristic)",
+            "value": "employment-start-date"
+          },
+          {
+            "name": "Employment type (browser heuristic)",
+            "value": "employment-type"
+          },
+          {
+            "name": "Qualification or degree (browser heuristic)",
+            "value": "qualification"
+          },
+          {
+            "name": "Graduation year (browser heuristic)",
+            "value": "graduation-year"
+          },
+          {
+            "name": "Country of qualification (browser heuristic)",
+            "value": "qualification-country"
+          },
+          {
+            "name": "Driving licence number (browser heuristic)",
+            "value": "driving-licence-number"
+          },
+          {
+            "name": "Driving licence issuing country (browser heuristic)",
+            "value": "driving-licence-issuing-country"
+          },
+          {
+            "name": "Driving licence issuing authority (browser heuristic)",
+            "value": "driving-licence-issuing-authority"
+          },
+          {
+            "name": "Driving licence categories (browser heuristic)",
+            "value": "driving-licence-categories"
+          },
+          {
+            "name": "Driving licence issue date (browser heuristic)",
+            "value": "driving-licence-issue-date"
+          },
+          {
+            "name": "Driving licence expiry date (browser heuristic)",
+            "value": "driving-licence-expiry-date"
           }
         ]
       },
@@ -1444,262 +1596,338 @@
       },
       {
         "component": "boolean",
-        "name": "walletAutofillEnabled",
+        "name": "autofillEnabled",
         "label": "Enable Autofill",
-        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "description": "Allow browser autofill using the native HTML autocomplete attribute.",
         "valueType": "boolean",
         "value": false
       },
       {
         "component": "select",
-        "name": "walletAutofillField",
+        "name": "autofillFieldKeyword",
         "label": "Autofill Attribute",
-        "description": "Logical wallet attribute, not a protocol claim path. POC options are issuer-dependent and may not be available from the test issuer. Missing wallet data must remain available for manual entry.",
+        "description": "Standard values set the HTML autocomplete token. Additional purposes use autocomplete=\"on\" and let the browser infer the field from its label, name, and context. Suggestions depend on browser support and saved information.",
         "valueType": "string",
         "condition": {
           "===": [
             {
-              "var": "walletAutofillEnabled"
+              "var": "autofillEnabled"
             },
             true
           ]
         },
         "options": [
           {
-            "name": "Select a wallet attribute",
-            "value": ""
+            "name": "Browser decides (on)",
+            "value": "on"
           },
           {
-            "name": "PID / Current family name (family_name)",
-            "value": "pid.family_name"
+            "name": "Full name (name)",
+            "value": "name"
           },
           {
-            "name": "PID / Current given name (given_name)",
-            "value": "pid.given_name"
+            "name": "Name prefix (honorific-prefix)",
+            "value": "honorific-prefix"
           },
           {
-            "name": "PID / Date of birth (birth_date)",
-            "value": "pid.birth_date"
+            "name": "First name (given-name)",
+            "value": "given-name"
           },
           {
-            "name": "PID / Place of birth (birth_place)",
-            "value": "pid.birth_place"
+            "name": "Middle name (additional-name)",
+            "value": "additional-name"
           },
           {
-            "name": "PID / Country of birth (place_of_birth.country)",
-            "value": "pid.place_of_birth.country"
+            "name": "Last name (family-name)",
+            "value": "family-name"
           },
           {
-            "name": "PID / Citizenship / nationalities (nationality)",
-            "value": "pid.nationality"
+            "name": "Name suffix (honorific-suffix)",
+            "value": "honorific-suffix"
           },
           {
-            "name": "PID / Full residence address (resident_address)",
-            "value": "pid.resident_address"
+            "name": "Nickname (nickname)",
+            "value": "nickname"
           },
           {
-            "name": "PID / Street address (address.street_address)",
-            "value": "pid.address.street_address"
+            "name": "Username (username)",
+            "value": "username"
           },
           {
-            "name": "PID / Country of residence (resident_country)",
-            "value": "pid.resident_country"
+            "name": "New password (new-password)",
+            "value": "new-password"
           },
           {
-            "name": "PID / State / province of residence (resident_state)",
-            "value": "pid.resident_state"
+            "name": "Current password (current-password)",
+            "value": "current-password"
           },
           {
-            "name": "PID / City of residence (resident_city)",
-            "value": "pid.resident_city"
+            "name": "One-time code (one-time-code)",
+            "value": "one-time-code"
           },
           {
-            "name": "PID / Postal code (resident_postal_code)",
-            "value": "pid.resident_postal_code"
+            "name": "Organization (organization)",
+            "value": "organization"
           },
           {
-            "name": "PID / Street name (resident_street)",
-            "value": "pid.resident_street"
+            "name": "Education organization (section-education organization)",
+            "value": "section-education organization"
           },
           {
-            "name": "PID / House number (resident_house_number)",
-            "value": "pid.resident_house_number"
+            "name": "Job title (organization-title)",
+            "value": "organization-title"
           },
           {
-            "name": "PID / Personal administrative number (personal_administrative_number)",
-            "value": "pid.personal_administrative_number"
+            "name": "Street address (street-address)",
+            "value": "street-address"
           },
           {
-            "name": "PID / Portrait (portrait)",
-            "value": "pid.portrait"
+            "name": "Address line 1 (address-line1)",
+            "value": "address-line1"
           },
           {
-            "name": "PID / Family name at birth (family_name_birth)",
-            "value": "pid.family_name_birth"
+            "name": "Address line 2 (address-line2)",
+            "value": "address-line2"
           },
           {
-            "name": "PID / Given name at birth (given_name_birth)",
-            "value": "pid.given_name_birth"
+            "name": "Address line 3 (address-line3)",
+            "value": "address-line3"
           },
           {
-            "name": "PID / Sex (sex)",
-            "value": "pid.sex"
+            "name": "State or province (address-level1)",
+            "value": "address-level1"
           },
           {
-            "name": "PID / Email address (email_address)",
-            "value": "pid.email_address"
+            "name": "City or locality (address-level2)",
+            "value": "address-level2"
           },
           {
-            "name": "PID / Mobile phone number (mobile_phone_number)",
-            "value": "pid.mobile_phone_number"
+            "name": "District (address-level3)",
+            "value": "address-level3"
           },
           {
-            "name": "Legal person / Current legal name",
-            "value": "legal_person.current_legal_name"
+            "name": "Subdistrict (address-level4)",
+            "value": "address-level4"
           },
           {
-            "name": "Legal person / Unique cross-border identifier",
-            "value": "legal_person.cross_border_identifier"
+            "name": "Address country code (country)",
+            "value": "country"
           },
           {
-            "name": "Legal person / Current address",
-            "value": "legal_person.current_address"
+            "name": "Address country name (country-name)",
+            "value": "country-name"
           },
           {
-            "name": "Legal person / VAT registration number",
-            "value": "legal_person.vat_registration_number"
+            "name": "Postal code (postal-code)",
+            "value": "postal-code"
           },
           {
-            "name": "Legal person / Tax reference number",
-            "value": "legal_person.tax_reference_number"
+            "name": "Telephone number (tel)",
+            "value": "tel"
           },
           {
-            "name": "Legal person / European Unique Identifier (EUID)",
-            "value": "legal_person.euid"
+            "name": "Telephone country code (tel-country-code)",
+            "value": "tel-country-code"
           },
           {
-            "name": "Legal person / Legal Entity Identifier (LEI)",
-            "value": "legal_person.lei"
+            "name": "National telephone number (tel-national)",
+            "value": "tel-national"
           },
           {
-            "name": "Legal person / EORI number",
-            "value": "legal_person.eori_number"
+            "name": "Telephone area code (tel-area-code)",
+            "value": "tel-area-code"
           },
           {
-            "name": "Legal person / Excise number",
-            "value": "legal_person.excise_number"
+            "name": "Local telephone number (tel-local)",
+            "value": "tel-local"
           },
           {
-            "name": "PID metadata / Issuing authority (issuing_authority)",
-            "value": "pid.metadata.issuing_authority"
+            "name": "Telephone local prefix (tel-local-prefix)",
+            "value": "tel-local-prefix"
           },
           {
-            "name": "PID metadata / Issuing country (issuing_country)",
-            "value": "pid.metadata.issuing_country"
+            "name": "Telephone local suffix (tel-local-suffix)",
+            "value": "tel-local-suffix"
           },
           {
-            "name": "PID metadata / Credential expiry date (expiry_date)",
-            "value": "pid.metadata.expiry_date"
+            "name": "Telephone extension (tel-extension)",
+            "value": "tel-extension"
           },
           {
-            "name": "PID metadata / Credential issuance date (issuance_date)",
-            "value": "pid.metadata.issuance_date"
+            "name": "Email address (email)",
+            "value": "email"
           },
           {
-            "name": "PID metadata / Credential document number - not passport number (document_number)",
-            "value": "pid.metadata.document_number"
+            "name": "Instant messaging address (impp)",
+            "value": "impp"
           },
           {
-            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
-            "value": "pid.metadata.issuing_jurisdiction"
+            "name": "Date of birth (bday)",
+            "value": "bday"
           },
           {
-            "name": "Passport (POC) / Passport number",
-            "value": "passport.document_number"
+            "name": "Birth day (bday-day)",
+            "value": "bday-day"
           },
           {
-            "name": "Passport (POC) / Issuing country",
-            "value": "passport.issuing_country"
+            "name": "Birth month (bday-month)",
+            "value": "bday-month"
           },
           {
-            "name": "Passport (POC) / Issue date",
-            "value": "passport.issue_date"
+            "name": "Birth year (bday-year)",
+            "value": "bday-year"
           },
           {
-            "name": "Passport (POC) / Expiry date",
-            "value": "passport.expiry_date"
+            "name": "Gender identity (sex)",
+            "value": "sex"
           },
           {
-            "name": "Passport (POC) / Issuing authority",
-            "value": "passport.issuing_authority"
+            "name": "Preferred language (language)",
+            "value": "language"
           },
           {
-            "name": "Residence (POC) / Resident at the current address since",
-            "value": "residence.address_start_date"
+            "name": "Website (url)",
+            "value": "url"
           },
           {
-            "name": "Employee ID / Employer name (employer_name)",
-            "value": "employee.employer_name"
+            "name": "Photo URL (photo)",
+            "value": "photo"
           },
           {
-            "name": "Employee ID / Employee ID (employee_id)",
-            "value": "employee.employee_id"
+            "name": "Cardholder name (cc-name)",
+            "value": "cc-name"
           },
           {
-            "name": "Employee ID / Employment start date (employment_start_date)",
-            "value": "employee.employment_start_date"
+            "name": "Cardholder first name (cc-given-name)",
+            "value": "cc-given-name"
           },
           {
-            "name": "Employee ID / Employment type (employment_type)",
-            "value": "employee.employment_type"
+            "name": "Cardholder middle name (cc-additional-name)",
+            "value": "cc-additional-name"
           },
           {
-            "name": "Employee ID (POC) / Job title (business_title)",
-            "value": "employee.business_title"
+            "name": "Cardholder last name (cc-family-name)",
+            "value": "cc-family-name"
           },
           {
-            "name": "Employee ID (POC) / Office / work location",
-            "value": "employee.work_location"
+            "name": "Card number (cc-number)",
+            "value": "cc-number"
           },
           {
-            "name": "Learning credential / Qualification title (achievement_title)",
-            "value": "learning.achievement_title"
+            "name": "Card expiry (cc-exp)",
+            "value": "cc-exp"
           },
           {
-            "name": "Learning credential (POC) / Awarding institution",
-            "value": "learning.awarding_institution"
+            "name": "Card expiry month (cc-exp-month)",
+            "value": "cc-exp-month"
           },
           {
-            "name": "Learning credential (POC) / Graduation year",
-            "value": "learning.graduation_year"
+            "name": "Card expiry year (cc-exp-year)",
+            "value": "cc-exp-year"
           },
           {
-            "name": "Learning credential (POC) / Country of qualification",
-            "value": "learning.qualification_country"
+            "name": "Card security code (cc-csc)",
+            "value": "cc-csc"
           },
           {
-            "name": "Driving licence / Licence number (document_number)",
-            "value": "mdl.document_number"
+            "name": "Card type (cc-type)",
+            "value": "cc-type"
           },
           {
-            "name": "Driving licence / Issuing country (issuing_country)",
-            "value": "mdl.issuing_country"
+            "name": "Transaction currency (transaction-currency)",
+            "value": "transaction-currency"
           },
           {
-            "name": "Driving licence / Issuing authority (issuing_authority)",
-            "value": "mdl.issuing_authority"
+            "name": "Transaction amount (transaction-amount)",
+            "value": "transaction-amount"
           },
           {
-            "name": "Driving licence / Vehicle categories (driving_privileges)",
-            "value": "mdl.driving_privileges"
+            "name": "Place of birth (browser heuristic)",
+            "value": "birth-place"
           },
           {
-            "name": "Driving licence / Issue date (issue_date)",
-            "value": "mdl.issue_date"
+            "name": "Country of birth (browser heuristic)",
+            "value": "birth-country"
           },
           {
-            "name": "Driving licence / Expiry date (expiry_date)",
-            "value": "mdl.expiry_date"
+            "name": "Nationality (browser heuristic)",
+            "value": "nationality"
+          },
+          {
+            "name": "Passport number (browser heuristic)",
+            "value": "passport-number"
+          },
+          {
+            "name": "Passport issuing country (browser heuristic)",
+            "value": "passport-issuing-country"
+          },
+          {
+            "name": "Passport issue date (browser heuristic)",
+            "value": "passport-issue-date"
+          },
+          {
+            "name": "Passport expiry date (browser heuristic)",
+            "value": "passport-expiry-date"
+          },
+          {
+            "name": "Passport issuing authority (browser heuristic)",
+            "value": "passport-issuing-authority"
+          },
+          {
+            "name": "Resident at this address since (browser heuristic)",
+            "value": "residence-since"
+          },
+          {
+            "name": "Employee ID (browser heuristic)",
+            "value": "employee-id"
+          },
+          {
+            "name": "Office or work location (browser heuristic)",
+            "value": "work-location"
+          },
+          {
+            "name": "Employment start date (browser heuristic)",
+            "value": "employment-start-date"
+          },
+          {
+            "name": "Employment type (browser heuristic)",
+            "value": "employment-type"
+          },
+          {
+            "name": "Qualification or degree (browser heuristic)",
+            "value": "qualification"
+          },
+          {
+            "name": "Graduation year (browser heuristic)",
+            "value": "graduation-year"
+          },
+          {
+            "name": "Country of qualification (browser heuristic)",
+            "value": "qualification-country"
+          },
+          {
+            "name": "Driving licence number (browser heuristic)",
+            "value": "driving-licence-number"
+          },
+          {
+            "name": "Driving licence issuing country (browser heuristic)",
+            "value": "driving-licence-issuing-country"
+          },
+          {
+            "name": "Driving licence issuing authority (browser heuristic)",
+            "value": "driving-licence-issuing-authority"
+          },
+          {
+            "name": "Driving licence categories (browser heuristic)",
+            "value": "driving-licence-categories"
+          },
+          {
+            "name": "Driving licence issue date (browser heuristic)",
+            "value": "driving-licence-issue-date"
+          },
+          {
+            "name": "Driving licence expiry date (browser heuristic)",
+            "value": "driving-licence-expiry-date"
           }
         ]
       },
@@ -1964,262 +2192,338 @@
       },
       {
         "component": "boolean",
-        "name": "walletAutofillEnabled",
+        "name": "autofillEnabled",
         "label": "Enable Autofill",
-        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "description": "Allow browser autofill using the native HTML autocomplete attribute.",
         "valueType": "boolean",
         "value": false
       },
       {
         "component": "select",
-        "name": "walletAutofillField",
+        "name": "autofillFieldKeyword",
         "label": "Autofill Attribute",
-        "description": "Logical wallet attribute, not a protocol claim path. POC options are issuer-dependent and may not be available from the test issuer. Missing wallet data must remain available for manual entry.",
+        "description": "Standard values set the HTML autocomplete token. Additional purposes use autocomplete=\"on\" and let the browser infer the field from its label, name, and context. Suggestions depend on browser support and saved information.",
         "valueType": "string",
         "condition": {
           "===": [
             {
-              "var": "walletAutofillEnabled"
+              "var": "autofillEnabled"
             },
             true
           ]
         },
         "options": [
           {
-            "name": "Select a wallet attribute",
-            "value": ""
+            "name": "Browser decides (on)",
+            "value": "on"
           },
           {
-            "name": "PID / Current family name (family_name)",
-            "value": "pid.family_name"
+            "name": "Full name (name)",
+            "value": "name"
           },
           {
-            "name": "PID / Current given name (given_name)",
-            "value": "pid.given_name"
+            "name": "Name prefix (honorific-prefix)",
+            "value": "honorific-prefix"
           },
           {
-            "name": "PID / Date of birth (birth_date)",
-            "value": "pid.birth_date"
+            "name": "First name (given-name)",
+            "value": "given-name"
           },
           {
-            "name": "PID / Place of birth (birth_place)",
-            "value": "pid.birth_place"
+            "name": "Middle name (additional-name)",
+            "value": "additional-name"
           },
           {
-            "name": "PID / Country of birth (place_of_birth.country)",
-            "value": "pid.place_of_birth.country"
+            "name": "Last name (family-name)",
+            "value": "family-name"
           },
           {
-            "name": "PID / Citizenship / nationalities (nationality)",
-            "value": "pid.nationality"
+            "name": "Name suffix (honorific-suffix)",
+            "value": "honorific-suffix"
           },
           {
-            "name": "PID / Full residence address (resident_address)",
-            "value": "pid.resident_address"
+            "name": "Nickname (nickname)",
+            "value": "nickname"
           },
           {
-            "name": "PID / Street address (address.street_address)",
-            "value": "pid.address.street_address"
+            "name": "Username (username)",
+            "value": "username"
           },
           {
-            "name": "PID / Country of residence (resident_country)",
-            "value": "pid.resident_country"
+            "name": "New password (new-password)",
+            "value": "new-password"
           },
           {
-            "name": "PID / State / province of residence (resident_state)",
-            "value": "pid.resident_state"
+            "name": "Current password (current-password)",
+            "value": "current-password"
           },
           {
-            "name": "PID / City of residence (resident_city)",
-            "value": "pid.resident_city"
+            "name": "One-time code (one-time-code)",
+            "value": "one-time-code"
           },
           {
-            "name": "PID / Postal code (resident_postal_code)",
-            "value": "pid.resident_postal_code"
+            "name": "Organization (organization)",
+            "value": "organization"
           },
           {
-            "name": "PID / Street name (resident_street)",
-            "value": "pid.resident_street"
+            "name": "Education organization (section-education organization)",
+            "value": "section-education organization"
           },
           {
-            "name": "PID / House number (resident_house_number)",
-            "value": "pid.resident_house_number"
+            "name": "Job title (organization-title)",
+            "value": "organization-title"
           },
           {
-            "name": "PID / Personal administrative number (personal_administrative_number)",
-            "value": "pid.personal_administrative_number"
+            "name": "Street address (street-address)",
+            "value": "street-address"
           },
           {
-            "name": "PID / Portrait (portrait)",
-            "value": "pid.portrait"
+            "name": "Address line 1 (address-line1)",
+            "value": "address-line1"
           },
           {
-            "name": "PID / Family name at birth (family_name_birth)",
-            "value": "pid.family_name_birth"
+            "name": "Address line 2 (address-line2)",
+            "value": "address-line2"
           },
           {
-            "name": "PID / Given name at birth (given_name_birth)",
-            "value": "pid.given_name_birth"
+            "name": "Address line 3 (address-line3)",
+            "value": "address-line3"
           },
           {
-            "name": "PID / Sex (sex)",
-            "value": "pid.sex"
+            "name": "State or province (address-level1)",
+            "value": "address-level1"
           },
           {
-            "name": "PID / Email address (email_address)",
-            "value": "pid.email_address"
+            "name": "City or locality (address-level2)",
+            "value": "address-level2"
           },
           {
-            "name": "PID / Mobile phone number (mobile_phone_number)",
-            "value": "pid.mobile_phone_number"
+            "name": "District (address-level3)",
+            "value": "address-level3"
           },
           {
-            "name": "Legal person / Current legal name",
-            "value": "legal_person.current_legal_name"
+            "name": "Subdistrict (address-level4)",
+            "value": "address-level4"
           },
           {
-            "name": "Legal person / Unique cross-border identifier",
-            "value": "legal_person.cross_border_identifier"
+            "name": "Address country code (country)",
+            "value": "country"
           },
           {
-            "name": "Legal person / Current address",
-            "value": "legal_person.current_address"
+            "name": "Address country name (country-name)",
+            "value": "country-name"
           },
           {
-            "name": "Legal person / VAT registration number",
-            "value": "legal_person.vat_registration_number"
+            "name": "Postal code (postal-code)",
+            "value": "postal-code"
           },
           {
-            "name": "Legal person / Tax reference number",
-            "value": "legal_person.tax_reference_number"
+            "name": "Telephone number (tel)",
+            "value": "tel"
           },
           {
-            "name": "Legal person / European Unique Identifier (EUID)",
-            "value": "legal_person.euid"
+            "name": "Telephone country code (tel-country-code)",
+            "value": "tel-country-code"
           },
           {
-            "name": "Legal person / Legal Entity Identifier (LEI)",
-            "value": "legal_person.lei"
+            "name": "National telephone number (tel-national)",
+            "value": "tel-national"
           },
           {
-            "name": "Legal person / EORI number",
-            "value": "legal_person.eori_number"
+            "name": "Telephone area code (tel-area-code)",
+            "value": "tel-area-code"
           },
           {
-            "name": "Legal person / Excise number",
-            "value": "legal_person.excise_number"
+            "name": "Local telephone number (tel-local)",
+            "value": "tel-local"
           },
           {
-            "name": "PID metadata / Issuing authority (issuing_authority)",
-            "value": "pid.metadata.issuing_authority"
+            "name": "Telephone local prefix (tel-local-prefix)",
+            "value": "tel-local-prefix"
           },
           {
-            "name": "PID metadata / Issuing country (issuing_country)",
-            "value": "pid.metadata.issuing_country"
+            "name": "Telephone local suffix (tel-local-suffix)",
+            "value": "tel-local-suffix"
           },
           {
-            "name": "PID metadata / Credential expiry date (expiry_date)",
-            "value": "pid.metadata.expiry_date"
+            "name": "Telephone extension (tel-extension)",
+            "value": "tel-extension"
           },
           {
-            "name": "PID metadata / Credential issuance date (issuance_date)",
-            "value": "pid.metadata.issuance_date"
+            "name": "Email address (email)",
+            "value": "email"
           },
           {
-            "name": "PID metadata / Credential document number - not passport number (document_number)",
-            "value": "pid.metadata.document_number"
+            "name": "Instant messaging address (impp)",
+            "value": "impp"
           },
           {
-            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
-            "value": "pid.metadata.issuing_jurisdiction"
+            "name": "Date of birth (bday)",
+            "value": "bday"
           },
           {
-            "name": "Passport (POC) / Passport number",
-            "value": "passport.document_number"
+            "name": "Birth day (bday-day)",
+            "value": "bday-day"
           },
           {
-            "name": "Passport (POC) / Issuing country",
-            "value": "passport.issuing_country"
+            "name": "Birth month (bday-month)",
+            "value": "bday-month"
           },
           {
-            "name": "Passport (POC) / Issue date",
-            "value": "passport.issue_date"
+            "name": "Birth year (bday-year)",
+            "value": "bday-year"
           },
           {
-            "name": "Passport (POC) / Expiry date",
-            "value": "passport.expiry_date"
+            "name": "Gender identity (sex)",
+            "value": "sex"
           },
           {
-            "name": "Passport (POC) / Issuing authority",
-            "value": "passport.issuing_authority"
+            "name": "Preferred language (language)",
+            "value": "language"
           },
           {
-            "name": "Residence (POC) / Resident at the current address since",
-            "value": "residence.address_start_date"
+            "name": "Website (url)",
+            "value": "url"
           },
           {
-            "name": "Employee ID / Employer name (employer_name)",
-            "value": "employee.employer_name"
+            "name": "Photo URL (photo)",
+            "value": "photo"
           },
           {
-            "name": "Employee ID / Employee ID (employee_id)",
-            "value": "employee.employee_id"
+            "name": "Cardholder name (cc-name)",
+            "value": "cc-name"
           },
           {
-            "name": "Employee ID / Employment start date (employment_start_date)",
-            "value": "employee.employment_start_date"
+            "name": "Cardholder first name (cc-given-name)",
+            "value": "cc-given-name"
           },
           {
-            "name": "Employee ID / Employment type (employment_type)",
-            "value": "employee.employment_type"
+            "name": "Cardholder middle name (cc-additional-name)",
+            "value": "cc-additional-name"
           },
           {
-            "name": "Employee ID (POC) / Job title (business_title)",
-            "value": "employee.business_title"
+            "name": "Cardholder last name (cc-family-name)",
+            "value": "cc-family-name"
           },
           {
-            "name": "Employee ID (POC) / Office / work location",
-            "value": "employee.work_location"
+            "name": "Card number (cc-number)",
+            "value": "cc-number"
           },
           {
-            "name": "Learning credential / Qualification title (achievement_title)",
-            "value": "learning.achievement_title"
+            "name": "Card expiry (cc-exp)",
+            "value": "cc-exp"
           },
           {
-            "name": "Learning credential (POC) / Awarding institution",
-            "value": "learning.awarding_institution"
+            "name": "Card expiry month (cc-exp-month)",
+            "value": "cc-exp-month"
           },
           {
-            "name": "Learning credential (POC) / Graduation year",
-            "value": "learning.graduation_year"
+            "name": "Card expiry year (cc-exp-year)",
+            "value": "cc-exp-year"
           },
           {
-            "name": "Learning credential (POC) / Country of qualification",
-            "value": "learning.qualification_country"
+            "name": "Card security code (cc-csc)",
+            "value": "cc-csc"
           },
           {
-            "name": "Driving licence / Licence number (document_number)",
-            "value": "mdl.document_number"
+            "name": "Card type (cc-type)",
+            "value": "cc-type"
           },
           {
-            "name": "Driving licence / Issuing country (issuing_country)",
-            "value": "mdl.issuing_country"
+            "name": "Transaction currency (transaction-currency)",
+            "value": "transaction-currency"
           },
           {
-            "name": "Driving licence / Issuing authority (issuing_authority)",
-            "value": "mdl.issuing_authority"
+            "name": "Transaction amount (transaction-amount)",
+            "value": "transaction-amount"
           },
           {
-            "name": "Driving licence / Vehicle categories (driving_privileges)",
-            "value": "mdl.driving_privileges"
+            "name": "Place of birth (browser heuristic)",
+            "value": "birth-place"
           },
           {
-            "name": "Driving licence / Issue date (issue_date)",
-            "value": "mdl.issue_date"
+            "name": "Country of birth (browser heuristic)",
+            "value": "birth-country"
           },
           {
-            "name": "Driving licence / Expiry date (expiry_date)",
-            "value": "mdl.expiry_date"
+            "name": "Nationality (browser heuristic)",
+            "value": "nationality"
+          },
+          {
+            "name": "Passport number (browser heuristic)",
+            "value": "passport-number"
+          },
+          {
+            "name": "Passport issuing country (browser heuristic)",
+            "value": "passport-issuing-country"
+          },
+          {
+            "name": "Passport issue date (browser heuristic)",
+            "value": "passport-issue-date"
+          },
+          {
+            "name": "Passport expiry date (browser heuristic)",
+            "value": "passport-expiry-date"
+          },
+          {
+            "name": "Passport issuing authority (browser heuristic)",
+            "value": "passport-issuing-authority"
+          },
+          {
+            "name": "Resident at this address since (browser heuristic)",
+            "value": "residence-since"
+          },
+          {
+            "name": "Employee ID (browser heuristic)",
+            "value": "employee-id"
+          },
+          {
+            "name": "Office or work location (browser heuristic)",
+            "value": "work-location"
+          },
+          {
+            "name": "Employment start date (browser heuristic)",
+            "value": "employment-start-date"
+          },
+          {
+            "name": "Employment type (browser heuristic)",
+            "value": "employment-type"
+          },
+          {
+            "name": "Qualification or degree (browser heuristic)",
+            "value": "qualification"
+          },
+          {
+            "name": "Graduation year (browser heuristic)",
+            "value": "graduation-year"
+          },
+          {
+            "name": "Country of qualification (browser heuristic)",
+            "value": "qualification-country"
+          },
+          {
+            "name": "Driving licence number (browser heuristic)",
+            "value": "driving-licence-number"
+          },
+          {
+            "name": "Driving licence issuing country (browser heuristic)",
+            "value": "driving-licence-issuing-country"
+          },
+          {
+            "name": "Driving licence issuing authority (browser heuristic)",
+            "value": "driving-licence-issuing-authority"
+          },
+          {
+            "name": "Driving licence categories (browser heuristic)",
+            "value": "driving-licence-categories"
+          },
+          {
+            "name": "Driving licence issue date (browser heuristic)",
+            "value": "driving-licence-issue-date"
+          },
+          {
+            "name": "Driving licence expiry date (browser heuristic)",
+            "value": "driving-licence-expiry-date"
           }
         ]
       },
@@ -2441,262 +2745,338 @@
       },
       {
         "component": "boolean",
-        "name": "walletAutofillEnabled",
+        "name": "autofillEnabled",
         "label": "Enable Autofill",
-        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "description": "Allow browser autofill using the native HTML autocomplete attribute.",
         "valueType": "boolean",
         "value": false
       },
       {
         "component": "select",
-        "name": "walletAutofillField",
+        "name": "autofillFieldKeyword",
         "label": "Autofill Attribute",
-        "description": "Logical wallet attribute, not a protocol claim path. POC options are issuer-dependent and may not be available from the test issuer. Missing wallet data must remain available for manual entry.",
+        "description": "Standard values set the HTML autocomplete token. Additional purposes use autocomplete=\"on\" and let the browser infer the field from its label, name, and context. Suggestions depend on browser support and saved information.",
         "valueType": "string",
         "condition": {
           "===": [
             {
-              "var": "walletAutofillEnabled"
+              "var": "autofillEnabled"
             },
             true
           ]
         },
         "options": [
           {
-            "name": "Select a wallet attribute",
-            "value": ""
+            "name": "Browser decides (on)",
+            "value": "on"
           },
           {
-            "name": "PID / Current family name (family_name)",
-            "value": "pid.family_name"
+            "name": "Full name (name)",
+            "value": "name"
           },
           {
-            "name": "PID / Current given name (given_name)",
-            "value": "pid.given_name"
+            "name": "Name prefix (honorific-prefix)",
+            "value": "honorific-prefix"
           },
           {
-            "name": "PID / Date of birth (birth_date)",
-            "value": "pid.birth_date"
+            "name": "First name (given-name)",
+            "value": "given-name"
           },
           {
-            "name": "PID / Place of birth (birth_place)",
-            "value": "pid.birth_place"
+            "name": "Middle name (additional-name)",
+            "value": "additional-name"
           },
           {
-            "name": "PID / Country of birth (place_of_birth.country)",
-            "value": "pid.place_of_birth.country"
+            "name": "Last name (family-name)",
+            "value": "family-name"
           },
           {
-            "name": "PID / Citizenship / nationalities (nationality)",
-            "value": "pid.nationality"
+            "name": "Name suffix (honorific-suffix)",
+            "value": "honorific-suffix"
           },
           {
-            "name": "PID / Full residence address (resident_address)",
-            "value": "pid.resident_address"
+            "name": "Nickname (nickname)",
+            "value": "nickname"
           },
           {
-            "name": "PID / Street address (address.street_address)",
-            "value": "pid.address.street_address"
+            "name": "Username (username)",
+            "value": "username"
           },
           {
-            "name": "PID / Country of residence (resident_country)",
-            "value": "pid.resident_country"
+            "name": "New password (new-password)",
+            "value": "new-password"
           },
           {
-            "name": "PID / State / province of residence (resident_state)",
-            "value": "pid.resident_state"
+            "name": "Current password (current-password)",
+            "value": "current-password"
           },
           {
-            "name": "PID / City of residence (resident_city)",
-            "value": "pid.resident_city"
+            "name": "One-time code (one-time-code)",
+            "value": "one-time-code"
           },
           {
-            "name": "PID / Postal code (resident_postal_code)",
-            "value": "pid.resident_postal_code"
+            "name": "Organization (organization)",
+            "value": "organization"
           },
           {
-            "name": "PID / Street name (resident_street)",
-            "value": "pid.resident_street"
+            "name": "Education organization (section-education organization)",
+            "value": "section-education organization"
           },
           {
-            "name": "PID / House number (resident_house_number)",
-            "value": "pid.resident_house_number"
+            "name": "Job title (organization-title)",
+            "value": "organization-title"
           },
           {
-            "name": "PID / Personal administrative number (personal_administrative_number)",
-            "value": "pid.personal_administrative_number"
+            "name": "Street address (street-address)",
+            "value": "street-address"
           },
           {
-            "name": "PID / Portrait (portrait)",
-            "value": "pid.portrait"
+            "name": "Address line 1 (address-line1)",
+            "value": "address-line1"
           },
           {
-            "name": "PID / Family name at birth (family_name_birth)",
-            "value": "pid.family_name_birth"
+            "name": "Address line 2 (address-line2)",
+            "value": "address-line2"
           },
           {
-            "name": "PID / Given name at birth (given_name_birth)",
-            "value": "pid.given_name_birth"
+            "name": "Address line 3 (address-line3)",
+            "value": "address-line3"
           },
           {
-            "name": "PID / Sex (sex)",
-            "value": "pid.sex"
+            "name": "State or province (address-level1)",
+            "value": "address-level1"
           },
           {
-            "name": "PID / Email address (email_address)",
-            "value": "pid.email_address"
+            "name": "City or locality (address-level2)",
+            "value": "address-level2"
           },
           {
-            "name": "PID / Mobile phone number (mobile_phone_number)",
-            "value": "pid.mobile_phone_number"
+            "name": "District (address-level3)",
+            "value": "address-level3"
           },
           {
-            "name": "Legal person / Current legal name",
-            "value": "legal_person.current_legal_name"
+            "name": "Subdistrict (address-level4)",
+            "value": "address-level4"
           },
           {
-            "name": "Legal person / Unique cross-border identifier",
-            "value": "legal_person.cross_border_identifier"
+            "name": "Address country code (country)",
+            "value": "country"
           },
           {
-            "name": "Legal person / Current address",
-            "value": "legal_person.current_address"
+            "name": "Address country name (country-name)",
+            "value": "country-name"
           },
           {
-            "name": "Legal person / VAT registration number",
-            "value": "legal_person.vat_registration_number"
+            "name": "Postal code (postal-code)",
+            "value": "postal-code"
           },
           {
-            "name": "Legal person / Tax reference number",
-            "value": "legal_person.tax_reference_number"
+            "name": "Telephone number (tel)",
+            "value": "tel"
           },
           {
-            "name": "Legal person / European Unique Identifier (EUID)",
-            "value": "legal_person.euid"
+            "name": "Telephone country code (tel-country-code)",
+            "value": "tel-country-code"
           },
           {
-            "name": "Legal person / Legal Entity Identifier (LEI)",
-            "value": "legal_person.lei"
+            "name": "National telephone number (tel-national)",
+            "value": "tel-national"
           },
           {
-            "name": "Legal person / EORI number",
-            "value": "legal_person.eori_number"
+            "name": "Telephone area code (tel-area-code)",
+            "value": "tel-area-code"
           },
           {
-            "name": "Legal person / Excise number",
-            "value": "legal_person.excise_number"
+            "name": "Local telephone number (tel-local)",
+            "value": "tel-local"
           },
           {
-            "name": "PID metadata / Issuing authority (issuing_authority)",
-            "value": "pid.metadata.issuing_authority"
+            "name": "Telephone local prefix (tel-local-prefix)",
+            "value": "tel-local-prefix"
           },
           {
-            "name": "PID metadata / Issuing country (issuing_country)",
-            "value": "pid.metadata.issuing_country"
+            "name": "Telephone local suffix (tel-local-suffix)",
+            "value": "tel-local-suffix"
           },
           {
-            "name": "PID metadata / Credential expiry date (expiry_date)",
-            "value": "pid.metadata.expiry_date"
+            "name": "Telephone extension (tel-extension)",
+            "value": "tel-extension"
           },
           {
-            "name": "PID metadata / Credential issuance date (issuance_date)",
-            "value": "pid.metadata.issuance_date"
+            "name": "Email address (email)",
+            "value": "email"
           },
           {
-            "name": "PID metadata / Credential document number - not passport number (document_number)",
-            "value": "pid.metadata.document_number"
+            "name": "Instant messaging address (impp)",
+            "value": "impp"
           },
           {
-            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
-            "value": "pid.metadata.issuing_jurisdiction"
+            "name": "Date of birth (bday)",
+            "value": "bday"
           },
           {
-            "name": "Passport (POC) / Passport number",
-            "value": "passport.document_number"
+            "name": "Birth day (bday-day)",
+            "value": "bday-day"
           },
           {
-            "name": "Passport (POC) / Issuing country",
-            "value": "passport.issuing_country"
+            "name": "Birth month (bday-month)",
+            "value": "bday-month"
           },
           {
-            "name": "Passport (POC) / Issue date",
-            "value": "passport.issue_date"
+            "name": "Birth year (bday-year)",
+            "value": "bday-year"
           },
           {
-            "name": "Passport (POC) / Expiry date",
-            "value": "passport.expiry_date"
+            "name": "Gender identity (sex)",
+            "value": "sex"
           },
           {
-            "name": "Passport (POC) / Issuing authority",
-            "value": "passport.issuing_authority"
+            "name": "Preferred language (language)",
+            "value": "language"
           },
           {
-            "name": "Residence (POC) / Resident at the current address since",
-            "value": "residence.address_start_date"
+            "name": "Website (url)",
+            "value": "url"
           },
           {
-            "name": "Employee ID / Employer name (employer_name)",
-            "value": "employee.employer_name"
+            "name": "Photo URL (photo)",
+            "value": "photo"
           },
           {
-            "name": "Employee ID / Employee ID (employee_id)",
-            "value": "employee.employee_id"
+            "name": "Cardholder name (cc-name)",
+            "value": "cc-name"
           },
           {
-            "name": "Employee ID / Employment start date (employment_start_date)",
-            "value": "employee.employment_start_date"
+            "name": "Cardholder first name (cc-given-name)",
+            "value": "cc-given-name"
           },
           {
-            "name": "Employee ID / Employment type (employment_type)",
-            "value": "employee.employment_type"
+            "name": "Cardholder middle name (cc-additional-name)",
+            "value": "cc-additional-name"
           },
           {
-            "name": "Employee ID (POC) / Job title (business_title)",
-            "value": "employee.business_title"
+            "name": "Cardholder last name (cc-family-name)",
+            "value": "cc-family-name"
           },
           {
-            "name": "Employee ID (POC) / Office / work location",
-            "value": "employee.work_location"
+            "name": "Card number (cc-number)",
+            "value": "cc-number"
           },
           {
-            "name": "Learning credential / Qualification title (achievement_title)",
-            "value": "learning.achievement_title"
+            "name": "Card expiry (cc-exp)",
+            "value": "cc-exp"
           },
           {
-            "name": "Learning credential (POC) / Awarding institution",
-            "value": "learning.awarding_institution"
+            "name": "Card expiry month (cc-exp-month)",
+            "value": "cc-exp-month"
           },
           {
-            "name": "Learning credential (POC) / Graduation year",
-            "value": "learning.graduation_year"
+            "name": "Card expiry year (cc-exp-year)",
+            "value": "cc-exp-year"
           },
           {
-            "name": "Learning credential (POC) / Country of qualification",
-            "value": "learning.qualification_country"
+            "name": "Card security code (cc-csc)",
+            "value": "cc-csc"
           },
           {
-            "name": "Driving licence / Licence number (document_number)",
-            "value": "mdl.document_number"
+            "name": "Card type (cc-type)",
+            "value": "cc-type"
           },
           {
-            "name": "Driving licence / Issuing country (issuing_country)",
-            "value": "mdl.issuing_country"
+            "name": "Transaction currency (transaction-currency)",
+            "value": "transaction-currency"
           },
           {
-            "name": "Driving licence / Issuing authority (issuing_authority)",
-            "value": "mdl.issuing_authority"
+            "name": "Transaction amount (transaction-amount)",
+            "value": "transaction-amount"
           },
           {
-            "name": "Driving licence / Vehicle categories (driving_privileges)",
-            "value": "mdl.driving_privileges"
+            "name": "Place of birth (browser heuristic)",
+            "value": "birth-place"
           },
           {
-            "name": "Driving licence / Issue date (issue_date)",
-            "value": "mdl.issue_date"
+            "name": "Country of birth (browser heuristic)",
+            "value": "birth-country"
           },
           {
-            "name": "Driving licence / Expiry date (expiry_date)",
-            "value": "mdl.expiry_date"
+            "name": "Nationality (browser heuristic)",
+            "value": "nationality"
+          },
+          {
+            "name": "Passport number (browser heuristic)",
+            "value": "passport-number"
+          },
+          {
+            "name": "Passport issuing country (browser heuristic)",
+            "value": "passport-issuing-country"
+          },
+          {
+            "name": "Passport issue date (browser heuristic)",
+            "value": "passport-issue-date"
+          },
+          {
+            "name": "Passport expiry date (browser heuristic)",
+            "value": "passport-expiry-date"
+          },
+          {
+            "name": "Passport issuing authority (browser heuristic)",
+            "value": "passport-issuing-authority"
+          },
+          {
+            "name": "Resident at this address since (browser heuristic)",
+            "value": "residence-since"
+          },
+          {
+            "name": "Employee ID (browser heuristic)",
+            "value": "employee-id"
+          },
+          {
+            "name": "Office or work location (browser heuristic)",
+            "value": "work-location"
+          },
+          {
+            "name": "Employment start date (browser heuristic)",
+            "value": "employment-start-date"
+          },
+          {
+            "name": "Employment type (browser heuristic)",
+            "value": "employment-type"
+          },
+          {
+            "name": "Qualification or degree (browser heuristic)",
+            "value": "qualification"
+          },
+          {
+            "name": "Graduation year (browser heuristic)",
+            "value": "graduation-year"
+          },
+          {
+            "name": "Country of qualification (browser heuristic)",
+            "value": "qualification-country"
+          },
+          {
+            "name": "Driving licence number (browser heuristic)",
+            "value": "driving-licence-number"
+          },
+          {
+            "name": "Driving licence issuing country (browser heuristic)",
+            "value": "driving-licence-issuing-country"
+          },
+          {
+            "name": "Driving licence issuing authority (browser heuristic)",
+            "value": "driving-licence-issuing-authority"
+          },
+          {
+            "name": "Driving licence categories (browser heuristic)",
+            "value": "driving-licence-categories"
+          },
+          {
+            "name": "Driving licence issue date (browser heuristic)",
+            "value": "driving-licence-issue-date"
+          },
+          {
+            "name": "Driving licence expiry date (browser heuristic)",
+            "value": "driving-licence-expiry-date"
           }
         ]
       },
@@ -3419,262 +3799,338 @@
       },
       {
         "component": "boolean",
-        "name": "walletAutofillEnabled",
+        "name": "autofillEnabled",
         "label": "Enable Autofill",
-        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "description": "Allow browser autofill using the native HTML autocomplete attribute.",
         "valueType": "boolean",
         "value": false
       },
       {
         "component": "select",
-        "name": "walletAutofillField",
+        "name": "autofillFieldKeyword",
         "label": "Autofill Attribute",
-        "description": "Logical wallet attribute, not a protocol claim path. POC options are issuer-dependent and may not be available from the test issuer. Missing wallet data must remain available for manual entry.",
+        "description": "Standard values set the HTML autocomplete token. Additional purposes use autocomplete=\"on\" and let the browser infer the field from its label, name, and context. Suggestions depend on browser support and saved information.",
         "valueType": "string",
         "condition": {
           "===": [
             {
-              "var": "walletAutofillEnabled"
+              "var": "autofillEnabled"
             },
             true
           ]
         },
         "options": [
           {
-            "name": "Select a wallet attribute",
-            "value": ""
+            "name": "Browser decides (on)",
+            "value": "on"
           },
           {
-            "name": "PID / Current family name (family_name)",
-            "value": "pid.family_name"
+            "name": "Full name (name)",
+            "value": "name"
           },
           {
-            "name": "PID / Current given name (given_name)",
-            "value": "pid.given_name"
+            "name": "Name prefix (honorific-prefix)",
+            "value": "honorific-prefix"
           },
           {
-            "name": "PID / Date of birth (birth_date)",
-            "value": "pid.birth_date"
+            "name": "First name (given-name)",
+            "value": "given-name"
           },
           {
-            "name": "PID / Place of birth (birth_place)",
-            "value": "pid.birth_place"
+            "name": "Middle name (additional-name)",
+            "value": "additional-name"
           },
           {
-            "name": "PID / Country of birth (place_of_birth.country)",
-            "value": "pid.place_of_birth.country"
+            "name": "Last name (family-name)",
+            "value": "family-name"
           },
           {
-            "name": "PID / Citizenship / nationalities (nationality)",
-            "value": "pid.nationality"
+            "name": "Name suffix (honorific-suffix)",
+            "value": "honorific-suffix"
           },
           {
-            "name": "PID / Full residence address (resident_address)",
-            "value": "pid.resident_address"
+            "name": "Nickname (nickname)",
+            "value": "nickname"
           },
           {
-            "name": "PID / Street address (address.street_address)",
-            "value": "pid.address.street_address"
+            "name": "Username (username)",
+            "value": "username"
           },
           {
-            "name": "PID / Country of residence (resident_country)",
-            "value": "pid.resident_country"
+            "name": "New password (new-password)",
+            "value": "new-password"
           },
           {
-            "name": "PID / State / province of residence (resident_state)",
-            "value": "pid.resident_state"
+            "name": "Current password (current-password)",
+            "value": "current-password"
           },
           {
-            "name": "PID / City of residence (resident_city)",
-            "value": "pid.resident_city"
+            "name": "One-time code (one-time-code)",
+            "value": "one-time-code"
           },
           {
-            "name": "PID / Postal code (resident_postal_code)",
-            "value": "pid.resident_postal_code"
+            "name": "Organization (organization)",
+            "value": "organization"
           },
           {
-            "name": "PID / Street name (resident_street)",
-            "value": "pid.resident_street"
+            "name": "Education organization (section-education organization)",
+            "value": "section-education organization"
           },
           {
-            "name": "PID / House number (resident_house_number)",
-            "value": "pid.resident_house_number"
+            "name": "Job title (organization-title)",
+            "value": "organization-title"
           },
           {
-            "name": "PID / Personal administrative number (personal_administrative_number)",
-            "value": "pid.personal_administrative_number"
+            "name": "Street address (street-address)",
+            "value": "street-address"
           },
           {
-            "name": "PID / Portrait (portrait)",
-            "value": "pid.portrait"
+            "name": "Address line 1 (address-line1)",
+            "value": "address-line1"
           },
           {
-            "name": "PID / Family name at birth (family_name_birth)",
-            "value": "pid.family_name_birth"
+            "name": "Address line 2 (address-line2)",
+            "value": "address-line2"
           },
           {
-            "name": "PID / Given name at birth (given_name_birth)",
-            "value": "pid.given_name_birth"
+            "name": "Address line 3 (address-line3)",
+            "value": "address-line3"
           },
           {
-            "name": "PID / Sex (sex)",
-            "value": "pid.sex"
+            "name": "State or province (address-level1)",
+            "value": "address-level1"
           },
           {
-            "name": "PID / Email address (email_address)",
-            "value": "pid.email_address"
+            "name": "City or locality (address-level2)",
+            "value": "address-level2"
           },
           {
-            "name": "PID / Mobile phone number (mobile_phone_number)",
-            "value": "pid.mobile_phone_number"
+            "name": "District (address-level3)",
+            "value": "address-level3"
           },
           {
-            "name": "Legal person / Current legal name",
-            "value": "legal_person.current_legal_name"
+            "name": "Subdistrict (address-level4)",
+            "value": "address-level4"
           },
           {
-            "name": "Legal person / Unique cross-border identifier",
-            "value": "legal_person.cross_border_identifier"
+            "name": "Address country code (country)",
+            "value": "country"
           },
           {
-            "name": "Legal person / Current address",
-            "value": "legal_person.current_address"
+            "name": "Address country name (country-name)",
+            "value": "country-name"
           },
           {
-            "name": "Legal person / VAT registration number",
-            "value": "legal_person.vat_registration_number"
+            "name": "Postal code (postal-code)",
+            "value": "postal-code"
           },
           {
-            "name": "Legal person / Tax reference number",
-            "value": "legal_person.tax_reference_number"
+            "name": "Telephone number (tel)",
+            "value": "tel"
           },
           {
-            "name": "Legal person / European Unique Identifier (EUID)",
-            "value": "legal_person.euid"
+            "name": "Telephone country code (tel-country-code)",
+            "value": "tel-country-code"
           },
           {
-            "name": "Legal person / Legal Entity Identifier (LEI)",
-            "value": "legal_person.lei"
+            "name": "National telephone number (tel-national)",
+            "value": "tel-national"
           },
           {
-            "name": "Legal person / EORI number",
-            "value": "legal_person.eori_number"
+            "name": "Telephone area code (tel-area-code)",
+            "value": "tel-area-code"
           },
           {
-            "name": "Legal person / Excise number",
-            "value": "legal_person.excise_number"
+            "name": "Local telephone number (tel-local)",
+            "value": "tel-local"
           },
           {
-            "name": "PID metadata / Issuing authority (issuing_authority)",
-            "value": "pid.metadata.issuing_authority"
+            "name": "Telephone local prefix (tel-local-prefix)",
+            "value": "tel-local-prefix"
           },
           {
-            "name": "PID metadata / Issuing country (issuing_country)",
-            "value": "pid.metadata.issuing_country"
+            "name": "Telephone local suffix (tel-local-suffix)",
+            "value": "tel-local-suffix"
           },
           {
-            "name": "PID metadata / Credential expiry date (expiry_date)",
-            "value": "pid.metadata.expiry_date"
+            "name": "Telephone extension (tel-extension)",
+            "value": "tel-extension"
           },
           {
-            "name": "PID metadata / Credential issuance date (issuance_date)",
-            "value": "pid.metadata.issuance_date"
+            "name": "Email address (email)",
+            "value": "email"
           },
           {
-            "name": "PID metadata / Credential document number - not passport number (document_number)",
-            "value": "pid.metadata.document_number"
+            "name": "Instant messaging address (impp)",
+            "value": "impp"
           },
           {
-            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
-            "value": "pid.metadata.issuing_jurisdiction"
+            "name": "Date of birth (bday)",
+            "value": "bday"
           },
           {
-            "name": "Passport (POC) / Passport number",
-            "value": "passport.document_number"
+            "name": "Birth day (bday-day)",
+            "value": "bday-day"
           },
           {
-            "name": "Passport (POC) / Issuing country",
-            "value": "passport.issuing_country"
+            "name": "Birth month (bday-month)",
+            "value": "bday-month"
           },
           {
-            "name": "Passport (POC) / Issue date",
-            "value": "passport.issue_date"
+            "name": "Birth year (bday-year)",
+            "value": "bday-year"
           },
           {
-            "name": "Passport (POC) / Expiry date",
-            "value": "passport.expiry_date"
+            "name": "Gender identity (sex)",
+            "value": "sex"
           },
           {
-            "name": "Passport (POC) / Issuing authority",
-            "value": "passport.issuing_authority"
+            "name": "Preferred language (language)",
+            "value": "language"
           },
           {
-            "name": "Residence (POC) / Resident at the current address since",
-            "value": "residence.address_start_date"
+            "name": "Website (url)",
+            "value": "url"
           },
           {
-            "name": "Employee ID / Employer name (employer_name)",
-            "value": "employee.employer_name"
+            "name": "Photo URL (photo)",
+            "value": "photo"
           },
           {
-            "name": "Employee ID / Employee ID (employee_id)",
-            "value": "employee.employee_id"
+            "name": "Cardholder name (cc-name)",
+            "value": "cc-name"
           },
           {
-            "name": "Employee ID / Employment start date (employment_start_date)",
-            "value": "employee.employment_start_date"
+            "name": "Cardholder first name (cc-given-name)",
+            "value": "cc-given-name"
           },
           {
-            "name": "Employee ID / Employment type (employment_type)",
-            "value": "employee.employment_type"
+            "name": "Cardholder middle name (cc-additional-name)",
+            "value": "cc-additional-name"
           },
           {
-            "name": "Employee ID (POC) / Job title (business_title)",
-            "value": "employee.business_title"
+            "name": "Cardholder last name (cc-family-name)",
+            "value": "cc-family-name"
           },
           {
-            "name": "Employee ID (POC) / Office / work location",
-            "value": "employee.work_location"
+            "name": "Card number (cc-number)",
+            "value": "cc-number"
           },
           {
-            "name": "Learning credential / Qualification title (achievement_title)",
-            "value": "learning.achievement_title"
+            "name": "Card expiry (cc-exp)",
+            "value": "cc-exp"
           },
           {
-            "name": "Learning credential (POC) / Awarding institution",
-            "value": "learning.awarding_institution"
+            "name": "Card expiry month (cc-exp-month)",
+            "value": "cc-exp-month"
           },
           {
-            "name": "Learning credential (POC) / Graduation year",
-            "value": "learning.graduation_year"
+            "name": "Card expiry year (cc-exp-year)",
+            "value": "cc-exp-year"
           },
           {
-            "name": "Learning credential (POC) / Country of qualification",
-            "value": "learning.qualification_country"
+            "name": "Card security code (cc-csc)",
+            "value": "cc-csc"
           },
           {
-            "name": "Driving licence / Licence number (document_number)",
-            "value": "mdl.document_number"
+            "name": "Card type (cc-type)",
+            "value": "cc-type"
           },
           {
-            "name": "Driving licence / Issuing country (issuing_country)",
-            "value": "mdl.issuing_country"
+            "name": "Transaction currency (transaction-currency)",
+            "value": "transaction-currency"
           },
           {
-            "name": "Driving licence / Issuing authority (issuing_authority)",
-            "value": "mdl.issuing_authority"
+            "name": "Transaction amount (transaction-amount)",
+            "value": "transaction-amount"
           },
           {
-            "name": "Driving licence / Vehicle categories (driving_privileges)",
-            "value": "mdl.driving_privileges"
+            "name": "Place of birth (browser heuristic)",
+            "value": "birth-place"
           },
           {
-            "name": "Driving licence / Issue date (issue_date)",
-            "value": "mdl.issue_date"
+            "name": "Country of birth (browser heuristic)",
+            "value": "birth-country"
           },
           {
-            "name": "Driving licence / Expiry date (expiry_date)",
-            "value": "mdl.expiry_date"
+            "name": "Nationality (browser heuristic)",
+            "value": "nationality"
+          },
+          {
+            "name": "Passport number (browser heuristic)",
+            "value": "passport-number"
+          },
+          {
+            "name": "Passport issuing country (browser heuristic)",
+            "value": "passport-issuing-country"
+          },
+          {
+            "name": "Passport issue date (browser heuristic)",
+            "value": "passport-issue-date"
+          },
+          {
+            "name": "Passport expiry date (browser heuristic)",
+            "value": "passport-expiry-date"
+          },
+          {
+            "name": "Passport issuing authority (browser heuristic)",
+            "value": "passport-issuing-authority"
+          },
+          {
+            "name": "Resident at this address since (browser heuristic)",
+            "value": "residence-since"
+          },
+          {
+            "name": "Employee ID (browser heuristic)",
+            "value": "employee-id"
+          },
+          {
+            "name": "Office or work location (browser heuristic)",
+            "value": "work-location"
+          },
+          {
+            "name": "Employment start date (browser heuristic)",
+            "value": "employment-start-date"
+          },
+          {
+            "name": "Employment type (browser heuristic)",
+            "value": "employment-type"
+          },
+          {
+            "name": "Qualification or degree (browser heuristic)",
+            "value": "qualification"
+          },
+          {
+            "name": "Graduation year (browser heuristic)",
+            "value": "graduation-year"
+          },
+          {
+            "name": "Country of qualification (browser heuristic)",
+            "value": "qualification-country"
+          },
+          {
+            "name": "Driving licence number (browser heuristic)",
+            "value": "driving-licence-number"
+          },
+          {
+            "name": "Driving licence issuing country (browser heuristic)",
+            "value": "driving-licence-issuing-country"
+          },
+          {
+            "name": "Driving licence issuing authority (browser heuristic)",
+            "value": "driving-licence-issuing-authority"
+          },
+          {
+            "name": "Driving licence categories (browser heuristic)",
+            "value": "driving-licence-categories"
+          },
+          {
+            "name": "Driving licence issue date (browser heuristic)",
+            "value": "driving-licence-issue-date"
+          },
+          {
+            "name": "Driving licence expiry date (browser heuristic)",
+            "value": "driving-licence-expiry-date"
           }
         ]
       },
@@ -3905,262 +4361,338 @@
       },
       {
         "component": "boolean",
-        "name": "walletAutofillEnabled",
+        "name": "autofillEnabled",
         "label": "Enable Autofill",
-        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "description": "Allow browser autofill using the native HTML autocomplete attribute.",
         "valueType": "boolean",
         "value": false
       },
       {
         "component": "select",
-        "name": "walletAutofillField",
+        "name": "autofillFieldKeyword",
         "label": "Autofill Attribute",
-        "description": "Logical wallet attribute, not a protocol claim path. POC options are issuer-dependent and may not be available from the test issuer. Missing wallet data must remain available for manual entry.",
+        "description": "Standard values set the HTML autocomplete token. Additional purposes use autocomplete=\"on\" and let the browser infer the field from its label, name, and context. Suggestions depend on browser support and saved information.",
         "valueType": "string",
         "condition": {
           "===": [
             {
-              "var": "walletAutofillEnabled"
+              "var": "autofillEnabled"
             },
             true
           ]
         },
         "options": [
           {
-            "name": "Select a wallet attribute",
-            "value": ""
+            "name": "Browser decides (on)",
+            "value": "on"
           },
           {
-            "name": "PID / Current family name (family_name)",
-            "value": "pid.family_name"
+            "name": "Full name (name)",
+            "value": "name"
           },
           {
-            "name": "PID / Current given name (given_name)",
-            "value": "pid.given_name"
+            "name": "Name prefix (honorific-prefix)",
+            "value": "honorific-prefix"
           },
           {
-            "name": "PID / Date of birth (birth_date)",
-            "value": "pid.birth_date"
+            "name": "First name (given-name)",
+            "value": "given-name"
           },
           {
-            "name": "PID / Place of birth (birth_place)",
-            "value": "pid.birth_place"
+            "name": "Middle name (additional-name)",
+            "value": "additional-name"
           },
           {
-            "name": "PID / Country of birth (place_of_birth.country)",
-            "value": "pid.place_of_birth.country"
+            "name": "Last name (family-name)",
+            "value": "family-name"
           },
           {
-            "name": "PID / Citizenship / nationalities (nationality)",
-            "value": "pid.nationality"
+            "name": "Name suffix (honorific-suffix)",
+            "value": "honorific-suffix"
           },
           {
-            "name": "PID / Full residence address (resident_address)",
-            "value": "pid.resident_address"
+            "name": "Nickname (nickname)",
+            "value": "nickname"
           },
           {
-            "name": "PID / Street address (address.street_address)",
-            "value": "pid.address.street_address"
+            "name": "Username (username)",
+            "value": "username"
           },
           {
-            "name": "PID / Country of residence (resident_country)",
-            "value": "pid.resident_country"
+            "name": "New password (new-password)",
+            "value": "new-password"
           },
           {
-            "name": "PID / State / province of residence (resident_state)",
-            "value": "pid.resident_state"
+            "name": "Current password (current-password)",
+            "value": "current-password"
           },
           {
-            "name": "PID / City of residence (resident_city)",
-            "value": "pid.resident_city"
+            "name": "One-time code (one-time-code)",
+            "value": "one-time-code"
           },
           {
-            "name": "PID / Postal code (resident_postal_code)",
-            "value": "pid.resident_postal_code"
+            "name": "Organization (organization)",
+            "value": "organization"
           },
           {
-            "name": "PID / Street name (resident_street)",
-            "value": "pid.resident_street"
+            "name": "Education organization (section-education organization)",
+            "value": "section-education organization"
           },
           {
-            "name": "PID / House number (resident_house_number)",
-            "value": "pid.resident_house_number"
+            "name": "Job title (organization-title)",
+            "value": "organization-title"
           },
           {
-            "name": "PID / Personal administrative number (personal_administrative_number)",
-            "value": "pid.personal_administrative_number"
+            "name": "Street address (street-address)",
+            "value": "street-address"
           },
           {
-            "name": "PID / Portrait (portrait)",
-            "value": "pid.portrait"
+            "name": "Address line 1 (address-line1)",
+            "value": "address-line1"
           },
           {
-            "name": "PID / Family name at birth (family_name_birth)",
-            "value": "pid.family_name_birth"
+            "name": "Address line 2 (address-line2)",
+            "value": "address-line2"
           },
           {
-            "name": "PID / Given name at birth (given_name_birth)",
-            "value": "pid.given_name_birth"
+            "name": "Address line 3 (address-line3)",
+            "value": "address-line3"
           },
           {
-            "name": "PID / Sex (sex)",
-            "value": "pid.sex"
+            "name": "State or province (address-level1)",
+            "value": "address-level1"
           },
           {
-            "name": "PID / Email address (email_address)",
-            "value": "pid.email_address"
+            "name": "City or locality (address-level2)",
+            "value": "address-level2"
           },
           {
-            "name": "PID / Mobile phone number (mobile_phone_number)",
-            "value": "pid.mobile_phone_number"
+            "name": "District (address-level3)",
+            "value": "address-level3"
           },
           {
-            "name": "Legal person / Current legal name",
-            "value": "legal_person.current_legal_name"
+            "name": "Subdistrict (address-level4)",
+            "value": "address-level4"
           },
           {
-            "name": "Legal person / Unique cross-border identifier",
-            "value": "legal_person.cross_border_identifier"
+            "name": "Address country code (country)",
+            "value": "country"
           },
           {
-            "name": "Legal person / Current address",
-            "value": "legal_person.current_address"
+            "name": "Address country name (country-name)",
+            "value": "country-name"
           },
           {
-            "name": "Legal person / VAT registration number",
-            "value": "legal_person.vat_registration_number"
+            "name": "Postal code (postal-code)",
+            "value": "postal-code"
           },
           {
-            "name": "Legal person / Tax reference number",
-            "value": "legal_person.tax_reference_number"
+            "name": "Telephone number (tel)",
+            "value": "tel"
           },
           {
-            "name": "Legal person / European Unique Identifier (EUID)",
-            "value": "legal_person.euid"
+            "name": "Telephone country code (tel-country-code)",
+            "value": "tel-country-code"
           },
           {
-            "name": "Legal person / Legal Entity Identifier (LEI)",
-            "value": "legal_person.lei"
+            "name": "National telephone number (tel-national)",
+            "value": "tel-national"
           },
           {
-            "name": "Legal person / EORI number",
-            "value": "legal_person.eori_number"
+            "name": "Telephone area code (tel-area-code)",
+            "value": "tel-area-code"
           },
           {
-            "name": "Legal person / Excise number",
-            "value": "legal_person.excise_number"
+            "name": "Local telephone number (tel-local)",
+            "value": "tel-local"
           },
           {
-            "name": "PID metadata / Issuing authority (issuing_authority)",
-            "value": "pid.metadata.issuing_authority"
+            "name": "Telephone local prefix (tel-local-prefix)",
+            "value": "tel-local-prefix"
           },
           {
-            "name": "PID metadata / Issuing country (issuing_country)",
-            "value": "pid.metadata.issuing_country"
+            "name": "Telephone local suffix (tel-local-suffix)",
+            "value": "tel-local-suffix"
           },
           {
-            "name": "PID metadata / Credential expiry date (expiry_date)",
-            "value": "pid.metadata.expiry_date"
+            "name": "Telephone extension (tel-extension)",
+            "value": "tel-extension"
           },
           {
-            "name": "PID metadata / Credential issuance date (issuance_date)",
-            "value": "pid.metadata.issuance_date"
+            "name": "Email address (email)",
+            "value": "email"
           },
           {
-            "name": "PID metadata / Credential document number - not passport number (document_number)",
-            "value": "pid.metadata.document_number"
+            "name": "Instant messaging address (impp)",
+            "value": "impp"
           },
           {
-            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
-            "value": "pid.metadata.issuing_jurisdiction"
+            "name": "Date of birth (bday)",
+            "value": "bday"
           },
           {
-            "name": "Passport (POC) / Passport number",
-            "value": "passport.document_number"
+            "name": "Birth day (bday-day)",
+            "value": "bday-day"
           },
           {
-            "name": "Passport (POC) / Issuing country",
-            "value": "passport.issuing_country"
+            "name": "Birth month (bday-month)",
+            "value": "bday-month"
           },
           {
-            "name": "Passport (POC) / Issue date",
-            "value": "passport.issue_date"
+            "name": "Birth year (bday-year)",
+            "value": "bday-year"
           },
           {
-            "name": "Passport (POC) / Expiry date",
-            "value": "passport.expiry_date"
+            "name": "Gender identity (sex)",
+            "value": "sex"
           },
           {
-            "name": "Passport (POC) / Issuing authority",
-            "value": "passport.issuing_authority"
+            "name": "Preferred language (language)",
+            "value": "language"
           },
           {
-            "name": "Residence (POC) / Resident at the current address since",
-            "value": "residence.address_start_date"
+            "name": "Website (url)",
+            "value": "url"
           },
           {
-            "name": "Employee ID / Employer name (employer_name)",
-            "value": "employee.employer_name"
+            "name": "Photo URL (photo)",
+            "value": "photo"
           },
           {
-            "name": "Employee ID / Employee ID (employee_id)",
-            "value": "employee.employee_id"
+            "name": "Cardholder name (cc-name)",
+            "value": "cc-name"
           },
           {
-            "name": "Employee ID / Employment start date (employment_start_date)",
-            "value": "employee.employment_start_date"
+            "name": "Cardholder first name (cc-given-name)",
+            "value": "cc-given-name"
           },
           {
-            "name": "Employee ID / Employment type (employment_type)",
-            "value": "employee.employment_type"
+            "name": "Cardholder middle name (cc-additional-name)",
+            "value": "cc-additional-name"
           },
           {
-            "name": "Employee ID (POC) / Job title (business_title)",
-            "value": "employee.business_title"
+            "name": "Cardholder last name (cc-family-name)",
+            "value": "cc-family-name"
           },
           {
-            "name": "Employee ID (POC) / Office / work location",
-            "value": "employee.work_location"
+            "name": "Card number (cc-number)",
+            "value": "cc-number"
           },
           {
-            "name": "Learning credential / Qualification title (achievement_title)",
-            "value": "learning.achievement_title"
+            "name": "Card expiry (cc-exp)",
+            "value": "cc-exp"
           },
           {
-            "name": "Learning credential (POC) / Awarding institution",
-            "value": "learning.awarding_institution"
+            "name": "Card expiry month (cc-exp-month)",
+            "value": "cc-exp-month"
           },
           {
-            "name": "Learning credential (POC) / Graduation year",
-            "value": "learning.graduation_year"
+            "name": "Card expiry year (cc-exp-year)",
+            "value": "cc-exp-year"
           },
           {
-            "name": "Learning credential (POC) / Country of qualification",
-            "value": "learning.qualification_country"
+            "name": "Card security code (cc-csc)",
+            "value": "cc-csc"
           },
           {
-            "name": "Driving licence / Licence number (document_number)",
-            "value": "mdl.document_number"
+            "name": "Card type (cc-type)",
+            "value": "cc-type"
           },
           {
-            "name": "Driving licence / Issuing country (issuing_country)",
-            "value": "mdl.issuing_country"
+            "name": "Transaction currency (transaction-currency)",
+            "value": "transaction-currency"
           },
           {
-            "name": "Driving licence / Issuing authority (issuing_authority)",
-            "value": "mdl.issuing_authority"
+            "name": "Transaction amount (transaction-amount)",
+            "value": "transaction-amount"
           },
           {
-            "name": "Driving licence / Vehicle categories (driving_privileges)",
-            "value": "mdl.driving_privileges"
+            "name": "Place of birth (browser heuristic)",
+            "value": "birth-place"
           },
           {
-            "name": "Driving licence / Issue date (issue_date)",
-            "value": "mdl.issue_date"
+            "name": "Country of birth (browser heuristic)",
+            "value": "birth-country"
           },
           {
-            "name": "Driving licence / Expiry date (expiry_date)",
-            "value": "mdl.expiry_date"
+            "name": "Nationality (browser heuristic)",
+            "value": "nationality"
+          },
+          {
+            "name": "Passport number (browser heuristic)",
+            "value": "passport-number"
+          },
+          {
+            "name": "Passport issuing country (browser heuristic)",
+            "value": "passport-issuing-country"
+          },
+          {
+            "name": "Passport issue date (browser heuristic)",
+            "value": "passport-issue-date"
+          },
+          {
+            "name": "Passport expiry date (browser heuristic)",
+            "value": "passport-expiry-date"
+          },
+          {
+            "name": "Passport issuing authority (browser heuristic)",
+            "value": "passport-issuing-authority"
+          },
+          {
+            "name": "Resident at this address since (browser heuristic)",
+            "value": "residence-since"
+          },
+          {
+            "name": "Employee ID (browser heuristic)",
+            "value": "employee-id"
+          },
+          {
+            "name": "Office or work location (browser heuristic)",
+            "value": "work-location"
+          },
+          {
+            "name": "Employment start date (browser heuristic)",
+            "value": "employment-start-date"
+          },
+          {
+            "name": "Employment type (browser heuristic)",
+            "value": "employment-type"
+          },
+          {
+            "name": "Qualification or degree (browser heuristic)",
+            "value": "qualification"
+          },
+          {
+            "name": "Graduation year (browser heuristic)",
+            "value": "graduation-year"
+          },
+          {
+            "name": "Country of qualification (browser heuristic)",
+            "value": "qualification-country"
+          },
+          {
+            "name": "Driving licence number (browser heuristic)",
+            "value": "driving-licence-number"
+          },
+          {
+            "name": "Driving licence issuing country (browser heuristic)",
+            "value": "driving-licence-issuing-country"
+          },
+          {
+            "name": "Driving licence issuing authority (browser heuristic)",
+            "value": "driving-licence-issuing-authority"
+          },
+          {
+            "name": "Driving licence categories (browser heuristic)",
+            "value": "driving-licence-categories"
+          },
+          {
+            "name": "Driving licence issue date (browser heuristic)",
+            "value": "driving-licence-issue-date"
+          },
+          {
+            "name": "Driving licence expiry date (browser heuristic)",
+            "value": "driving-licence-expiry-date"
           }
         ]
       },
@@ -4707,262 +5239,338 @@
       },
       {
         "component": "boolean",
-        "name": "walletAutofillEnabled",
+        "name": "autofillEnabled",
         "label": "Enable Autofill",
-        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "description": "Allow browser autofill using the native HTML autocomplete attribute.",
         "valueType": "boolean",
         "value": false
       },
       {
         "component": "select",
-        "name": "walletAutofillField",
+        "name": "autofillFieldKeyword",
         "label": "Autofill Attribute",
-        "description": "Logical wallet attribute, not a protocol claim path. POC options are issuer-dependent and may not be available from the test issuer. Missing wallet data must remain available for manual entry.",
+        "description": "Standard values set the HTML autocomplete token. Additional purposes use autocomplete=\"on\" and let the browser infer the field from its label, name, and context. Suggestions depend on browser support and saved information.",
         "valueType": "string",
         "condition": {
           "===": [
             {
-              "var": "walletAutofillEnabled"
+              "var": "autofillEnabled"
             },
             true
           ]
         },
         "options": [
           {
-            "name": "Select a wallet attribute",
-            "value": ""
+            "name": "Browser decides (on)",
+            "value": "on"
           },
           {
-            "name": "PID / Current family name (family_name)",
-            "value": "pid.family_name"
+            "name": "Full name (name)",
+            "value": "name"
           },
           {
-            "name": "PID / Current given name (given_name)",
-            "value": "pid.given_name"
+            "name": "Name prefix (honorific-prefix)",
+            "value": "honorific-prefix"
           },
           {
-            "name": "PID / Date of birth (birth_date)",
-            "value": "pid.birth_date"
+            "name": "First name (given-name)",
+            "value": "given-name"
           },
           {
-            "name": "PID / Place of birth (birth_place)",
-            "value": "pid.birth_place"
+            "name": "Middle name (additional-name)",
+            "value": "additional-name"
           },
           {
-            "name": "PID / Country of birth (place_of_birth.country)",
-            "value": "pid.place_of_birth.country"
+            "name": "Last name (family-name)",
+            "value": "family-name"
           },
           {
-            "name": "PID / Citizenship / nationalities (nationality)",
-            "value": "pid.nationality"
+            "name": "Name suffix (honorific-suffix)",
+            "value": "honorific-suffix"
           },
           {
-            "name": "PID / Full residence address (resident_address)",
-            "value": "pid.resident_address"
+            "name": "Nickname (nickname)",
+            "value": "nickname"
           },
           {
-            "name": "PID / Street address (address.street_address)",
-            "value": "pid.address.street_address"
+            "name": "Username (username)",
+            "value": "username"
           },
           {
-            "name": "PID / Country of residence (resident_country)",
-            "value": "pid.resident_country"
+            "name": "New password (new-password)",
+            "value": "new-password"
           },
           {
-            "name": "PID / State / province of residence (resident_state)",
-            "value": "pid.resident_state"
+            "name": "Current password (current-password)",
+            "value": "current-password"
           },
           {
-            "name": "PID / City of residence (resident_city)",
-            "value": "pid.resident_city"
+            "name": "One-time code (one-time-code)",
+            "value": "one-time-code"
           },
           {
-            "name": "PID / Postal code (resident_postal_code)",
-            "value": "pid.resident_postal_code"
+            "name": "Organization (organization)",
+            "value": "organization"
           },
           {
-            "name": "PID / Street name (resident_street)",
-            "value": "pid.resident_street"
+            "name": "Education organization (section-education organization)",
+            "value": "section-education organization"
           },
           {
-            "name": "PID / House number (resident_house_number)",
-            "value": "pid.resident_house_number"
+            "name": "Job title (organization-title)",
+            "value": "organization-title"
           },
           {
-            "name": "PID / Personal administrative number (personal_administrative_number)",
-            "value": "pid.personal_administrative_number"
+            "name": "Street address (street-address)",
+            "value": "street-address"
           },
           {
-            "name": "PID / Portrait (portrait)",
-            "value": "pid.portrait"
+            "name": "Address line 1 (address-line1)",
+            "value": "address-line1"
           },
           {
-            "name": "PID / Family name at birth (family_name_birth)",
-            "value": "pid.family_name_birth"
+            "name": "Address line 2 (address-line2)",
+            "value": "address-line2"
           },
           {
-            "name": "PID / Given name at birth (given_name_birth)",
-            "value": "pid.given_name_birth"
+            "name": "Address line 3 (address-line3)",
+            "value": "address-line3"
           },
           {
-            "name": "PID / Sex (sex)",
-            "value": "pid.sex"
+            "name": "State or province (address-level1)",
+            "value": "address-level1"
           },
           {
-            "name": "PID / Email address (email_address)",
-            "value": "pid.email_address"
+            "name": "City or locality (address-level2)",
+            "value": "address-level2"
           },
           {
-            "name": "PID / Mobile phone number (mobile_phone_number)",
-            "value": "pid.mobile_phone_number"
+            "name": "District (address-level3)",
+            "value": "address-level3"
           },
           {
-            "name": "Legal person / Current legal name",
-            "value": "legal_person.current_legal_name"
+            "name": "Subdistrict (address-level4)",
+            "value": "address-level4"
           },
           {
-            "name": "Legal person / Unique cross-border identifier",
-            "value": "legal_person.cross_border_identifier"
+            "name": "Address country code (country)",
+            "value": "country"
           },
           {
-            "name": "Legal person / Current address",
-            "value": "legal_person.current_address"
+            "name": "Address country name (country-name)",
+            "value": "country-name"
           },
           {
-            "name": "Legal person / VAT registration number",
-            "value": "legal_person.vat_registration_number"
+            "name": "Postal code (postal-code)",
+            "value": "postal-code"
           },
           {
-            "name": "Legal person / Tax reference number",
-            "value": "legal_person.tax_reference_number"
+            "name": "Telephone number (tel)",
+            "value": "tel"
           },
           {
-            "name": "Legal person / European Unique Identifier (EUID)",
-            "value": "legal_person.euid"
+            "name": "Telephone country code (tel-country-code)",
+            "value": "tel-country-code"
           },
           {
-            "name": "Legal person / Legal Entity Identifier (LEI)",
-            "value": "legal_person.lei"
+            "name": "National telephone number (tel-national)",
+            "value": "tel-national"
           },
           {
-            "name": "Legal person / EORI number",
-            "value": "legal_person.eori_number"
+            "name": "Telephone area code (tel-area-code)",
+            "value": "tel-area-code"
           },
           {
-            "name": "Legal person / Excise number",
-            "value": "legal_person.excise_number"
+            "name": "Local telephone number (tel-local)",
+            "value": "tel-local"
           },
           {
-            "name": "PID metadata / Issuing authority (issuing_authority)",
-            "value": "pid.metadata.issuing_authority"
+            "name": "Telephone local prefix (tel-local-prefix)",
+            "value": "tel-local-prefix"
           },
           {
-            "name": "PID metadata / Issuing country (issuing_country)",
-            "value": "pid.metadata.issuing_country"
+            "name": "Telephone local suffix (tel-local-suffix)",
+            "value": "tel-local-suffix"
           },
           {
-            "name": "PID metadata / Credential expiry date (expiry_date)",
-            "value": "pid.metadata.expiry_date"
+            "name": "Telephone extension (tel-extension)",
+            "value": "tel-extension"
           },
           {
-            "name": "PID metadata / Credential issuance date (issuance_date)",
-            "value": "pid.metadata.issuance_date"
+            "name": "Email address (email)",
+            "value": "email"
           },
           {
-            "name": "PID metadata / Credential document number - not passport number (document_number)",
-            "value": "pid.metadata.document_number"
+            "name": "Instant messaging address (impp)",
+            "value": "impp"
           },
           {
-            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
-            "value": "pid.metadata.issuing_jurisdiction"
+            "name": "Date of birth (bday)",
+            "value": "bday"
           },
           {
-            "name": "Passport (POC) / Passport number",
-            "value": "passport.document_number"
+            "name": "Birth day (bday-day)",
+            "value": "bday-day"
           },
           {
-            "name": "Passport (POC) / Issuing country",
-            "value": "passport.issuing_country"
+            "name": "Birth month (bday-month)",
+            "value": "bday-month"
           },
           {
-            "name": "Passport (POC) / Issue date",
-            "value": "passport.issue_date"
+            "name": "Birth year (bday-year)",
+            "value": "bday-year"
           },
           {
-            "name": "Passport (POC) / Expiry date",
-            "value": "passport.expiry_date"
+            "name": "Gender identity (sex)",
+            "value": "sex"
           },
           {
-            "name": "Passport (POC) / Issuing authority",
-            "value": "passport.issuing_authority"
+            "name": "Preferred language (language)",
+            "value": "language"
           },
           {
-            "name": "Residence (POC) / Resident at the current address since",
-            "value": "residence.address_start_date"
+            "name": "Website (url)",
+            "value": "url"
           },
           {
-            "name": "Employee ID / Employer name (employer_name)",
-            "value": "employee.employer_name"
+            "name": "Photo URL (photo)",
+            "value": "photo"
           },
           {
-            "name": "Employee ID / Employee ID (employee_id)",
-            "value": "employee.employee_id"
+            "name": "Cardholder name (cc-name)",
+            "value": "cc-name"
           },
           {
-            "name": "Employee ID / Employment start date (employment_start_date)",
-            "value": "employee.employment_start_date"
+            "name": "Cardholder first name (cc-given-name)",
+            "value": "cc-given-name"
           },
           {
-            "name": "Employee ID / Employment type (employment_type)",
-            "value": "employee.employment_type"
+            "name": "Cardholder middle name (cc-additional-name)",
+            "value": "cc-additional-name"
           },
           {
-            "name": "Employee ID (POC) / Job title (business_title)",
-            "value": "employee.business_title"
+            "name": "Cardholder last name (cc-family-name)",
+            "value": "cc-family-name"
           },
           {
-            "name": "Employee ID (POC) / Office / work location",
-            "value": "employee.work_location"
+            "name": "Card number (cc-number)",
+            "value": "cc-number"
           },
           {
-            "name": "Learning credential / Qualification title (achievement_title)",
-            "value": "learning.achievement_title"
+            "name": "Card expiry (cc-exp)",
+            "value": "cc-exp"
           },
           {
-            "name": "Learning credential (POC) / Awarding institution",
-            "value": "learning.awarding_institution"
+            "name": "Card expiry month (cc-exp-month)",
+            "value": "cc-exp-month"
           },
           {
-            "name": "Learning credential (POC) / Graduation year",
-            "value": "learning.graduation_year"
+            "name": "Card expiry year (cc-exp-year)",
+            "value": "cc-exp-year"
           },
           {
-            "name": "Learning credential (POC) / Country of qualification",
-            "value": "learning.qualification_country"
+            "name": "Card security code (cc-csc)",
+            "value": "cc-csc"
           },
           {
-            "name": "Driving licence / Licence number (document_number)",
-            "value": "mdl.document_number"
+            "name": "Card type (cc-type)",
+            "value": "cc-type"
           },
           {
-            "name": "Driving licence / Issuing country (issuing_country)",
-            "value": "mdl.issuing_country"
+            "name": "Transaction currency (transaction-currency)",
+            "value": "transaction-currency"
           },
           {
-            "name": "Driving licence / Issuing authority (issuing_authority)",
-            "value": "mdl.issuing_authority"
+            "name": "Transaction amount (transaction-amount)",
+            "value": "transaction-amount"
           },
           {
-            "name": "Driving licence / Vehicle categories (driving_privileges)",
-            "value": "mdl.driving_privileges"
+            "name": "Place of birth (browser heuristic)",
+            "value": "birth-place"
           },
           {
-            "name": "Driving licence / Issue date (issue_date)",
-            "value": "mdl.issue_date"
+            "name": "Country of birth (browser heuristic)",
+            "value": "birth-country"
           },
           {
-            "name": "Driving licence / Expiry date (expiry_date)",
-            "value": "mdl.expiry_date"
+            "name": "Nationality (browser heuristic)",
+            "value": "nationality"
+          },
+          {
+            "name": "Passport number (browser heuristic)",
+            "value": "passport-number"
+          },
+          {
+            "name": "Passport issuing country (browser heuristic)",
+            "value": "passport-issuing-country"
+          },
+          {
+            "name": "Passport issue date (browser heuristic)",
+            "value": "passport-issue-date"
+          },
+          {
+            "name": "Passport expiry date (browser heuristic)",
+            "value": "passport-expiry-date"
+          },
+          {
+            "name": "Passport issuing authority (browser heuristic)",
+            "value": "passport-issuing-authority"
+          },
+          {
+            "name": "Resident at this address since (browser heuristic)",
+            "value": "residence-since"
+          },
+          {
+            "name": "Employee ID (browser heuristic)",
+            "value": "employee-id"
+          },
+          {
+            "name": "Office or work location (browser heuristic)",
+            "value": "work-location"
+          },
+          {
+            "name": "Employment start date (browser heuristic)",
+            "value": "employment-start-date"
+          },
+          {
+            "name": "Employment type (browser heuristic)",
+            "value": "employment-type"
+          },
+          {
+            "name": "Qualification or degree (browser heuristic)",
+            "value": "qualification"
+          },
+          {
+            "name": "Graduation year (browser heuristic)",
+            "value": "graduation-year"
+          },
+          {
+            "name": "Country of qualification (browser heuristic)",
+            "value": "qualification-country"
+          },
+          {
+            "name": "Driving licence number (browser heuristic)",
+            "value": "driving-licence-number"
+          },
+          {
+            "name": "Driving licence issuing country (browser heuristic)",
+            "value": "driving-licence-issuing-country"
+          },
+          {
+            "name": "Driving licence issuing authority (browser heuristic)",
+            "value": "driving-licence-issuing-authority"
+          },
+          {
+            "name": "Driving licence categories (browser heuristic)",
+            "value": "driving-licence-categories"
+          },
+          {
+            "name": "Driving licence issue date (browser heuristic)",
+            "value": "driving-licence-issue-date"
+          },
+          {
+            "name": "Driving licence expiry date (browser heuristic)",
+            "value": "driving-licence-expiry-date"
           }
         ]
       },
@@ -5436,262 +6044,338 @@
       },
       {
         "component": "boolean",
-        "name": "walletAutofillEnabled",
+        "name": "autofillEnabled",
         "label": "Enable Autofill",
-        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "description": "Allow browser autofill using the native HTML autocomplete attribute.",
         "valueType": "boolean",
         "value": false
       },
       {
         "component": "select",
-        "name": "walletAutofillField",
+        "name": "autofillFieldKeyword",
         "label": "Autofill Attribute",
-        "description": "Logical wallet attribute, not a protocol claim path. POC options are issuer-dependent and may not be available from the test issuer. Missing wallet data must remain available for manual entry.",
+        "description": "Standard values set the HTML autocomplete token. Additional purposes use autocomplete=\"on\" and let the browser infer the field from its label, name, and context. Suggestions depend on browser support and saved information.",
         "valueType": "string",
         "condition": {
           "===": [
             {
-              "var": "walletAutofillEnabled"
+              "var": "autofillEnabled"
             },
             true
           ]
         },
         "options": [
           {
-            "name": "Select a wallet attribute",
-            "value": ""
+            "name": "Browser decides (on)",
+            "value": "on"
           },
           {
-            "name": "PID / Current family name (family_name)",
-            "value": "pid.family_name"
+            "name": "Full name (name)",
+            "value": "name"
           },
           {
-            "name": "PID / Current given name (given_name)",
-            "value": "pid.given_name"
+            "name": "Name prefix (honorific-prefix)",
+            "value": "honorific-prefix"
           },
           {
-            "name": "PID / Date of birth (birth_date)",
-            "value": "pid.birth_date"
+            "name": "First name (given-name)",
+            "value": "given-name"
           },
           {
-            "name": "PID / Place of birth (birth_place)",
-            "value": "pid.birth_place"
+            "name": "Middle name (additional-name)",
+            "value": "additional-name"
           },
           {
-            "name": "PID / Country of birth (place_of_birth.country)",
-            "value": "pid.place_of_birth.country"
+            "name": "Last name (family-name)",
+            "value": "family-name"
           },
           {
-            "name": "PID / Citizenship / nationalities (nationality)",
-            "value": "pid.nationality"
+            "name": "Name suffix (honorific-suffix)",
+            "value": "honorific-suffix"
           },
           {
-            "name": "PID / Full residence address (resident_address)",
-            "value": "pid.resident_address"
+            "name": "Nickname (nickname)",
+            "value": "nickname"
           },
           {
-            "name": "PID / Street address (address.street_address)",
-            "value": "pid.address.street_address"
+            "name": "Username (username)",
+            "value": "username"
           },
           {
-            "name": "PID / Country of residence (resident_country)",
-            "value": "pid.resident_country"
+            "name": "New password (new-password)",
+            "value": "new-password"
           },
           {
-            "name": "PID / State / province of residence (resident_state)",
-            "value": "pid.resident_state"
+            "name": "Current password (current-password)",
+            "value": "current-password"
           },
           {
-            "name": "PID / City of residence (resident_city)",
-            "value": "pid.resident_city"
+            "name": "One-time code (one-time-code)",
+            "value": "one-time-code"
           },
           {
-            "name": "PID / Postal code (resident_postal_code)",
-            "value": "pid.resident_postal_code"
+            "name": "Organization (organization)",
+            "value": "organization"
           },
           {
-            "name": "PID / Street name (resident_street)",
-            "value": "pid.resident_street"
+            "name": "Education organization (section-education organization)",
+            "value": "section-education organization"
           },
           {
-            "name": "PID / House number (resident_house_number)",
-            "value": "pid.resident_house_number"
+            "name": "Job title (organization-title)",
+            "value": "organization-title"
           },
           {
-            "name": "PID / Personal administrative number (personal_administrative_number)",
-            "value": "pid.personal_administrative_number"
+            "name": "Street address (street-address)",
+            "value": "street-address"
           },
           {
-            "name": "PID / Portrait (portrait)",
-            "value": "pid.portrait"
+            "name": "Address line 1 (address-line1)",
+            "value": "address-line1"
           },
           {
-            "name": "PID / Family name at birth (family_name_birth)",
-            "value": "pid.family_name_birth"
+            "name": "Address line 2 (address-line2)",
+            "value": "address-line2"
           },
           {
-            "name": "PID / Given name at birth (given_name_birth)",
-            "value": "pid.given_name_birth"
+            "name": "Address line 3 (address-line3)",
+            "value": "address-line3"
           },
           {
-            "name": "PID / Sex (sex)",
-            "value": "pid.sex"
+            "name": "State or province (address-level1)",
+            "value": "address-level1"
           },
           {
-            "name": "PID / Email address (email_address)",
-            "value": "pid.email_address"
+            "name": "City or locality (address-level2)",
+            "value": "address-level2"
           },
           {
-            "name": "PID / Mobile phone number (mobile_phone_number)",
-            "value": "pid.mobile_phone_number"
+            "name": "District (address-level3)",
+            "value": "address-level3"
           },
           {
-            "name": "Legal person / Current legal name",
-            "value": "legal_person.current_legal_name"
+            "name": "Subdistrict (address-level4)",
+            "value": "address-level4"
           },
           {
-            "name": "Legal person / Unique cross-border identifier",
-            "value": "legal_person.cross_border_identifier"
+            "name": "Address country code (country)",
+            "value": "country"
           },
           {
-            "name": "Legal person / Current address",
-            "value": "legal_person.current_address"
+            "name": "Address country name (country-name)",
+            "value": "country-name"
           },
           {
-            "name": "Legal person / VAT registration number",
-            "value": "legal_person.vat_registration_number"
+            "name": "Postal code (postal-code)",
+            "value": "postal-code"
           },
           {
-            "name": "Legal person / Tax reference number",
-            "value": "legal_person.tax_reference_number"
+            "name": "Telephone number (tel)",
+            "value": "tel"
           },
           {
-            "name": "Legal person / European Unique Identifier (EUID)",
-            "value": "legal_person.euid"
+            "name": "Telephone country code (tel-country-code)",
+            "value": "tel-country-code"
           },
           {
-            "name": "Legal person / Legal Entity Identifier (LEI)",
-            "value": "legal_person.lei"
+            "name": "National telephone number (tel-national)",
+            "value": "tel-national"
           },
           {
-            "name": "Legal person / EORI number",
-            "value": "legal_person.eori_number"
+            "name": "Telephone area code (tel-area-code)",
+            "value": "tel-area-code"
           },
           {
-            "name": "Legal person / Excise number",
-            "value": "legal_person.excise_number"
+            "name": "Local telephone number (tel-local)",
+            "value": "tel-local"
           },
           {
-            "name": "PID metadata / Issuing authority (issuing_authority)",
-            "value": "pid.metadata.issuing_authority"
+            "name": "Telephone local prefix (tel-local-prefix)",
+            "value": "tel-local-prefix"
           },
           {
-            "name": "PID metadata / Issuing country (issuing_country)",
-            "value": "pid.metadata.issuing_country"
+            "name": "Telephone local suffix (tel-local-suffix)",
+            "value": "tel-local-suffix"
           },
           {
-            "name": "PID metadata / Credential expiry date (expiry_date)",
-            "value": "pid.metadata.expiry_date"
+            "name": "Telephone extension (tel-extension)",
+            "value": "tel-extension"
           },
           {
-            "name": "PID metadata / Credential issuance date (issuance_date)",
-            "value": "pid.metadata.issuance_date"
+            "name": "Email address (email)",
+            "value": "email"
           },
           {
-            "name": "PID metadata / Credential document number - not passport number (document_number)",
-            "value": "pid.metadata.document_number"
+            "name": "Instant messaging address (impp)",
+            "value": "impp"
           },
           {
-            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
-            "value": "pid.metadata.issuing_jurisdiction"
+            "name": "Date of birth (bday)",
+            "value": "bday"
           },
           {
-            "name": "Passport (POC) / Passport number",
-            "value": "passport.document_number"
+            "name": "Birth day (bday-day)",
+            "value": "bday-day"
           },
           {
-            "name": "Passport (POC) / Issuing country",
-            "value": "passport.issuing_country"
+            "name": "Birth month (bday-month)",
+            "value": "bday-month"
           },
           {
-            "name": "Passport (POC) / Issue date",
-            "value": "passport.issue_date"
+            "name": "Birth year (bday-year)",
+            "value": "bday-year"
           },
           {
-            "name": "Passport (POC) / Expiry date",
-            "value": "passport.expiry_date"
+            "name": "Gender identity (sex)",
+            "value": "sex"
           },
           {
-            "name": "Passport (POC) / Issuing authority",
-            "value": "passport.issuing_authority"
+            "name": "Preferred language (language)",
+            "value": "language"
           },
           {
-            "name": "Residence (POC) / Resident at the current address since",
-            "value": "residence.address_start_date"
+            "name": "Website (url)",
+            "value": "url"
           },
           {
-            "name": "Employee ID / Employer name (employer_name)",
-            "value": "employee.employer_name"
+            "name": "Photo URL (photo)",
+            "value": "photo"
           },
           {
-            "name": "Employee ID / Employee ID (employee_id)",
-            "value": "employee.employee_id"
+            "name": "Cardholder name (cc-name)",
+            "value": "cc-name"
           },
           {
-            "name": "Employee ID / Employment start date (employment_start_date)",
-            "value": "employee.employment_start_date"
+            "name": "Cardholder first name (cc-given-name)",
+            "value": "cc-given-name"
           },
           {
-            "name": "Employee ID / Employment type (employment_type)",
-            "value": "employee.employment_type"
+            "name": "Cardholder middle name (cc-additional-name)",
+            "value": "cc-additional-name"
           },
           {
-            "name": "Employee ID (POC) / Job title (business_title)",
-            "value": "employee.business_title"
+            "name": "Cardholder last name (cc-family-name)",
+            "value": "cc-family-name"
           },
           {
-            "name": "Employee ID (POC) / Office / work location",
-            "value": "employee.work_location"
+            "name": "Card number (cc-number)",
+            "value": "cc-number"
           },
           {
-            "name": "Learning credential / Qualification title (achievement_title)",
-            "value": "learning.achievement_title"
+            "name": "Card expiry (cc-exp)",
+            "value": "cc-exp"
           },
           {
-            "name": "Learning credential (POC) / Awarding institution",
-            "value": "learning.awarding_institution"
+            "name": "Card expiry month (cc-exp-month)",
+            "value": "cc-exp-month"
           },
           {
-            "name": "Learning credential (POC) / Graduation year",
-            "value": "learning.graduation_year"
+            "name": "Card expiry year (cc-exp-year)",
+            "value": "cc-exp-year"
           },
           {
-            "name": "Learning credential (POC) / Country of qualification",
-            "value": "learning.qualification_country"
+            "name": "Card security code (cc-csc)",
+            "value": "cc-csc"
           },
           {
-            "name": "Driving licence / Licence number (document_number)",
-            "value": "mdl.document_number"
+            "name": "Card type (cc-type)",
+            "value": "cc-type"
           },
           {
-            "name": "Driving licence / Issuing country (issuing_country)",
-            "value": "mdl.issuing_country"
+            "name": "Transaction currency (transaction-currency)",
+            "value": "transaction-currency"
           },
           {
-            "name": "Driving licence / Issuing authority (issuing_authority)",
-            "value": "mdl.issuing_authority"
+            "name": "Transaction amount (transaction-amount)",
+            "value": "transaction-amount"
           },
           {
-            "name": "Driving licence / Vehicle categories (driving_privileges)",
-            "value": "mdl.driving_privileges"
+            "name": "Place of birth (browser heuristic)",
+            "value": "birth-place"
           },
           {
-            "name": "Driving licence / Issue date (issue_date)",
-            "value": "mdl.issue_date"
+            "name": "Country of birth (browser heuristic)",
+            "value": "birth-country"
           },
           {
-            "name": "Driving licence / Expiry date (expiry_date)",
-            "value": "mdl.expiry_date"
+            "name": "Nationality (browser heuristic)",
+            "value": "nationality"
+          },
+          {
+            "name": "Passport number (browser heuristic)",
+            "value": "passport-number"
+          },
+          {
+            "name": "Passport issuing country (browser heuristic)",
+            "value": "passport-issuing-country"
+          },
+          {
+            "name": "Passport issue date (browser heuristic)",
+            "value": "passport-issue-date"
+          },
+          {
+            "name": "Passport expiry date (browser heuristic)",
+            "value": "passport-expiry-date"
+          },
+          {
+            "name": "Passport issuing authority (browser heuristic)",
+            "value": "passport-issuing-authority"
+          },
+          {
+            "name": "Resident at this address since (browser heuristic)",
+            "value": "residence-since"
+          },
+          {
+            "name": "Employee ID (browser heuristic)",
+            "value": "employee-id"
+          },
+          {
+            "name": "Office or work location (browser heuristic)",
+            "value": "work-location"
+          },
+          {
+            "name": "Employment start date (browser heuristic)",
+            "value": "employment-start-date"
+          },
+          {
+            "name": "Employment type (browser heuristic)",
+            "value": "employment-type"
+          },
+          {
+            "name": "Qualification or degree (browser heuristic)",
+            "value": "qualification"
+          },
+          {
+            "name": "Graduation year (browser heuristic)",
+            "value": "graduation-year"
+          },
+          {
+            "name": "Country of qualification (browser heuristic)",
+            "value": "qualification-country"
+          },
+          {
+            "name": "Driving licence number (browser heuristic)",
+            "value": "driving-licence-number"
+          },
+          {
+            "name": "Driving licence issuing country (browser heuristic)",
+            "value": "driving-licence-issuing-country"
+          },
+          {
+            "name": "Driving licence issuing authority (browser heuristic)",
+            "value": "driving-licence-issuing-authority"
+          },
+          {
+            "name": "Driving licence categories (browser heuristic)",
+            "value": "driving-licence-categories"
+          },
+          {
+            "name": "Driving licence issue date (browser heuristic)",
+            "value": "driving-licence-issue-date"
+          },
+          {
+            "name": "Driving licence expiry date (browser heuristic)",
+            "value": "driving-licence-expiry-date"
           }
         ]
       },
@@ -5902,262 +6586,338 @@
       },
       {
         "component": "boolean",
-        "name": "walletAutofillEnabled",
+        "name": "autofillEnabled",
         "label": "Enable Autofill",
-        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "description": "Allow browser autofill using the native HTML autocomplete attribute.",
         "valueType": "boolean",
         "value": false
       },
       {
         "component": "select",
-        "name": "walletAutofillField",
+        "name": "autofillFieldKeyword",
         "label": "Autofill Attribute",
-        "description": "Logical wallet attribute, not a protocol claim path. POC options are issuer-dependent and may not be available from the test issuer. Missing wallet data must remain available for manual entry.",
+        "description": "Standard values set the HTML autocomplete token. Additional purposes use autocomplete=\"on\" and let the browser infer the field from its label, name, and context. Suggestions depend on browser support and saved information.",
         "valueType": "string",
         "condition": {
           "===": [
             {
-              "var": "walletAutofillEnabled"
+              "var": "autofillEnabled"
             },
             true
           ]
         },
         "options": [
           {
-            "name": "Select a wallet attribute",
-            "value": ""
+            "name": "Browser decides (on)",
+            "value": "on"
           },
           {
-            "name": "PID / Current family name (family_name)",
-            "value": "pid.family_name"
+            "name": "Full name (name)",
+            "value": "name"
           },
           {
-            "name": "PID / Current given name (given_name)",
-            "value": "pid.given_name"
+            "name": "Name prefix (honorific-prefix)",
+            "value": "honorific-prefix"
           },
           {
-            "name": "PID / Date of birth (birth_date)",
-            "value": "pid.birth_date"
+            "name": "First name (given-name)",
+            "value": "given-name"
           },
           {
-            "name": "PID / Place of birth (birth_place)",
-            "value": "pid.birth_place"
+            "name": "Middle name (additional-name)",
+            "value": "additional-name"
           },
           {
-            "name": "PID / Country of birth (place_of_birth.country)",
-            "value": "pid.place_of_birth.country"
+            "name": "Last name (family-name)",
+            "value": "family-name"
           },
           {
-            "name": "PID / Citizenship / nationalities (nationality)",
-            "value": "pid.nationality"
+            "name": "Name suffix (honorific-suffix)",
+            "value": "honorific-suffix"
           },
           {
-            "name": "PID / Full residence address (resident_address)",
-            "value": "pid.resident_address"
+            "name": "Nickname (nickname)",
+            "value": "nickname"
           },
           {
-            "name": "PID / Street address (address.street_address)",
-            "value": "pid.address.street_address"
+            "name": "Username (username)",
+            "value": "username"
           },
           {
-            "name": "PID / Country of residence (resident_country)",
-            "value": "pid.resident_country"
+            "name": "New password (new-password)",
+            "value": "new-password"
           },
           {
-            "name": "PID / State / province of residence (resident_state)",
-            "value": "pid.resident_state"
+            "name": "Current password (current-password)",
+            "value": "current-password"
           },
           {
-            "name": "PID / City of residence (resident_city)",
-            "value": "pid.resident_city"
+            "name": "One-time code (one-time-code)",
+            "value": "one-time-code"
           },
           {
-            "name": "PID / Postal code (resident_postal_code)",
-            "value": "pid.resident_postal_code"
+            "name": "Organization (organization)",
+            "value": "organization"
           },
           {
-            "name": "PID / Street name (resident_street)",
-            "value": "pid.resident_street"
+            "name": "Education organization (section-education organization)",
+            "value": "section-education organization"
           },
           {
-            "name": "PID / House number (resident_house_number)",
-            "value": "pid.resident_house_number"
+            "name": "Job title (organization-title)",
+            "value": "organization-title"
           },
           {
-            "name": "PID / Personal administrative number (personal_administrative_number)",
-            "value": "pid.personal_administrative_number"
+            "name": "Street address (street-address)",
+            "value": "street-address"
           },
           {
-            "name": "PID / Portrait (portrait)",
-            "value": "pid.portrait"
+            "name": "Address line 1 (address-line1)",
+            "value": "address-line1"
           },
           {
-            "name": "PID / Family name at birth (family_name_birth)",
-            "value": "pid.family_name_birth"
+            "name": "Address line 2 (address-line2)",
+            "value": "address-line2"
           },
           {
-            "name": "PID / Given name at birth (given_name_birth)",
-            "value": "pid.given_name_birth"
+            "name": "Address line 3 (address-line3)",
+            "value": "address-line3"
           },
           {
-            "name": "PID / Sex (sex)",
-            "value": "pid.sex"
+            "name": "State or province (address-level1)",
+            "value": "address-level1"
           },
           {
-            "name": "PID / Email address (email_address)",
-            "value": "pid.email_address"
+            "name": "City or locality (address-level2)",
+            "value": "address-level2"
           },
           {
-            "name": "PID / Mobile phone number (mobile_phone_number)",
-            "value": "pid.mobile_phone_number"
+            "name": "District (address-level3)",
+            "value": "address-level3"
           },
           {
-            "name": "Legal person / Current legal name",
-            "value": "legal_person.current_legal_name"
+            "name": "Subdistrict (address-level4)",
+            "value": "address-level4"
           },
           {
-            "name": "Legal person / Unique cross-border identifier",
-            "value": "legal_person.cross_border_identifier"
+            "name": "Address country code (country)",
+            "value": "country"
           },
           {
-            "name": "Legal person / Current address",
-            "value": "legal_person.current_address"
+            "name": "Address country name (country-name)",
+            "value": "country-name"
           },
           {
-            "name": "Legal person / VAT registration number",
-            "value": "legal_person.vat_registration_number"
+            "name": "Postal code (postal-code)",
+            "value": "postal-code"
           },
           {
-            "name": "Legal person / Tax reference number",
-            "value": "legal_person.tax_reference_number"
+            "name": "Telephone number (tel)",
+            "value": "tel"
           },
           {
-            "name": "Legal person / European Unique Identifier (EUID)",
-            "value": "legal_person.euid"
+            "name": "Telephone country code (tel-country-code)",
+            "value": "tel-country-code"
           },
           {
-            "name": "Legal person / Legal Entity Identifier (LEI)",
-            "value": "legal_person.lei"
+            "name": "National telephone number (tel-national)",
+            "value": "tel-national"
           },
           {
-            "name": "Legal person / EORI number",
-            "value": "legal_person.eori_number"
+            "name": "Telephone area code (tel-area-code)",
+            "value": "tel-area-code"
           },
           {
-            "name": "Legal person / Excise number",
-            "value": "legal_person.excise_number"
+            "name": "Local telephone number (tel-local)",
+            "value": "tel-local"
           },
           {
-            "name": "PID metadata / Issuing authority (issuing_authority)",
-            "value": "pid.metadata.issuing_authority"
+            "name": "Telephone local prefix (tel-local-prefix)",
+            "value": "tel-local-prefix"
           },
           {
-            "name": "PID metadata / Issuing country (issuing_country)",
-            "value": "pid.metadata.issuing_country"
+            "name": "Telephone local suffix (tel-local-suffix)",
+            "value": "tel-local-suffix"
           },
           {
-            "name": "PID metadata / Credential expiry date (expiry_date)",
-            "value": "pid.metadata.expiry_date"
+            "name": "Telephone extension (tel-extension)",
+            "value": "tel-extension"
           },
           {
-            "name": "PID metadata / Credential issuance date (issuance_date)",
-            "value": "pid.metadata.issuance_date"
+            "name": "Email address (email)",
+            "value": "email"
           },
           {
-            "name": "PID metadata / Credential document number - not passport number (document_number)",
-            "value": "pid.metadata.document_number"
+            "name": "Instant messaging address (impp)",
+            "value": "impp"
           },
           {
-            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
-            "value": "pid.metadata.issuing_jurisdiction"
+            "name": "Date of birth (bday)",
+            "value": "bday"
           },
           {
-            "name": "Passport (POC) / Passport number",
-            "value": "passport.document_number"
+            "name": "Birth day (bday-day)",
+            "value": "bday-day"
           },
           {
-            "name": "Passport (POC) / Issuing country",
-            "value": "passport.issuing_country"
+            "name": "Birth month (bday-month)",
+            "value": "bday-month"
           },
           {
-            "name": "Passport (POC) / Issue date",
-            "value": "passport.issue_date"
+            "name": "Birth year (bday-year)",
+            "value": "bday-year"
           },
           {
-            "name": "Passport (POC) / Expiry date",
-            "value": "passport.expiry_date"
+            "name": "Gender identity (sex)",
+            "value": "sex"
           },
           {
-            "name": "Passport (POC) / Issuing authority",
-            "value": "passport.issuing_authority"
+            "name": "Preferred language (language)",
+            "value": "language"
           },
           {
-            "name": "Residence (POC) / Resident at the current address since",
-            "value": "residence.address_start_date"
+            "name": "Website (url)",
+            "value": "url"
           },
           {
-            "name": "Employee ID / Employer name (employer_name)",
-            "value": "employee.employer_name"
+            "name": "Photo URL (photo)",
+            "value": "photo"
           },
           {
-            "name": "Employee ID / Employee ID (employee_id)",
-            "value": "employee.employee_id"
+            "name": "Cardholder name (cc-name)",
+            "value": "cc-name"
           },
           {
-            "name": "Employee ID / Employment start date (employment_start_date)",
-            "value": "employee.employment_start_date"
+            "name": "Cardholder first name (cc-given-name)",
+            "value": "cc-given-name"
           },
           {
-            "name": "Employee ID / Employment type (employment_type)",
-            "value": "employee.employment_type"
+            "name": "Cardholder middle name (cc-additional-name)",
+            "value": "cc-additional-name"
           },
           {
-            "name": "Employee ID (POC) / Job title (business_title)",
-            "value": "employee.business_title"
+            "name": "Cardholder last name (cc-family-name)",
+            "value": "cc-family-name"
           },
           {
-            "name": "Employee ID (POC) / Office / work location",
-            "value": "employee.work_location"
+            "name": "Card number (cc-number)",
+            "value": "cc-number"
           },
           {
-            "name": "Learning credential / Qualification title (achievement_title)",
-            "value": "learning.achievement_title"
+            "name": "Card expiry (cc-exp)",
+            "value": "cc-exp"
           },
           {
-            "name": "Learning credential (POC) / Awarding institution",
-            "value": "learning.awarding_institution"
+            "name": "Card expiry month (cc-exp-month)",
+            "value": "cc-exp-month"
           },
           {
-            "name": "Learning credential (POC) / Graduation year",
-            "value": "learning.graduation_year"
+            "name": "Card expiry year (cc-exp-year)",
+            "value": "cc-exp-year"
           },
           {
-            "name": "Learning credential (POC) / Country of qualification",
-            "value": "learning.qualification_country"
+            "name": "Card security code (cc-csc)",
+            "value": "cc-csc"
           },
           {
-            "name": "Driving licence / Licence number (document_number)",
-            "value": "mdl.document_number"
+            "name": "Card type (cc-type)",
+            "value": "cc-type"
           },
           {
-            "name": "Driving licence / Issuing country (issuing_country)",
-            "value": "mdl.issuing_country"
+            "name": "Transaction currency (transaction-currency)",
+            "value": "transaction-currency"
           },
           {
-            "name": "Driving licence / Issuing authority (issuing_authority)",
-            "value": "mdl.issuing_authority"
+            "name": "Transaction amount (transaction-amount)",
+            "value": "transaction-amount"
           },
           {
-            "name": "Driving licence / Vehicle categories (driving_privileges)",
-            "value": "mdl.driving_privileges"
+            "name": "Place of birth (browser heuristic)",
+            "value": "birth-place"
           },
           {
-            "name": "Driving licence / Issue date (issue_date)",
-            "value": "mdl.issue_date"
+            "name": "Country of birth (browser heuristic)",
+            "value": "birth-country"
           },
           {
-            "name": "Driving licence / Expiry date (expiry_date)",
-            "value": "mdl.expiry_date"
+            "name": "Nationality (browser heuristic)",
+            "value": "nationality"
+          },
+          {
+            "name": "Passport number (browser heuristic)",
+            "value": "passport-number"
+          },
+          {
+            "name": "Passport issuing country (browser heuristic)",
+            "value": "passport-issuing-country"
+          },
+          {
+            "name": "Passport issue date (browser heuristic)",
+            "value": "passport-issue-date"
+          },
+          {
+            "name": "Passport expiry date (browser heuristic)",
+            "value": "passport-expiry-date"
+          },
+          {
+            "name": "Passport issuing authority (browser heuristic)",
+            "value": "passport-issuing-authority"
+          },
+          {
+            "name": "Resident at this address since (browser heuristic)",
+            "value": "residence-since"
+          },
+          {
+            "name": "Employee ID (browser heuristic)",
+            "value": "employee-id"
+          },
+          {
+            "name": "Office or work location (browser heuristic)",
+            "value": "work-location"
+          },
+          {
+            "name": "Employment start date (browser heuristic)",
+            "value": "employment-start-date"
+          },
+          {
+            "name": "Employment type (browser heuristic)",
+            "value": "employment-type"
+          },
+          {
+            "name": "Qualification or degree (browser heuristic)",
+            "value": "qualification"
+          },
+          {
+            "name": "Graduation year (browser heuristic)",
+            "value": "graduation-year"
+          },
+          {
+            "name": "Country of qualification (browser heuristic)",
+            "value": "qualification-country"
+          },
+          {
+            "name": "Driving licence number (browser heuristic)",
+            "value": "driving-licence-number"
+          },
+          {
+            "name": "Driving licence issuing country (browser heuristic)",
+            "value": "driving-licence-issuing-country"
+          },
+          {
+            "name": "Driving licence issuing authority (browser heuristic)",
+            "value": "driving-licence-issuing-authority"
+          },
+          {
+            "name": "Driving licence categories (browser heuristic)",
+            "value": "driving-licence-categories"
+          },
+          {
+            "name": "Driving licence issue date (browser heuristic)",
+            "value": "driving-licence-issue-date"
+          },
+          {
+            "name": "Driving licence expiry date (browser heuristic)",
+            "value": "driving-licence-expiry-date"
           }
         ]
       },
@@ -6495,6 +7255,13 @@
         "component": "text",
         "name": "jcr:title",
         "label": "Button label",
+        "valueType": "string"
+      },
+      {
+        "component": "textarea",
+        "name": "walletFieldMappings",
+        "label": "Additional wallet field mappings",
+        "description": "Optional JSON overrides mapping field names to wallet attributes when the same autofill purpose has a different credential meaning. For example: {\"institution\":\"learning.awarding_institution\"}. Other fields use the component's generic-purpose mappings. Autofill must be enabled.",
         "valueType": "string"
       },
       {

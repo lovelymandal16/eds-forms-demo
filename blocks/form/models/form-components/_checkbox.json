@@ -30,7 +30,7 @@
                     "...": "../form-common/_basic-input-fields.json#/fields"
                 },
                 {
-                    "...": "../form-common/_wallet-autofill-fields.json#/fields"
+                    "...": "../form-common/_autofill-fields.json#/fields"
                 },
                 {
                     "component": "select",
