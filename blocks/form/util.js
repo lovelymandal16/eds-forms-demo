@@ -97,6 +97,12 @@ export function createFieldWrapper(fd, tagName = 'div', labelFn = createLabel) {
     fieldWrapper.dataset.fieldset = fd.Fieldset;
   }
   fieldWrapper.dataset.id = fd.id;
+  const { walletAutofillEnabled, walletAutofillField } = fd.properties || {};
+  if (walletAutofillEnabled === true && typeof walletAutofillField === 'string'
+    && walletAutofillField.length > 0) {
+    fieldWrapper.dataset.walletAutofill = 'true';
+    fieldWrapper.dataset.walletAutofillField = walletAutofillField;
+  }
   if (fd.visible === false) {
     fieldWrapper.dataset.visible = fd.visible;
   }

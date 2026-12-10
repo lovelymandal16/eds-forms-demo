@@ -8,6 +8,9 @@
             "name": "placeholder",
             "label": "Placeholder text",
             "valueType": "string"
+        },
+        {
+            "...": "./_wallet-autofill-fields.json#/fields"
         }
     ]
 }

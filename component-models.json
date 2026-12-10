@@ -479,6 +479,171 @@
         "valueType": "string"
       },
       {
+        "component": "boolean",
+        "name": "walletAutofillEnabled",
+        "label": "Enable Autofill",
+        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "walletAutofillField",
+        "label": "Autofill Attribute",
+        "description": "Logical wallet attribute. Actual claim paths and availability depend on the credential format and issuer.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "walletAutofillEnabled"
+            },
+            true
+          ]
+        },
+        "options": [
+          {
+            "name": "Select a wallet attribute",
+            "value": ""
+          },
+          {
+            "name": "PID / Current family name (family_name)",
+            "value": "pid.family_name"
+          },
+          {
+            "name": "PID / Current given name (given_name)",
+            "value": "pid.given_name"
+          },
+          {
+            "name": "PID / Date of birth (birth_date)",
+            "value": "pid.birth_date"
+          },
+          {
+            "name": "PID / Place of birth (birth_place)",
+            "value": "pid.birth_place"
+          },
+          {
+            "name": "PID / Citizenship / nationalities (nationality)",
+            "value": "pid.nationality"
+          },
+          {
+            "name": "PID / Full residence address (resident_address)",
+            "value": "pid.resident_address"
+          },
+          {
+            "name": "PID / Country of residence (resident_country)",
+            "value": "pid.resident_country"
+          },
+          {
+            "name": "PID / State / province of residence (resident_state)",
+            "value": "pid.resident_state"
+          },
+          {
+            "name": "PID / City of residence (resident_city)",
+            "value": "pid.resident_city"
+          },
+          {
+            "name": "PID / Postal code (resident_postal_code)",
+            "value": "pid.resident_postal_code"
+          },
+          {
+            "name": "PID / Street name (resident_street)",
+            "value": "pid.resident_street"
+          },
+          {
+            "name": "PID / House number (resident_house_number)",
+            "value": "pid.resident_house_number"
+          },
+          {
+            "name": "PID / Personal administrative number (personal_administrative_number)",
+            "value": "pid.personal_administrative_number"
+          },
+          {
+            "name": "PID / Portrait (portrait)",
+            "value": "pid.portrait"
+          },
+          {
+            "name": "PID / Family name at birth (family_name_birth)",
+            "value": "pid.family_name_birth"
+          },
+          {
+            "name": "PID / Given name at birth (given_name_birth)",
+            "value": "pid.given_name_birth"
+          },
+          {
+            "name": "PID / Sex (sex)",
+            "value": "pid.sex"
+          },
+          {
+            "name": "PID / Email address (email_address)",
+            "value": "pid.email_address"
+          },
+          {
+            "name": "PID / Mobile phone number (mobile_phone_number)",
+            "value": "pid.mobile_phone_number"
+          },
+          {
+            "name": "Legal person / Current legal name",
+            "value": "legal_person.current_legal_name"
+          },
+          {
+            "name": "Legal person / Unique cross-border identifier",
+            "value": "legal_person.cross_border_identifier"
+          },
+          {
+            "name": "Legal person / Current address",
+            "value": "legal_person.current_address"
+          },
+          {
+            "name": "Legal person / VAT registration number",
+            "value": "legal_person.vat_registration_number"
+          },
+          {
+            "name": "Legal person / Tax reference number",
+            "value": "legal_person.tax_reference_number"
+          },
+          {
+            "name": "Legal person / European Unique Identifier (EUID)",
+            "value": "legal_person.euid"
+          },
+          {
+            "name": "Legal person / Legal Entity Identifier (LEI)",
+            "value": "legal_person.lei"
+          },
+          {
+            "name": "Legal person / EORI number",
+            "value": "legal_person.eori_number"
+          },
+          {
+            "name": "Legal person / Excise number",
+            "value": "legal_person.excise_number"
+          },
+          {
+            "name": "PID metadata / Issuing authority (issuing_authority)",
+            "value": "pid.metadata.issuing_authority"
+          },
+          {
+            "name": "PID metadata / Issuing country (issuing_country)",
+            "value": "pid.metadata.issuing_country"
+          },
+          {
+            "name": "PID metadata / Credential expiry date (expiry_date)",
+            "value": "pid.metadata.expiry_date"
+          },
+          {
+            "name": "PID metadata / Credential issuance date (issuance_date)",
+            "value": "pid.metadata.issuance_date"
+          },
+          {
+            "name": "PID metadata / Credential document number - not passport number (document_number)",
+            "value": "pid.metadata.document_number"
+          },
+          {
+            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
+            "value": "pid.metadata.issuing_jurisdiction"
+          }
+        ]
+      },
+      {
         "component": "select",
         "name": "variant",
         "label": "Variant",
@@ -694,6 +859,171 @@
           {
             "name": "12 column",
             "value": "12"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
+        "name": "walletAutofillEnabled",
+        "label": "Enable Autofill",
+        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "walletAutofillField",
+        "label": "Autofill Attribute",
+        "description": "Logical wallet attribute. Actual claim paths and availability depend on the credential format and issuer.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "walletAutofillEnabled"
+            },
+            true
+          ]
+        },
+        "options": [
+          {
+            "name": "Select a wallet attribute",
+            "value": ""
+          },
+          {
+            "name": "PID / Current family name (family_name)",
+            "value": "pid.family_name"
+          },
+          {
+            "name": "PID / Current given name (given_name)",
+            "value": "pid.given_name"
+          },
+          {
+            "name": "PID / Date of birth (birth_date)",
+            "value": "pid.birth_date"
+          },
+          {
+            "name": "PID / Place of birth (birth_place)",
+            "value": "pid.birth_place"
+          },
+          {
+            "name": "PID / Citizenship / nationalities (nationality)",
+            "value": "pid.nationality"
+          },
+          {
+            "name": "PID / Full residence address (resident_address)",
+            "value": "pid.resident_address"
+          },
+          {
+            "name": "PID / Country of residence (resident_country)",
+            "value": "pid.resident_country"
+          },
+          {
+            "name": "PID / State / province of residence (resident_state)",
+            "value": "pid.resident_state"
+          },
+          {
+            "name": "PID / City of residence (resident_city)",
+            "value": "pid.resident_city"
+          },
+          {
+            "name": "PID / Postal code (resident_postal_code)",
+            "value": "pid.resident_postal_code"
+          },
+          {
+            "name": "PID / Street name (resident_street)",
+            "value": "pid.resident_street"
+          },
+          {
+            "name": "PID / House number (resident_house_number)",
+            "value": "pid.resident_house_number"
+          },
+          {
+            "name": "PID / Personal administrative number (personal_administrative_number)",
+            "value": "pid.personal_administrative_number"
+          },
+          {
+            "name": "PID / Portrait (portrait)",
+            "value": "pid.portrait"
+          },
+          {
+            "name": "PID / Family name at birth (family_name_birth)",
+            "value": "pid.family_name_birth"
+          },
+          {
+            "name": "PID / Given name at birth (given_name_birth)",
+            "value": "pid.given_name_birth"
+          },
+          {
+            "name": "PID / Sex (sex)",
+            "value": "pid.sex"
+          },
+          {
+            "name": "PID / Email address (email_address)",
+            "value": "pid.email_address"
+          },
+          {
+            "name": "PID / Mobile phone number (mobile_phone_number)",
+            "value": "pid.mobile_phone_number"
+          },
+          {
+            "name": "Legal person / Current legal name",
+            "value": "legal_person.current_legal_name"
+          },
+          {
+            "name": "Legal person / Unique cross-border identifier",
+            "value": "legal_person.cross_border_identifier"
+          },
+          {
+            "name": "Legal person / Current address",
+            "value": "legal_person.current_address"
+          },
+          {
+            "name": "Legal person / VAT registration number",
+            "value": "legal_person.vat_registration_number"
+          },
+          {
+            "name": "Legal person / Tax reference number",
+            "value": "legal_person.tax_reference_number"
+          },
+          {
+            "name": "Legal person / European Unique Identifier (EUID)",
+            "value": "legal_person.euid"
+          },
+          {
+            "name": "Legal person / Legal Entity Identifier (LEI)",
+            "value": "legal_person.lei"
+          },
+          {
+            "name": "Legal person / EORI number",
+            "value": "legal_person.eori_number"
+          },
+          {
+            "name": "Legal person / Excise number",
+            "value": "legal_person.excise_number"
+          },
+          {
+            "name": "PID metadata / Issuing authority (issuing_authority)",
+            "value": "pid.metadata.issuing_authority"
+          },
+          {
+            "name": "PID metadata / Issuing country (issuing_country)",
+            "value": "pid.metadata.issuing_country"
+          },
+          {
+            "name": "PID metadata / Credential expiry date (expiry_date)",
+            "value": "pid.metadata.expiry_date"
+          },
+          {
+            "name": "PID metadata / Credential issuance date (issuance_date)",
+            "value": "pid.metadata.issuance_date"
+          },
+          {
+            "name": "PID metadata / Credential document number - not passport number (document_number)",
+            "value": "pid.metadata.document_number"
+          },
+          {
+            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
+            "value": "pid.metadata.issuing_jurisdiction"
           }
         ]
       },
@@ -919,6 +1249,171 @@
         "name": "placeholder",
         "label": "Placeholder text",
         "valueType": "string"
+      },
+      {
+        "component": "boolean",
+        "name": "walletAutofillEnabled",
+        "label": "Enable Autofill",
+        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "walletAutofillField",
+        "label": "Autofill Attribute",
+        "description": "Logical wallet attribute. Actual claim paths and availability depend on the credential format and issuer.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "walletAutofillEnabled"
+            },
+            true
+          ]
+        },
+        "options": [
+          {
+            "name": "Select a wallet attribute",
+            "value": ""
+          },
+          {
+            "name": "PID / Current family name (family_name)",
+            "value": "pid.family_name"
+          },
+          {
+            "name": "PID / Current given name (given_name)",
+            "value": "pid.given_name"
+          },
+          {
+            "name": "PID / Date of birth (birth_date)",
+            "value": "pid.birth_date"
+          },
+          {
+            "name": "PID / Place of birth (birth_place)",
+            "value": "pid.birth_place"
+          },
+          {
+            "name": "PID / Citizenship / nationalities (nationality)",
+            "value": "pid.nationality"
+          },
+          {
+            "name": "PID / Full residence address (resident_address)",
+            "value": "pid.resident_address"
+          },
+          {
+            "name": "PID / Country of residence (resident_country)",
+            "value": "pid.resident_country"
+          },
+          {
+            "name": "PID / State / province of residence (resident_state)",
+            "value": "pid.resident_state"
+          },
+          {
+            "name": "PID / City of residence (resident_city)",
+            "value": "pid.resident_city"
+          },
+          {
+            "name": "PID / Postal code (resident_postal_code)",
+            "value": "pid.resident_postal_code"
+          },
+          {
+            "name": "PID / Street name (resident_street)",
+            "value": "pid.resident_street"
+          },
+          {
+            "name": "PID / House number (resident_house_number)",
+            "value": "pid.resident_house_number"
+          },
+          {
+            "name": "PID / Personal administrative number (personal_administrative_number)",
+            "value": "pid.personal_administrative_number"
+          },
+          {
+            "name": "PID / Portrait (portrait)",
+            "value": "pid.portrait"
+          },
+          {
+            "name": "PID / Family name at birth (family_name_birth)",
+            "value": "pid.family_name_birth"
+          },
+          {
+            "name": "PID / Given name at birth (given_name_birth)",
+            "value": "pid.given_name_birth"
+          },
+          {
+            "name": "PID / Sex (sex)",
+            "value": "pid.sex"
+          },
+          {
+            "name": "PID / Email address (email_address)",
+            "value": "pid.email_address"
+          },
+          {
+            "name": "PID / Mobile phone number (mobile_phone_number)",
+            "value": "pid.mobile_phone_number"
+          },
+          {
+            "name": "Legal person / Current legal name",
+            "value": "legal_person.current_legal_name"
+          },
+          {
+            "name": "Legal person / Unique cross-border identifier",
+            "value": "legal_person.cross_border_identifier"
+          },
+          {
+            "name": "Legal person / Current address",
+            "value": "legal_person.current_address"
+          },
+          {
+            "name": "Legal person / VAT registration number",
+            "value": "legal_person.vat_registration_number"
+          },
+          {
+            "name": "Legal person / Tax reference number",
+            "value": "legal_person.tax_reference_number"
+          },
+          {
+            "name": "Legal person / European Unique Identifier (EUID)",
+            "value": "legal_person.euid"
+          },
+          {
+            "name": "Legal person / Legal Entity Identifier (LEI)",
+            "value": "legal_person.lei"
+          },
+          {
+            "name": "Legal person / EORI number",
+            "value": "legal_person.eori_number"
+          },
+          {
+            "name": "Legal person / Excise number",
+            "value": "legal_person.excise_number"
+          },
+          {
+            "name": "PID metadata / Issuing authority (issuing_authority)",
+            "value": "pid.metadata.issuing_authority"
+          },
+          {
+            "name": "PID metadata / Issuing country (issuing_country)",
+            "value": "pid.metadata.issuing_country"
+          },
+          {
+            "name": "PID metadata / Credential expiry date (expiry_date)",
+            "value": "pid.metadata.expiry_date"
+          },
+          {
+            "name": "PID metadata / Credential issuance date (issuance_date)",
+            "value": "pid.metadata.issuance_date"
+          },
+          {
+            "name": "PID metadata / Credential document number - not passport number (document_number)",
+            "value": "pid.metadata.document_number"
+          },
+          {
+            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
+            "value": "pid.metadata.issuing_jurisdiction"
+          }
+        ]
       },
       {
         "component": "date-time",
@@ -1181,6 +1676,171 @@
       },
       {
         "component": "boolean",
+        "name": "walletAutofillEnabled",
+        "label": "Enable Autofill",
+        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "walletAutofillField",
+        "label": "Autofill Attribute",
+        "description": "Logical wallet attribute. Actual claim paths and availability depend on the credential format and issuer.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "walletAutofillEnabled"
+            },
+            true
+          ]
+        },
+        "options": [
+          {
+            "name": "Select a wallet attribute",
+            "value": ""
+          },
+          {
+            "name": "PID / Current family name (family_name)",
+            "value": "pid.family_name"
+          },
+          {
+            "name": "PID / Current given name (given_name)",
+            "value": "pid.given_name"
+          },
+          {
+            "name": "PID / Date of birth (birth_date)",
+            "value": "pid.birth_date"
+          },
+          {
+            "name": "PID / Place of birth (birth_place)",
+            "value": "pid.birth_place"
+          },
+          {
+            "name": "PID / Citizenship / nationalities (nationality)",
+            "value": "pid.nationality"
+          },
+          {
+            "name": "PID / Full residence address (resident_address)",
+            "value": "pid.resident_address"
+          },
+          {
+            "name": "PID / Country of residence (resident_country)",
+            "value": "pid.resident_country"
+          },
+          {
+            "name": "PID / State / province of residence (resident_state)",
+            "value": "pid.resident_state"
+          },
+          {
+            "name": "PID / City of residence (resident_city)",
+            "value": "pid.resident_city"
+          },
+          {
+            "name": "PID / Postal code (resident_postal_code)",
+            "value": "pid.resident_postal_code"
+          },
+          {
+            "name": "PID / Street name (resident_street)",
+            "value": "pid.resident_street"
+          },
+          {
+            "name": "PID / House number (resident_house_number)",
+            "value": "pid.resident_house_number"
+          },
+          {
+            "name": "PID / Personal administrative number (personal_administrative_number)",
+            "value": "pid.personal_administrative_number"
+          },
+          {
+            "name": "PID / Portrait (portrait)",
+            "value": "pid.portrait"
+          },
+          {
+            "name": "PID / Family name at birth (family_name_birth)",
+            "value": "pid.family_name_birth"
+          },
+          {
+            "name": "PID / Given name at birth (given_name_birth)",
+            "value": "pid.given_name_birth"
+          },
+          {
+            "name": "PID / Sex (sex)",
+            "value": "pid.sex"
+          },
+          {
+            "name": "PID / Email address (email_address)",
+            "value": "pid.email_address"
+          },
+          {
+            "name": "PID / Mobile phone number (mobile_phone_number)",
+            "value": "pid.mobile_phone_number"
+          },
+          {
+            "name": "Legal person / Current legal name",
+            "value": "legal_person.current_legal_name"
+          },
+          {
+            "name": "Legal person / Unique cross-border identifier",
+            "value": "legal_person.cross_border_identifier"
+          },
+          {
+            "name": "Legal person / Current address",
+            "value": "legal_person.current_address"
+          },
+          {
+            "name": "Legal person / VAT registration number",
+            "value": "legal_person.vat_registration_number"
+          },
+          {
+            "name": "Legal person / Tax reference number",
+            "value": "legal_person.tax_reference_number"
+          },
+          {
+            "name": "Legal person / European Unique Identifier (EUID)",
+            "value": "legal_person.euid"
+          },
+          {
+            "name": "Legal person / Legal Entity Identifier (LEI)",
+            "value": "legal_person.lei"
+          },
+          {
+            "name": "Legal person / EORI number",
+            "value": "legal_person.eori_number"
+          },
+          {
+            "name": "Legal person / Excise number",
+            "value": "legal_person.excise_number"
+          },
+          {
+            "name": "PID metadata / Issuing authority (issuing_authority)",
+            "value": "pid.metadata.issuing_authority"
+          },
+          {
+            "name": "PID metadata / Issuing country (issuing_country)",
+            "value": "pid.metadata.issuing_country"
+          },
+          {
+            "name": "PID metadata / Credential expiry date (expiry_date)",
+            "value": "pid.metadata.expiry_date"
+          },
+          {
+            "name": "PID metadata / Credential issuance date (issuance_date)",
+            "value": "pid.metadata.issuance_date"
+          },
+          {
+            "name": "PID metadata / Credential document number - not passport number (document_number)",
+            "value": "pid.metadata.document_number"
+          },
+          {
+            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
+            "value": "pid.metadata.issuing_jurisdiction"
+          }
+        ]
+      },
+      {
+        "component": "boolean",
         "label": "Allow multiple selection",
         "name": "multiSelect",
         "valueType": "boolean"
@@ -1394,6 +2054,171 @@
         "name": "placeholder",
         "label": "Placeholder text",
         "valueType": "string"
+      },
+      {
+        "component": "boolean",
+        "name": "walletAutofillEnabled",
+        "label": "Enable Autofill",
+        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "walletAutofillField",
+        "label": "Autofill Attribute",
+        "description": "Logical wallet attribute. Actual claim paths and availability depend on the credential format and issuer.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "walletAutofillEnabled"
+            },
+            true
+          ]
+        },
+        "options": [
+          {
+            "name": "Select a wallet attribute",
+            "value": ""
+          },
+          {
+            "name": "PID / Current family name (family_name)",
+            "value": "pid.family_name"
+          },
+          {
+            "name": "PID / Current given name (given_name)",
+            "value": "pid.given_name"
+          },
+          {
+            "name": "PID / Date of birth (birth_date)",
+            "value": "pid.birth_date"
+          },
+          {
+            "name": "PID / Place of birth (birth_place)",
+            "value": "pid.birth_place"
+          },
+          {
+            "name": "PID / Citizenship / nationalities (nationality)",
+            "value": "pid.nationality"
+          },
+          {
+            "name": "PID / Full residence address (resident_address)",
+            "value": "pid.resident_address"
+          },
+          {
+            "name": "PID / Country of residence (resident_country)",
+            "value": "pid.resident_country"
+          },
+          {
+            "name": "PID / State / province of residence (resident_state)",
+            "value": "pid.resident_state"
+          },
+          {
+            "name": "PID / City of residence (resident_city)",
+            "value": "pid.resident_city"
+          },
+          {
+            "name": "PID / Postal code (resident_postal_code)",
+            "value": "pid.resident_postal_code"
+          },
+          {
+            "name": "PID / Street name (resident_street)",
+            "value": "pid.resident_street"
+          },
+          {
+            "name": "PID / House number (resident_house_number)",
+            "value": "pid.resident_house_number"
+          },
+          {
+            "name": "PID / Personal administrative number (personal_administrative_number)",
+            "value": "pid.personal_administrative_number"
+          },
+          {
+            "name": "PID / Portrait (portrait)",
+            "value": "pid.portrait"
+          },
+          {
+            "name": "PID / Family name at birth (family_name_birth)",
+            "value": "pid.family_name_birth"
+          },
+          {
+            "name": "PID / Given name at birth (given_name_birth)",
+            "value": "pid.given_name_birth"
+          },
+          {
+            "name": "PID / Sex (sex)",
+            "value": "pid.sex"
+          },
+          {
+            "name": "PID / Email address (email_address)",
+            "value": "pid.email_address"
+          },
+          {
+            "name": "PID / Mobile phone number (mobile_phone_number)",
+            "value": "pid.mobile_phone_number"
+          },
+          {
+            "name": "Legal person / Current legal name",
+            "value": "legal_person.current_legal_name"
+          },
+          {
+            "name": "Legal person / Unique cross-border identifier",
+            "value": "legal_person.cross_border_identifier"
+          },
+          {
+            "name": "Legal person / Current address",
+            "value": "legal_person.current_address"
+          },
+          {
+            "name": "Legal person / VAT registration number",
+            "value": "legal_person.vat_registration_number"
+          },
+          {
+            "name": "Legal person / Tax reference number",
+            "value": "legal_person.tax_reference_number"
+          },
+          {
+            "name": "Legal person / European Unique Identifier (EUID)",
+            "value": "legal_person.euid"
+          },
+          {
+            "name": "Legal person / Legal Entity Identifier (LEI)",
+            "value": "legal_person.lei"
+          },
+          {
+            "name": "Legal person / EORI number",
+            "value": "legal_person.eori_number"
+          },
+          {
+            "name": "Legal person / Excise number",
+            "value": "legal_person.excise_number"
+          },
+          {
+            "name": "PID metadata / Issuing authority (issuing_authority)",
+            "value": "pid.metadata.issuing_authority"
+          },
+          {
+            "name": "PID metadata / Issuing country (issuing_country)",
+            "value": "pid.metadata.issuing_country"
+          },
+          {
+            "name": "PID metadata / Credential expiry date (expiry_date)",
+            "value": "pid.metadata.expiry_date"
+          },
+          {
+            "name": "PID metadata / Credential issuance date (issuance_date)",
+            "value": "pid.metadata.issuance_date"
+          },
+          {
+            "name": "PID metadata / Credential document number - not passport number (document_number)",
+            "value": "pid.metadata.document_number"
+          },
+          {
+            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
+            "value": "pid.metadata.issuing_jurisdiction"
+          }
+        ]
       },
       {
         "component": "text",
@@ -2113,6 +2938,171 @@
         "valueType": "string"
       },
       {
+        "component": "boolean",
+        "name": "walletAutofillEnabled",
+        "label": "Enable Autofill",
+        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "walletAutofillField",
+        "label": "Autofill Attribute",
+        "description": "Logical wallet attribute. Actual claim paths and availability depend on the credential format and issuer.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "walletAutofillEnabled"
+            },
+            true
+          ]
+        },
+        "options": [
+          {
+            "name": "Select a wallet attribute",
+            "value": ""
+          },
+          {
+            "name": "PID / Current family name (family_name)",
+            "value": "pid.family_name"
+          },
+          {
+            "name": "PID / Current given name (given_name)",
+            "value": "pid.given_name"
+          },
+          {
+            "name": "PID / Date of birth (birth_date)",
+            "value": "pid.birth_date"
+          },
+          {
+            "name": "PID / Place of birth (birth_place)",
+            "value": "pid.birth_place"
+          },
+          {
+            "name": "PID / Citizenship / nationalities (nationality)",
+            "value": "pid.nationality"
+          },
+          {
+            "name": "PID / Full residence address (resident_address)",
+            "value": "pid.resident_address"
+          },
+          {
+            "name": "PID / Country of residence (resident_country)",
+            "value": "pid.resident_country"
+          },
+          {
+            "name": "PID / State / province of residence (resident_state)",
+            "value": "pid.resident_state"
+          },
+          {
+            "name": "PID / City of residence (resident_city)",
+            "value": "pid.resident_city"
+          },
+          {
+            "name": "PID / Postal code (resident_postal_code)",
+            "value": "pid.resident_postal_code"
+          },
+          {
+            "name": "PID / Street name (resident_street)",
+            "value": "pid.resident_street"
+          },
+          {
+            "name": "PID / House number (resident_house_number)",
+            "value": "pid.resident_house_number"
+          },
+          {
+            "name": "PID / Personal administrative number (personal_administrative_number)",
+            "value": "pid.personal_administrative_number"
+          },
+          {
+            "name": "PID / Portrait (portrait)",
+            "value": "pid.portrait"
+          },
+          {
+            "name": "PID / Family name at birth (family_name_birth)",
+            "value": "pid.family_name_birth"
+          },
+          {
+            "name": "PID / Given name at birth (given_name_birth)",
+            "value": "pid.given_name_birth"
+          },
+          {
+            "name": "PID / Sex (sex)",
+            "value": "pid.sex"
+          },
+          {
+            "name": "PID / Email address (email_address)",
+            "value": "pid.email_address"
+          },
+          {
+            "name": "PID / Mobile phone number (mobile_phone_number)",
+            "value": "pid.mobile_phone_number"
+          },
+          {
+            "name": "Legal person / Current legal name",
+            "value": "legal_person.current_legal_name"
+          },
+          {
+            "name": "Legal person / Unique cross-border identifier",
+            "value": "legal_person.cross_border_identifier"
+          },
+          {
+            "name": "Legal person / Current address",
+            "value": "legal_person.current_address"
+          },
+          {
+            "name": "Legal person / VAT registration number",
+            "value": "legal_person.vat_registration_number"
+          },
+          {
+            "name": "Legal person / Tax reference number",
+            "value": "legal_person.tax_reference_number"
+          },
+          {
+            "name": "Legal person / European Unique Identifier (EUID)",
+            "value": "legal_person.euid"
+          },
+          {
+            "name": "Legal person / Legal Entity Identifier (LEI)",
+            "value": "legal_person.lei"
+          },
+          {
+            "name": "Legal person / EORI number",
+            "value": "legal_person.eori_number"
+          },
+          {
+            "name": "Legal person / Excise number",
+            "value": "legal_person.excise_number"
+          },
+          {
+            "name": "PID metadata / Issuing authority (issuing_authority)",
+            "value": "pid.metadata.issuing_authority"
+          },
+          {
+            "name": "PID metadata / Issuing country (issuing_country)",
+            "value": "pid.metadata.issuing_country"
+          },
+          {
+            "name": "PID metadata / Credential expiry date (expiry_date)",
+            "value": "pid.metadata.expiry_date"
+          },
+          {
+            "name": "PID metadata / Credential issuance date (issuance_date)",
+            "value": "pid.metadata.issuance_date"
+          },
+          {
+            "name": "PID metadata / Credential document number - not passport number (document_number)",
+            "value": "pid.metadata.document_number"
+          },
+          {
+            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
+            "value": "pid.metadata.issuing_jurisdiction"
+          }
+        ]
+      },
+      {
         "component": "text",
         "name": "default",
         "label": "Default Value",
@@ -2336,6 +3326,171 @@
         "name": "placeholder",
         "label": "Placeholder text",
         "valueType": "string"
+      },
+      {
+        "component": "boolean",
+        "name": "walletAutofillEnabled",
+        "label": "Enable Autofill",
+        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "walletAutofillField",
+        "label": "Autofill Attribute",
+        "description": "Logical wallet attribute. Actual claim paths and availability depend on the credential format and issuer.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "walletAutofillEnabled"
+            },
+            true
+          ]
+        },
+        "options": [
+          {
+            "name": "Select a wallet attribute",
+            "value": ""
+          },
+          {
+            "name": "PID / Current family name (family_name)",
+            "value": "pid.family_name"
+          },
+          {
+            "name": "PID / Current given name (given_name)",
+            "value": "pid.given_name"
+          },
+          {
+            "name": "PID / Date of birth (birth_date)",
+            "value": "pid.birth_date"
+          },
+          {
+            "name": "PID / Place of birth (birth_place)",
+            "value": "pid.birth_place"
+          },
+          {
+            "name": "PID / Citizenship / nationalities (nationality)",
+            "value": "pid.nationality"
+          },
+          {
+            "name": "PID / Full residence address (resident_address)",
+            "value": "pid.resident_address"
+          },
+          {
+            "name": "PID / Country of residence (resident_country)",
+            "value": "pid.resident_country"
+          },
+          {
+            "name": "PID / State / province of residence (resident_state)",
+            "value": "pid.resident_state"
+          },
+          {
+            "name": "PID / City of residence (resident_city)",
+            "value": "pid.resident_city"
+          },
+          {
+            "name": "PID / Postal code (resident_postal_code)",
+            "value": "pid.resident_postal_code"
+          },
+          {
+            "name": "PID / Street name (resident_street)",
+            "value": "pid.resident_street"
+          },
+          {
+            "name": "PID / House number (resident_house_number)",
+            "value": "pid.resident_house_number"
+          },
+          {
+            "name": "PID / Personal administrative number (personal_administrative_number)",
+            "value": "pid.personal_administrative_number"
+          },
+          {
+            "name": "PID / Portrait (portrait)",
+            "value": "pid.portrait"
+          },
+          {
+            "name": "PID / Family name at birth (family_name_birth)",
+            "value": "pid.family_name_birth"
+          },
+          {
+            "name": "PID / Given name at birth (given_name_birth)",
+            "value": "pid.given_name_birth"
+          },
+          {
+            "name": "PID / Sex (sex)",
+            "value": "pid.sex"
+          },
+          {
+            "name": "PID / Email address (email_address)",
+            "value": "pid.email_address"
+          },
+          {
+            "name": "PID / Mobile phone number (mobile_phone_number)",
+            "value": "pid.mobile_phone_number"
+          },
+          {
+            "name": "Legal person / Current legal name",
+            "value": "legal_person.current_legal_name"
+          },
+          {
+            "name": "Legal person / Unique cross-border identifier",
+            "value": "legal_person.cross_border_identifier"
+          },
+          {
+            "name": "Legal person / Current address",
+            "value": "legal_person.current_address"
+          },
+          {
+            "name": "Legal person / VAT registration number",
+            "value": "legal_person.vat_registration_number"
+          },
+          {
+            "name": "Legal person / Tax reference number",
+            "value": "legal_person.tax_reference_number"
+          },
+          {
+            "name": "Legal person / European Unique Identifier (EUID)",
+            "value": "legal_person.euid"
+          },
+          {
+            "name": "Legal person / Legal Entity Identifier (LEI)",
+            "value": "legal_person.lei"
+          },
+          {
+            "name": "Legal person / EORI number",
+            "value": "legal_person.eori_number"
+          },
+          {
+            "name": "Legal person / Excise number",
+            "value": "legal_person.excise_number"
+          },
+          {
+            "name": "PID metadata / Issuing authority (issuing_authority)",
+            "value": "pid.metadata.issuing_authority"
+          },
+          {
+            "name": "PID metadata / Issuing country (issuing_country)",
+            "value": "pid.metadata.issuing_country"
+          },
+          {
+            "name": "PID metadata / Credential expiry date (expiry_date)",
+            "value": "pid.metadata.expiry_date"
+          },
+          {
+            "name": "PID metadata / Credential issuance date (issuance_date)",
+            "value": "pid.metadata.issuance_date"
+          },
+          {
+            "name": "PID metadata / Credential document number - not passport number (document_number)",
+            "value": "pid.metadata.document_number"
+          },
+          {
+            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
+            "value": "pid.metadata.issuing_jurisdiction"
+          }
+        ]
       },
       {
         "component": "number",
@@ -2879,6 +4034,171 @@
         "valueType": "string"
       },
       {
+        "component": "boolean",
+        "name": "walletAutofillEnabled",
+        "label": "Enable Autofill",
+        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "walletAutofillField",
+        "label": "Autofill Attribute",
+        "description": "Logical wallet attribute. Actual claim paths and availability depend on the credential format and issuer.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "walletAutofillEnabled"
+            },
+            true
+          ]
+        },
+        "options": [
+          {
+            "name": "Select a wallet attribute",
+            "value": ""
+          },
+          {
+            "name": "PID / Current family name (family_name)",
+            "value": "pid.family_name"
+          },
+          {
+            "name": "PID / Current given name (given_name)",
+            "value": "pid.given_name"
+          },
+          {
+            "name": "PID / Date of birth (birth_date)",
+            "value": "pid.birth_date"
+          },
+          {
+            "name": "PID / Place of birth (birth_place)",
+            "value": "pid.birth_place"
+          },
+          {
+            "name": "PID / Citizenship / nationalities (nationality)",
+            "value": "pid.nationality"
+          },
+          {
+            "name": "PID / Full residence address (resident_address)",
+            "value": "pid.resident_address"
+          },
+          {
+            "name": "PID / Country of residence (resident_country)",
+            "value": "pid.resident_country"
+          },
+          {
+            "name": "PID / State / province of residence (resident_state)",
+            "value": "pid.resident_state"
+          },
+          {
+            "name": "PID / City of residence (resident_city)",
+            "value": "pid.resident_city"
+          },
+          {
+            "name": "PID / Postal code (resident_postal_code)",
+            "value": "pid.resident_postal_code"
+          },
+          {
+            "name": "PID / Street name (resident_street)",
+            "value": "pid.resident_street"
+          },
+          {
+            "name": "PID / House number (resident_house_number)",
+            "value": "pid.resident_house_number"
+          },
+          {
+            "name": "PID / Personal administrative number (personal_administrative_number)",
+            "value": "pid.personal_administrative_number"
+          },
+          {
+            "name": "PID / Portrait (portrait)",
+            "value": "pid.portrait"
+          },
+          {
+            "name": "PID / Family name at birth (family_name_birth)",
+            "value": "pid.family_name_birth"
+          },
+          {
+            "name": "PID / Given name at birth (given_name_birth)",
+            "value": "pid.given_name_birth"
+          },
+          {
+            "name": "PID / Sex (sex)",
+            "value": "pid.sex"
+          },
+          {
+            "name": "PID / Email address (email_address)",
+            "value": "pid.email_address"
+          },
+          {
+            "name": "PID / Mobile phone number (mobile_phone_number)",
+            "value": "pid.mobile_phone_number"
+          },
+          {
+            "name": "Legal person / Current legal name",
+            "value": "legal_person.current_legal_name"
+          },
+          {
+            "name": "Legal person / Unique cross-border identifier",
+            "value": "legal_person.cross_border_identifier"
+          },
+          {
+            "name": "Legal person / Current address",
+            "value": "legal_person.current_address"
+          },
+          {
+            "name": "Legal person / VAT registration number",
+            "value": "legal_person.vat_registration_number"
+          },
+          {
+            "name": "Legal person / Tax reference number",
+            "value": "legal_person.tax_reference_number"
+          },
+          {
+            "name": "Legal person / European Unique Identifier (EUID)",
+            "value": "legal_person.euid"
+          },
+          {
+            "name": "Legal person / Legal Entity Identifier (LEI)",
+            "value": "legal_person.lei"
+          },
+          {
+            "name": "Legal person / EORI number",
+            "value": "legal_person.eori_number"
+          },
+          {
+            "name": "Legal person / Excise number",
+            "value": "legal_person.excise_number"
+          },
+          {
+            "name": "PID metadata / Issuing authority (issuing_authority)",
+            "value": "pid.metadata.issuing_authority"
+          },
+          {
+            "name": "PID metadata / Issuing country (issuing_country)",
+            "value": "pid.metadata.issuing_country"
+          },
+          {
+            "name": "PID metadata / Credential expiry date (expiry_date)",
+            "value": "pid.metadata.expiry_date"
+          },
+          {
+            "name": "PID metadata / Credential issuance date (issuance_date)",
+            "value": "pid.metadata.issuance_date"
+          },
+          {
+            "name": "PID metadata / Credential document number - not passport number (document_number)",
+            "value": "pid.metadata.document_number"
+          },
+          {
+            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
+            "value": "pid.metadata.issuing_jurisdiction"
+          }
+        ]
+      },
+      {
         "component": "select",
         "name": "variant",
         "label": "Variant",
@@ -3347,6 +4667,171 @@
         "valueType": "string"
       },
       {
+        "component": "boolean",
+        "name": "walletAutofillEnabled",
+        "label": "Enable Autofill",
+        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "walletAutofillField",
+        "label": "Autofill Attribute",
+        "description": "Logical wallet attribute. Actual claim paths and availability depend on the credential format and issuer.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "walletAutofillEnabled"
+            },
+            true
+          ]
+        },
+        "options": [
+          {
+            "name": "Select a wallet attribute",
+            "value": ""
+          },
+          {
+            "name": "PID / Current family name (family_name)",
+            "value": "pid.family_name"
+          },
+          {
+            "name": "PID / Current given name (given_name)",
+            "value": "pid.given_name"
+          },
+          {
+            "name": "PID / Date of birth (birth_date)",
+            "value": "pid.birth_date"
+          },
+          {
+            "name": "PID / Place of birth (birth_place)",
+            "value": "pid.birth_place"
+          },
+          {
+            "name": "PID / Citizenship / nationalities (nationality)",
+            "value": "pid.nationality"
+          },
+          {
+            "name": "PID / Full residence address (resident_address)",
+            "value": "pid.resident_address"
+          },
+          {
+            "name": "PID / Country of residence (resident_country)",
+            "value": "pid.resident_country"
+          },
+          {
+            "name": "PID / State / province of residence (resident_state)",
+            "value": "pid.resident_state"
+          },
+          {
+            "name": "PID / City of residence (resident_city)",
+            "value": "pid.resident_city"
+          },
+          {
+            "name": "PID / Postal code (resident_postal_code)",
+            "value": "pid.resident_postal_code"
+          },
+          {
+            "name": "PID / Street name (resident_street)",
+            "value": "pid.resident_street"
+          },
+          {
+            "name": "PID / House number (resident_house_number)",
+            "value": "pid.resident_house_number"
+          },
+          {
+            "name": "PID / Personal administrative number (personal_administrative_number)",
+            "value": "pid.personal_administrative_number"
+          },
+          {
+            "name": "PID / Portrait (portrait)",
+            "value": "pid.portrait"
+          },
+          {
+            "name": "PID / Family name at birth (family_name_birth)",
+            "value": "pid.family_name_birth"
+          },
+          {
+            "name": "PID / Given name at birth (given_name_birth)",
+            "value": "pid.given_name_birth"
+          },
+          {
+            "name": "PID / Sex (sex)",
+            "value": "pid.sex"
+          },
+          {
+            "name": "PID / Email address (email_address)",
+            "value": "pid.email_address"
+          },
+          {
+            "name": "PID / Mobile phone number (mobile_phone_number)",
+            "value": "pid.mobile_phone_number"
+          },
+          {
+            "name": "Legal person / Current legal name",
+            "value": "legal_person.current_legal_name"
+          },
+          {
+            "name": "Legal person / Unique cross-border identifier",
+            "value": "legal_person.cross_border_identifier"
+          },
+          {
+            "name": "Legal person / Current address",
+            "value": "legal_person.current_address"
+          },
+          {
+            "name": "Legal person / VAT registration number",
+            "value": "legal_person.vat_registration_number"
+          },
+          {
+            "name": "Legal person / Tax reference number",
+            "value": "legal_person.tax_reference_number"
+          },
+          {
+            "name": "Legal person / European Unique Identifier (EUID)",
+            "value": "legal_person.euid"
+          },
+          {
+            "name": "Legal person / Legal Entity Identifier (LEI)",
+            "value": "legal_person.lei"
+          },
+          {
+            "name": "Legal person / EORI number",
+            "value": "legal_person.eori_number"
+          },
+          {
+            "name": "Legal person / Excise number",
+            "value": "legal_person.excise_number"
+          },
+          {
+            "name": "PID metadata / Issuing authority (issuing_authority)",
+            "value": "pid.metadata.issuing_authority"
+          },
+          {
+            "name": "PID metadata / Issuing country (issuing_country)",
+            "value": "pid.metadata.issuing_country"
+          },
+          {
+            "name": "PID metadata / Credential expiry date (expiry_date)",
+            "value": "pid.metadata.expiry_date"
+          },
+          {
+            "name": "PID metadata / Credential issuance date (issuance_date)",
+            "value": "pid.metadata.issuance_date"
+          },
+          {
+            "name": "PID metadata / Credential document number - not passport number (document_number)",
+            "value": "pid.metadata.document_number"
+          },
+          {
+            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
+            "value": "pid.metadata.issuing_jurisdiction"
+          }
+        ]
+      },
+      {
         "component": "text",
         "name": "default",
         "label": "Default Value",
@@ -3550,6 +5035,171 @@
         "name": "placeholder",
         "label": "Placeholder text",
         "valueType": "string"
+      },
+      {
+        "component": "boolean",
+        "name": "walletAutofillEnabled",
+        "label": "Enable Autofill",
+        "description": "Optionally map this input to a wallet attribute. This is separate from browser autocomplete.",
+        "valueType": "boolean",
+        "value": false
+      },
+      {
+        "component": "select",
+        "name": "walletAutofillField",
+        "label": "Autofill Attribute",
+        "description": "Logical wallet attribute. Actual claim paths and availability depend on the credential format and issuer.",
+        "valueType": "string",
+        "condition": {
+          "===": [
+            {
+              "var": "walletAutofillEnabled"
+            },
+            true
+          ]
+        },
+        "options": [
+          {
+            "name": "Select a wallet attribute",
+            "value": ""
+          },
+          {
+            "name": "PID / Current family name (family_name)",
+            "value": "pid.family_name"
+          },
+          {
+            "name": "PID / Current given name (given_name)",
+            "value": "pid.given_name"
+          },
+          {
+            "name": "PID / Date of birth (birth_date)",
+            "value": "pid.birth_date"
+          },
+          {
+            "name": "PID / Place of birth (birth_place)",
+            "value": "pid.birth_place"
+          },
+          {
+            "name": "PID / Citizenship / nationalities (nationality)",
+            "value": "pid.nationality"
+          },
+          {
+            "name": "PID / Full residence address (resident_address)",
+            "value": "pid.resident_address"
+          },
+          {
+            "name": "PID / Country of residence (resident_country)",
+            "value": "pid.resident_country"
+          },
+          {
+            "name": "PID / State / province of residence (resident_state)",
+            "value": "pid.resident_state"
+          },
+          {
+            "name": "PID / City of residence (resident_city)",
+            "value": "pid.resident_city"
+          },
+          {
+            "name": "PID / Postal code (resident_postal_code)",
+            "value": "pid.resident_postal_code"
+          },
+          {
+            "name": "PID / Street name (resident_street)",
+            "value": "pid.resident_street"
+          },
+          {
+            "name": "PID / House number (resident_house_number)",
+            "value": "pid.resident_house_number"
+          },
+          {
+            "name": "PID / Personal administrative number (personal_administrative_number)",
+            "value": "pid.personal_administrative_number"
+          },
+          {
+            "name": "PID / Portrait (portrait)",
+            "value": "pid.portrait"
+          },
+          {
+            "name": "PID / Family name at birth (family_name_birth)",
+            "value": "pid.family_name_birth"
+          },
+          {
+            "name": "PID / Given name at birth (given_name_birth)",
+            "value": "pid.given_name_birth"
+          },
+          {
+            "name": "PID / Sex (sex)",
+            "value": "pid.sex"
+          },
+          {
+            "name": "PID / Email address (email_address)",
+            "value": "pid.email_address"
+          },
+          {
+            "name": "PID / Mobile phone number (mobile_phone_number)",
+            "value": "pid.mobile_phone_number"
+          },
+          {
+            "name": "Legal person / Current legal name",
+            "value": "legal_person.current_legal_name"
+          },
+          {
+            "name": "Legal person / Unique cross-border identifier",
+            "value": "legal_person.cross_border_identifier"
+          },
+          {
+            "name": "Legal person / Current address",
+            "value": "legal_person.current_address"
+          },
+          {
+            "name": "Legal person / VAT registration number",
+            "value": "legal_person.vat_registration_number"
+          },
+          {
+            "name": "Legal person / Tax reference number",
+            "value": "legal_person.tax_reference_number"
+          },
+          {
+            "name": "Legal person / European Unique Identifier (EUID)",
+            "value": "legal_person.euid"
+          },
+          {
+            "name": "Legal person / Legal Entity Identifier (LEI)",
+            "value": "legal_person.lei"
+          },
+          {
+            "name": "Legal person / EORI number",
+            "value": "legal_person.eori_number"
+          },
+          {
+            "name": "Legal person / Excise number",
+            "value": "legal_person.excise_number"
+          },
+          {
+            "name": "PID metadata / Issuing authority (issuing_authority)",
+            "value": "pid.metadata.issuing_authority"
+          },
+          {
+            "name": "PID metadata / Issuing country (issuing_country)",
+            "value": "pid.metadata.issuing_country"
+          },
+          {
+            "name": "PID metadata / Credential expiry date (expiry_date)",
+            "value": "pid.metadata.expiry_date"
+          },
+          {
+            "name": "PID metadata / Credential issuance date (issuance_date)",
+            "value": "pid.metadata.issuance_date"
+          },
+          {
+            "name": "PID metadata / Credential document number - not passport number (document_number)",
+            "value": "pid.metadata.document_number"
+          },
+          {
+            "name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)",
+            "value": "pid.metadata.issuing_jurisdiction"
+          }
+        ]
       },
       {
         "component": "text",
