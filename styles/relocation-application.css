@@ -245,19 +245,6 @@ main .form:has(.field-relocationhero) .field-invalid .field-description {
   color: #b8322b;
 }
 
-main .form:has(.field-relocationhero) [data-wallet-autofill="true"] > .field-label::before {
-  content: "Wallet optional";
-  float: right;
-  margin-left: 8px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: #eaf0e3;
-  color: #496744;
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
 main .form .relocation-section-title {
   margin: 12px 0 0;
   padding-top: 22px;
