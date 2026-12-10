@@ -29,11 +29,6 @@ export default function decorate(element, field, container, formId) {
   dialog.setAttribute('aria-labelledby', `${button.id}-dialog-title`);
   const heading = createElement('h2', null, 'Fill from wallet');
   heading.id = `${button.id}-dialog-title`;
-  const notice = createElement(
-    'p',
-    'eudi-wallet-v1-notice',
-    'Use fictional test credentials only. Existing answers will not be overwritten.',
-  );
   const progress = createElement('p', 'eudi-wallet-v1-progress');
   progress.setAttribute('role', 'status');
   const sharing = createElement('div', 'eudi-wallet-v1-sharing');
@@ -44,7 +39,7 @@ export default function decorate(element, field, container, formId) {
   const retry = createElement('button', 'eudi-wallet-v1-retry', 'Try again');
   retry.type = 'button';
   retry.hidden = true;
-  dialog.append(heading, notice, progress, sharing, manual, retry, close);
+  dialog.append(heading, progress, sharing, manual, retry, close);
   element.replaceChildren(brand, button, status, dialog);
   let model;
   let active;
@@ -141,7 +136,7 @@ export default function decorate(element, field, container, formId) {
       const link = createElement('a', 'eudi-wallet-v1-open', 'Open wallet');
       link.href = session.authorizationUri;
       sharing.append(qr, link);
-      progress.textContent = 'Scan the QR code or open your wallet, then approve the details you want to share. Missing credentials can be skipped.';
+      progress.textContent = 'Scan the QR code or open your wallet, then approve the details you want to share. Each requested attribute is optional.';
       let claims;
       /* eslint-disable no-await-in-loop */
       do {

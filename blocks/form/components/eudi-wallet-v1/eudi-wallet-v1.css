@@ -1,18 +1,18 @@
 .form .eudi-wallet-v1 {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 24px;
-  padding: 28px;
+  gap: 12px;
+  padding: 12px 16px;
   border: 1px solid #039;
-  border-radius: 18px;
+  border-radius: 10px;
   background: #039;
 }
 
 .eudi-wallet-v1-brand {
-  width: min(360px, 100%);
+  width: min(132px, 100%);
   aspect-ratio: 12 / 5;
-  border-radius: 12px;
+  border-radius: 6px;
   background: #f5f6fc url("./wallet-logo.png") center / contain no-repeat;
 }
 
@@ -36,6 +36,16 @@
   cursor: pointer;
 }
 
+.form .eudi-wallet-v1 .eudi-wallet-v1-button {
+  justify-self: end;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-width: 1px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .form .eudi-wallet-v1 .eudi-wallet-v1-retry {
   margin-top: 20px;
 }
@@ -54,12 +64,12 @@
 }
 
 .form .eudi-wallet-v1 .eudi-wallet-v1-status {
-  max-width: 650px;
+  grid-column: 1 / -1;
   margin: 0;
   color: #fff;
   font-size: 13px;
   line-height: 1.6;
-  text-align: center;
+  text-align: left;
 }
 
 .eudi-wallet-v1[data-wallet-error="true"] .eudi-wallet-v1-status {
@@ -102,12 +112,6 @@
 .eudi-wallet-v1-manual summary {
   font-size: 14px;
   line-height: 1.6;
-}
-
-.eudi-wallet-v1-notice {
-  padding: 10px 12px;
-  border-radius: 6px;
-  background: #f2f5fc;
 }
 
 .eudi-wallet-v1-sharing {
@@ -168,8 +172,17 @@
 
 @media (width <= 480px) {
   .form .eudi-wallet-v1 {
-    gap: 20px;
-    padding: 20px;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .eudi-wallet-v1-brand {
+    width: min(112px, 100%);
+  }
+
+  .form .eudi-wallet-v1 .eudi-wallet-v1-button {
+    padding: 8px 12px;
+    font-size: 13px;
   }
 
   .form .eudi-wallet-v1 .eudi-wallet-v1-dialog {

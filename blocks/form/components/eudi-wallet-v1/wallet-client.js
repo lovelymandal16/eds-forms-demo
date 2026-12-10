@@ -127,7 +127,7 @@ export async function readWalletResponse(session, groups, signal) {
     if (!Object.hasOwn(token, group.id)) return [group.id, undefined];
     const presentations = token[group.id];
     if (!Array.isArray(presentations) || presentations.length !== 1) {
-      throw new Error('The wallet must share at most one credential per requested type.');
+      throw new Error('The wallet must share at most one credential per requested attribute.');
     }
     return [group.id, await validatePresentation(presentations[0], group, session, signal)];
   }));

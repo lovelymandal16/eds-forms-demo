@@ -89,9 +89,13 @@ export function collectWalletMappings(form) {
       manual.push(target.label?.value || target.name || 'Unnamed field');
       return;
     }
-    if (!groups.has(profileId)) groups.set(profileId, { id: profileId, ...profile, mappings: [] });
     const claimPath = profile.namespace ? [profile.namespace, ...path] : path;
-    groups.get(profileId).mappings.push({
+    // One independently optional query per claim, shared by fields using the same path.
+    const queryKey = JSON.stringify([profileId, claimPath]);
+    if (!groups.has(queryKey)) {
+      groups.set(queryKey, { id: `${profileId}_${groups.size}`, ...profile, mappings: [] });
+    }
+    groups.get(queryKey).mappings.push({
       target, key, claimPath,
     });
   });
