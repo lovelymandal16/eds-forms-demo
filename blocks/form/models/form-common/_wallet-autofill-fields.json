@@ -30,6 +30,7 @@
                 {"name": "PID / Place of birth (birth_place)", "value": "pid.birth_place"},
                 {"name": "PID / Citizenship / nationalities (nationality)", "value": "pid.nationality"},
                 {"name": "PID / Full residence address (resident_address)", "value": "pid.resident_address"},
+                {"name": "PID / Street address (address.street_address)", "value": "pid.address.street_address"},
                 {"name": "PID / Country of residence (resident_country)", "value": "pid.resident_country"},
                 {"name": "PID / State / province of residence (resident_state)", "value": "pid.resident_state"},
                 {"name": "PID / City of residence (resident_city)", "value": "pid.resident_city"},
@@ -57,7 +58,18 @@
                 {"name": "PID metadata / Credential expiry date (expiry_date)", "value": "pid.metadata.expiry_date"},
                 {"name": "PID metadata / Credential issuance date (issuance_date)", "value": "pid.metadata.issuance_date"},
                 {"name": "PID metadata / Credential document number - not passport number (document_number)", "value": "pid.metadata.document_number"},
-                {"name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)", "value": "pid.metadata.issuing_jurisdiction"}
+                {"name": "PID metadata / Issuing jurisdiction (issuing_jurisdiction)", "value": "pid.metadata.issuing_jurisdiction"},
+                {"name": "Employee ID / Employer name (employer_name)", "value": "employee.employer_name"},
+                {"name": "Employee ID / Employee ID (employee_id)", "value": "employee.employee_id"},
+                {"name": "Employee ID / Employment start date (employment_start_date)", "value": "employee.employment_start_date"},
+                {"name": "Employee ID / Employment type (employment_type)", "value": "employee.employment_type"},
+                {"name": "Learning credential / Qualification title (achievement_title)", "value": "learning.achievement_title"},
+                {"name": "Driving licence / Licence number (document_number)", "value": "mdl.document_number"},
+                {"name": "Driving licence / Issuing country (issuing_country)", "value": "mdl.issuing_country"},
+                {"name": "Driving licence / Issuing authority (issuing_authority)", "value": "mdl.issuing_authority"},
+                {"name": "Driving licence / Vehicle categories (driving_privileges)", "value": "mdl.driving_privileges"},
+                {"name": "Driving licence / Issue date (issue_date)", "value": "mdl.issue_date"},
+                {"name": "Driving licence / Expiry date (expiry_date)", "value": "mdl.expiry_date"}
             ]
         }
     ]
