@@ -6482,6 +6482,31 @@
     ]
   },
   {
+    "id": "eudi-wallet-v1",
+    "fields": [
+      {
+        "component": "text",
+        "name": "name",
+        "label": "Name",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "text",
+        "name": "jcr:title",
+        "label": "Button label",
+        "valueType": "string"
+      },
+      {
+        "component": "boolean",
+        "name": "visible",
+        "label": "Show component",
+        "valueType": "boolean",
+        "value": true
+      }
+    ]
+  },
+  {
     "id": "eudi-wallet",
     "fields": [
       {

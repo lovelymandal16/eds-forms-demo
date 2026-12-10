@@ -69,7 +69,8 @@
       "tnc",
       "wizard",
       "range",
-      "eudi-wallet"
+      "eudi-wallet",
+      "eudi-wallet-v1"
     ]
   }
 ]

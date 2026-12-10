@@ -45,6 +45,9 @@
         },
         {
           "...": "../blocks/form/components/eudi-wallet/_eudi-wallet.json#/definitions"
+        },
+        {
+          "...": "../blocks/form/components/eudi-wallet-v1/_eudi-wallet-v1.json#/definitions"
         }
       ]
     }

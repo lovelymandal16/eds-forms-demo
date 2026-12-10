@@ -705,6 +705,26 @@
               }
             }
           }
+        },
+        {
+          "title": "EUDI Wallet V1",
+          "id": "eudi-wallet-v1",
+          "plugins": {
+            "xwalk": {
+              "page": {
+                "resourceType": "core/fd/components/form/button/v1/button",
+                "template": {
+                  "jcr:title": "Fill from wallet",
+                  "name": "walletV1",
+                  "fieldType": "button",
+                  "fd:viewType": "eudi-wallet-v1",
+                  "enabled": true,
+                  "visible": true,
+                  "colspan": "12"
+                }
+              }
+            }
+          }
         }
       ]
     }

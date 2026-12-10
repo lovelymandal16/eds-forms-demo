@@ -58,6 +58,7 @@ export default function decorate(element, fd, container, formId) {
     const form = element.closest('form');
     const wizard = element.closest('.wizard');
     wizard.addEventListener('wizard:navigate', render);
+    form.addEventListener('wallet:prefill', render);
     form.addEventListener('change', () => {
       status.textContent = '';
       requestAnimationFrame(render);
