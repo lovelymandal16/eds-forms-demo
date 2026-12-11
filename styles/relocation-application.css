@@ -193,6 +193,22 @@ main .form form .field-relocationjourney.wizard > .current-wizard-step {
   padding: 32px;
 }
 
+main .form form .field-relocationjourney.wizard:has(> .eudi-wallet-v1) > .eudi-wallet-v1 {
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin: 16px 16px 0 0;
+}
+
+main .form form .field-relocationjourney.wizard:has(> .eudi-wallet-v1) > .current-wizard-step {
+  grid-row: 1;
+}
+
+main .form form .field-relocationjourney.wizard:has(> .eudi-wallet-v1) > .current-wizard-step > .field-wrapper:first-of-type {
+  padding-right: 136px;
+}
+
 main .form .relocation-step-heading {
   margin: 9px 0 12px;
   color: #223b2c;
@@ -286,6 +302,10 @@ main .form form .field-relocationjourney.wizard > .wizard-button-wrapper {
   border-top: 1px solid #e8ece3;
 }
 
+main .form form .field-relocationjourney.wizard:has(> .eudi-wallet-v1) > .wizard-button-wrapper {
+  grid-row: 2;
+}
+
 main .form form .field-relocationjourney.wizard button {
   min-height: 44px;
   border-radius: 7px;
@@ -363,6 +383,29 @@ main .form:has(.field-relocationhero) input[type="checkbox"] {
   main .form form .field-relocationjourney.wizard > .wizard-button-wrapper {
     grid-column: 1;
     padding: 24px 20px;
+  }
+
+  main .form form .field-relocationjourney.wizard:has(> .eudi-wallet-v1) > .wizard-menu-items {
+    grid-row: 1;
+  }
+
+  main .form form .field-relocationjourney.wizard:has(> .eudi-wallet-v1) > .eudi-wallet-v1 {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 16px 20px 0 0;
+  }
+
+  main .form form .field-relocationjourney.wizard:has(> .eudi-wallet-v1) > .current-wizard-step {
+    grid-row: 3;
+    padding-top: 16px;
+  }
+
+  main .form form .field-relocationjourney.wizard:has(> .eudi-wallet-v1) > .current-wizard-step > .field-wrapper:first-of-type {
+    padding-right: 0;
+  }
+
+  main .form form .field-relocationjourney.wizard:has(> .eudi-wallet-v1) > .wizard-button-wrapper {
+    grid-row: 4;
   }
 
   main .form .relocation-step-heading {

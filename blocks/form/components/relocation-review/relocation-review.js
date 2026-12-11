@@ -16,7 +16,8 @@ export default function decorate(element, fd, container, formId) {
   subscribe(element, formId, (_, model) => {
     const formModel = model.form;
     const journey = formModel.items.find((item) => item.name === 'relocationJourney');
-    const groups = journey.items.filter((item) => item.name !== 'review');
+    const steps = journey.items.filter((item) => item.fieldType === 'panel');
+    const groups = steps.filter((item) => item.name !== 'review');
     const summary = createElement('div', null, 'relocation-review-groups');
     const button = createElement('button', 'Complete demo', 'relocation-complete-button');
     button.type = 'button';
@@ -65,7 +66,7 @@ export default function decorate(element, fd, container, formId) {
     });
     button.addEventListener('click', () => {
       formModel.validate();
-      const fields = journey.items.flatMap((step) => step.items);
+      const fields = steps.flatMap((step) => step.items);
       const invalid = fields.find((field) => field.valid === false);
       if (invalid) {
         status.textContent = 'Please complete the required details and declaration. Use Back to revisit earlier steps.';

@@ -14,11 +14,11 @@ function createElement(tag, className, text) {
 export default function decorate(element, field, container, formId) {
   const button = element.querySelector('button');
   element.classList.add('eudi-wallet-v1');
-  const brand = createElement('div', 'eudi-wallet-v1-brand');
-  brand.setAttribute('role', 'img');
-  brand.setAttribute('aria-label', 'EU Digital Identity Wallet');
+  const brand = createElement('span', 'eudi-wallet-v1-brand');
+  brand.setAttribute('aria-hidden', 'true');
   button.type = 'button';
-  button.textContent = field.label?.value || 'Fill from wallet';
+  const label = createElement('span', 'eudi-wallet-v1-button-label', field.label?.value || 'Fill from wallet');
+  button.replaceChildren(brand, label);
   button.classList.add('eudi-wallet-v1-button');
   button.disabled = true;
   const status = createElement('p', 'eudi-wallet-v1-status');
@@ -39,7 +39,7 @@ export default function decorate(element, field, container, formId) {
   retry.type = 'button';
   retry.hidden = true;
   dialog.append(heading, progress, sharing, retry, close);
-  element.replaceChildren(brand, button, status, dialog);
+  element.replaceChildren(button, status, dialog);
   let model;
   let active;
   let qrUrl;
@@ -138,20 +138,20 @@ export default function decorate(element, field, container, formId) {
         throw new Error('The wallet mappings changed. Please start again.');
       }
       const result = prefillWalletMappings(model.form, plan, claims);
-      const unchanged = result.unchanged === 1 ? 'field' : 'fields';
-      status.textContent = `${result.filled} fields filled from your wallet. ${result.missing} mapped fields were not available or compatible. ${result.unchanged} ${unchanged} left unchanged. Review your details before continuing.`;
+      status.textContent = `${result.filled} ${result.filled === 1 ? 'field' : 'fields'} filled.`;
       element.dispatchEvent(new CustomEvent('wallet:prefill', {
         bubbles: true, detail: result,
       }));
     } catch (error) {
       failed = true;
       element.dataset.walletError = 'true';
-      status.textContent = controller.signal.aborted
+      const message = controller.signal.aborted
         ? controller.signal.reason.message : `Wallet prefill failed: ${error.message}`;
+      status.textContent = dismissed ? 'Wallet request cancelled.' : 'Wallet prefill failed.';
       if (!controller.signal.aborted) controller.abort(error);
       if (!dismissed) {
         progress.setAttribute('role', 'alert');
-        progress.textContent = status.textContent;
+        progress.textContent = message;
         retry.hidden = false;
         close.textContent = 'Close';
       }
