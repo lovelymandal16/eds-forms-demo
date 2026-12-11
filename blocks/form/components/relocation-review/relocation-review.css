@@ -72,12 +72,6 @@
   font-style: italic;
 }
 
-.relocation-review-status {
-  color: #375e38;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
 @media (width <= 480px) {
   .relocation-review dl {
     grid-template-columns: minmax(0, 1fr);

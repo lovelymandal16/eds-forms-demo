@@ -19,12 +19,7 @@ export default function decorate(element, fd, container, formId) {
     const steps = journey.items.filter((item) => item.fieldType === 'panel');
     const groups = steps.filter((item) => item.name !== 'review');
     const summary = createElement('div', null, 'relocation-review-groups');
-    const button = createElement('button', 'Complete demo', 'relocation-complete-button');
-    button.type = 'button';
-    const status = createElement('p', null, 'relocation-review-status');
-    status.setAttribute('role', 'status');
-    status.setAttribute('aria-live', 'polite');
-    element.replaceChildren(summary, button, status);
+    element.replaceChildren(summary);
 
     const render = () => {
       summary.replaceChildren();
@@ -61,19 +56,7 @@ export default function decorate(element, fd, container, formId) {
     wizard.addEventListener('wizard:navigate', render);
     form.addEventListener('wallet:prefill', render);
     form.addEventListener('change', () => {
-      status.textContent = '';
       requestAnimationFrame(render);
-    });
-    button.addEventListener('click', () => {
-      formModel.validate();
-      const fields = steps.flatMap((step) => step.items);
-      const invalid = fields.find((field) => field.valid === false);
-      if (invalid) {
-        status.textContent = 'Please complete the required details and declaration. Use Back to revisit earlier steps.';
-        return;
-      }
-      render();
-      status.textContent = 'Demo complete. Your application has not been submitted or saved. You can still go back and edit your answers.';
     });
     render();
   });
