@@ -26,6 +26,7 @@ module.exports = {
       form: 17,
       wizard: 12,
       'form-button': 7,
+      'eudi-wallet-v1': 5,
       'checkbox-group': 22,
       checkbox: 21,
       'date-input': 23,
